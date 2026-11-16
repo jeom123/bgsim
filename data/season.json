@@ -2,8 +2,8 @@
  "player_ratings": {
   "11251": 1292.59,
   "6973": 1187.23,
-  "9934": 1155.87,
-  "1045": 1092.57,
+  "9934": 1152.58,
+  "14148": 1154.74,
   "10": 1248.01,
   "7590": 1202.75,
   "1599": 1154.61,
@@ -12,16 +12,12 @@
   "9695": 1239.12,
   "38": 1197.1,
   "7175": 1154.41,
-  "3948": 1254.76,
   "4175": 1178.05,
-  "5782": 1125.81,
   "666": 1239.39,
-  "5650": 1073.65,
   "15699": 1154.4,
-  "3639": 1165.79,
   "6472": 1185.92
  },
- "scraped_at": "2026-11-15T04:13:03+00:00",
+ "scraped_at": "2026-11-16T04:12:48+00:00",
  "season_id": 37,
  "division_id": 118,
  "source": "https://www.backgammon.dk/KT%2bSenesteS%C3%A6son?season=37&division=118",
@@ -87,6 +83,18 @@
    "pm": 0
   },
   {
+   "id": 630,
+   "name": "Nemo I",
+   "K": 7,
+   "V": 2,
+   "U": 3,
+   "T": 2,
+   "EKV": 14,
+   "EKT": 14,
+   "P": 7,
+   "pm": 0
+  },
+  {
    "id": 642,
    "name": "Langebro (O)",
    "K": 9,
@@ -123,18 +131,6 @@
    "pm": -1
   },
   {
-   "id": 630,
-   "name": "Nemo I",
-   "K": 5,
-   "V": 1,
-   "U": 2,
-   "T": 2,
-   "EKV": 9,
-   "EKT": 11,
-   "P": 4,
-   "pm": -1
-  },
-  {
    "id": 702,
    "name": "Ravnsgaard Metal BK",
    "K": 7,
@@ -161,14 +157,14 @@
   {
    "id": 637,
    "name": "Malmö",
-   "K": 8,
+   "K": 10,
    "V": 2,
-   "U": 1,
-   "T": 5,
-   "EKV": 11,
-   "EKT": 21,
-   "P": 5,
-   "pm": -5
+   "U": 2,
+   "T": 6,
+   "EKV": 14,
+   "EKT": 26,
+   "P": 6,
+   "pm": -6
   }
  ],
  "teams": [
@@ -865,7 +861,7 @@
      "dbgfnr": 9934,
      "initials": "JP",
      "title": null,
-     "rating": 1155.87,
+     "rating": 1152.58,
      "K": 5,
      "V": 3,
      "T": 2
@@ -892,7 +888,7 @@
      "dbgfnr": 1045,
      "initials": "CN",
      "title": null,
-     "rating": 1092.57,
+     "rating": 1097.72,
      "K": 6,
      "V": 0,
      "T": 6
@@ -919,7 +915,7 @@
       "dbgfnr": 9934,
       "initials": "JP",
       "title": null,
-      "rating": 1155.87,
+      "rating": 1152.58,
       "K": 14,
       "V": 9,
       "T": 5
@@ -928,7 +924,7 @@
       "dbgfnr": 1045,
       "initials": "CN",
       "title": null,
-      "rating": 1092.57,
+      "rating": 1097.72,
       "K": 13,
       "V": 8,
       "T": 5
@@ -968,6 +964,220 @@
       "K": 13,
       "V": 6,
       "T": 7
+     }
+    ]
+   }
+  },
+  {
+   "id": 630,
+   "name": "Nemo I",
+   "players": [
+    {
+     "dbgfnr": 2382,
+     "initials": "ML",
+     "title": "GM",
+     "rating": 1209.16,
+     "K": 3,
+     "V": 2,
+     "T": 1
+    },
+    {
+     "dbgfnr": 6887,
+     "initials": "OMT",
+     "title": null,
+     "rating": 1180.64,
+     "K": 3,
+     "V": 2,
+     "T": 1
+    },
+    {
+     "dbgfnr": 9601,
+     "initials": "GH",
+     "title": null,
+     "rating": 1207.53,
+     "K": 1,
+     "V": 1,
+     "T": 0
+    },
+    {
+     "dbgfnr": 2150,
+     "initials": "MA",
+     "title": "GM",
+     "rating": 1230.64,
+     "K": 6,
+     "V": 3,
+     "T": 3
+    },
+    {
+     "dbgfnr": 5343,
+     "initials": "TR",
+     "title": null,
+     "rating": 1239.56,
+     "K": 4,
+     "V": 2,
+     "T": 2
+    },
+    {
+     "dbgfnr": 866,
+     "initials": "PJT",
+     "title": "SGM",
+     "rating": 1252.64,
+     "K": 2,
+     "V": 1,
+     "T": 1
+    },
+    {
+     "dbgfnr": 3032,
+     "initials": "TJ",
+     "title": "GM",
+     "rating": 1217.44,
+     "K": 2,
+     "V": 1,
+     "T": 1
+    },
+    {
+     "dbgfnr": 12,
+     "initials": "HB",
+     "title": "IM",
+     "rating": 1150.07,
+     "K": 0,
+     "V": 0,
+     "T": 0
+    },
+    {
+     "dbgfnr": 66,
+     "initials": "JL",
+     "title": null,
+     "rating": 1082.84,
+     "K": 3,
+     "V": 1,
+     "T": 2
+    },
+    {
+     "dbgfnr": 1387,
+     "initials": "PR",
+     "title": null,
+     "rating": 1144.91,
+     "K": 3,
+     "V": 1,
+     "T": 2
+    },
+    {
+     "dbgfnr": 7699,
+     "initials": "TH",
+     "title": null,
+     "rating": 1257.67,
+     "K": 1,
+     "V": 0,
+     "T": 1
+    }
+   ],
+   "url": "https://www.backgammon.dk/KT%2bSenesteS%C3%A6son?view=HoldVisning&season=37&division=118&hold=630",
+   "previous": {
+    "id": 555,
+    "name": "Nemo",
+    "division": "Elitedivisionen",
+    "url": "https://www.backgammon.dk/KT%2bSenesteS%C3%A6son?view=HoldVisning&season=36&division=111&hold=555",
+    "season_label": "2025/2026",
+    "players": [
+     {
+      "dbgfnr": 7699,
+      "initials": "TH",
+      "title": null,
+      "rating": 1257.67,
+      "K": 8,
+      "V": 6,
+      "T": 2
+     },
+     {
+      "dbgfnr": 5343,
+      "initials": "TR",
+      "title": null,
+      "rating": 1239.56,
+      "K": 11,
+      "V": 7,
+      "T": 4
+     },
+     {
+      "dbgfnr": 2150,
+      "initials": "MA",
+      "title": "GM",
+      "rating": 1230.64,
+      "K": 20,
+      "V": 11,
+      "T": 9
+     },
+     {
+      "dbgfnr": 3032,
+      "initials": "TJ",
+      "title": "GM",
+      "rating": 1217.44,
+      "K": 13,
+      "V": 7,
+      "T": 6
+     },
+     {
+      "dbgfnr": 12,
+      "initials": "HB",
+      "title": "IM",
+      "rating": 1150.07,
+      "K": 1,
+      "V": 1,
+      "T": 0
+     },
+     {
+      "dbgfnr": 1387,
+      "initials": "PR",
+      "title": null,
+      "rating": 1144.91,
+      "K": 6,
+      "V": 3,
+      "T": 3
+     },
+     {
+      "dbgfnr": 6887,
+      "initials": "OMT",
+      "title": null,
+      "rating": 1180.64,
+      "K": 13,
+      "V": 6,
+      "T": 7
+     },
+     {
+      "dbgfnr": 866,
+      "initials": "PJT",
+      "title": "SGM",
+      "rating": 1252.64,
+      "K": 11,
+      "V": 5,
+      "T": 6
+     },
+     {
+      "dbgfnr": 2382,
+      "initials": "ML",
+      "title": "GM",
+      "rating": 1209.16,
+      "K": 7,
+      "V": 3,
+      "T": 4
+     },
+     {
+      "dbgfnr": 9601,
+      "initials": "GH",
+      "title": null,
+      "rating": 1207.53,
+      "K": 2,
+      "V": 0,
+      "T": 2
+     },
+     {
+      "dbgfnr": 66,
+      "initials": "JL",
+      "title": null,
+      "rating": 1082.84,
+      "K": 8,
+      "V": 2,
+      "T": 6
      }
     ]
    }
@@ -1043,7 +1253,7 @@
      "dbgfnr": 19545,
      "initials": "PT",
      "title": "IM",
-     "rating": 1248.13,
+     "rating": 1243.36,
      "K": 7,
      "V": 3,
      "T": 4
@@ -1070,7 +1280,7 @@
       "dbgfnr": 19545,
       "initials": "PT",
       "title": "IM",
-      "rating": 1248.13,
+      "rating": 1243.36,
       "K": 18,
       "V": 13,
       "T": 5
@@ -1203,7 +1413,7 @@
      "dbgfnr": 2111,
      "initials": "PF",
      "title": "GM",
-     "rating": 1178.1,
+     "rating": 1176.14,
      "K": 3,
      "V": 1,
      "T": 2
@@ -1221,7 +1431,7 @@
      "dbgfnr": 20773,
      "initials": "HKM",
      "title": "IM",
-     "rating": 1143.54,
+     "rating": 1139.05,
      "K": 7,
      "V": 2,
      "T": 5
@@ -1275,7 +1485,7 @@
       "dbgfnr": 20773,
       "initials": "HKM",
       "title": "IM",
-      "rating": 1143.54,
+      "rating": 1139.05,
       "K": 18,
       "V": 9,
       "T": 9
@@ -1293,7 +1503,7 @@
       "dbgfnr": 2111,
       "initials": "PF",
       "title": "GM",
-      "rating": 1178.1,
+      "rating": 1176.14,
       "K": 13,
       "V": 6,
       "T": 7
@@ -1471,220 +1681,6 @@
    }
   },
   {
-   "id": 630,
-   "name": "Nemo I",
-   "players": [
-    {
-     "dbgfnr": 6887,
-     "initials": "OMT",
-     "title": null,
-     "rating": 1180.64,
-     "K": 3,
-     "V": 2,
-     "T": 1
-    },
-    {
-     "dbgfnr": 9601,
-     "initials": "GH",
-     "title": null,
-     "rating": 1207.53,
-     "K": 1,
-     "V": 1,
-     "T": 0
-    },
-    {
-     "dbgfnr": 2150,
-     "initials": "MA",
-     "title": "GM",
-     "rating": 1230.64,
-     "K": 4,
-     "V": 2,
-     "T": 2
-    },
-    {
-     "dbgfnr": 1387,
-     "initials": "PR",
-     "title": null,
-     "rating": 1144.91,
-     "K": 2,
-     "V": 1,
-     "T": 1
-    },
-    {
-     "dbgfnr": 866,
-     "initials": "PJT",
-     "title": "SGM",
-     "rating": 1252.64,
-     "K": 2,
-     "V": 1,
-     "T": 1
-    },
-    {
-     "dbgfnr": 5343,
-     "initials": "TR",
-     "title": null,
-     "rating": 1239.56,
-     "K": 2,
-     "V": 1,
-     "T": 1
-    },
-    {
-     "dbgfnr": 12,
-     "initials": "HB",
-     "title": "IM",
-     "rating": 1150.07,
-     "K": 0,
-     "V": 0,
-     "T": 0
-    },
-    {
-     "dbgfnr": 66,
-     "initials": "JL",
-     "title": null,
-     "rating": 1082.84,
-     "K": 3,
-     "V": 1,
-     "T": 2
-    },
-    {
-     "dbgfnr": 2382,
-     "initials": "ML",
-     "title": "GM",
-     "rating": 1209.16,
-     "K": 1,
-     "V": 0,
-     "T": 1
-    },
-    {
-     "dbgfnr": 7699,
-     "initials": "TH",
-     "title": null,
-     "rating": 1257.67,
-     "K": 1,
-     "V": 0,
-     "T": 1
-    },
-    {
-     "dbgfnr": 3032,
-     "initials": "TJ",
-     "title": "GM",
-     "rating": 1217.44,
-     "K": 1,
-     "V": 0,
-     "T": 1
-    }
-   ],
-   "url": "https://www.backgammon.dk/KT%2bSenesteS%C3%A6son?view=HoldVisning&season=37&division=118&hold=630",
-   "previous": {
-    "id": 555,
-    "name": "Nemo",
-    "division": "Elitedivisionen",
-    "url": "https://www.backgammon.dk/KT%2bSenesteS%C3%A6son?view=HoldVisning&season=36&division=111&hold=555",
-    "season_label": "2025/2026",
-    "players": [
-     {
-      "dbgfnr": 7699,
-      "initials": "TH",
-      "title": null,
-      "rating": 1257.67,
-      "K": 8,
-      "V": 6,
-      "T": 2
-     },
-     {
-      "dbgfnr": 5343,
-      "initials": "TR",
-      "title": null,
-      "rating": 1239.56,
-      "K": 11,
-      "V": 7,
-      "T": 4
-     },
-     {
-      "dbgfnr": 2150,
-      "initials": "MA",
-      "title": "GM",
-      "rating": 1230.64,
-      "K": 20,
-      "V": 11,
-      "T": 9
-     },
-     {
-      "dbgfnr": 3032,
-      "initials": "TJ",
-      "title": "GM",
-      "rating": 1217.44,
-      "K": 13,
-      "V": 7,
-      "T": 6
-     },
-     {
-      "dbgfnr": 12,
-      "initials": "HB",
-      "title": "IM",
-      "rating": 1150.07,
-      "K": 1,
-      "V": 1,
-      "T": 0
-     },
-     {
-      "dbgfnr": 1387,
-      "initials": "PR",
-      "title": null,
-      "rating": 1144.91,
-      "K": 6,
-      "V": 3,
-      "T": 3
-     },
-     {
-      "dbgfnr": 6887,
-      "initials": "OMT",
-      "title": null,
-      "rating": 1180.64,
-      "K": 13,
-      "V": 6,
-      "T": 7
-     },
-     {
-      "dbgfnr": 866,
-      "initials": "PJT",
-      "title": "SGM",
-      "rating": 1252.64,
-      "K": 11,
-      "V": 5,
-      "T": 6
-     },
-     {
-      "dbgfnr": 2382,
-      "initials": "ML",
-      "title": "GM",
-      "rating": 1209.16,
-      "K": 7,
-      "V": 3,
-      "T": 4
-     },
-     {
-      "dbgfnr": 9601,
-      "initials": "GH",
-      "title": null,
-      "rating": 1207.53,
-      "K": 2,
-      "V": 0,
-      "T": 2
-     },
-     {
-      "dbgfnr": 66,
-      "initials": "JL",
-      "title": null,
-      "rating": 1082.84,
-      "K": 8,
-      "V": 2,
-      "T": 6
-     }
-    ]
-   }
-  },
-  {
    "id": 702,
    "name": "Ravnsgaard Metal BK",
    "players": [
@@ -1746,7 +1742,7 @@
      "dbgfnr": 416,
      "initials": "SL",
      "title": "GM",
-     "rating": 1145.39,
+     "rating": 1149.88,
      "K": 7,
      "V": 2,
      "T": 5
@@ -1818,7 +1814,7 @@
       "dbgfnr": 416,
       "initials": "SL",
       "title": "GM",
-      "rating": 1145.39,
+      "rating": 1149.88,
       "K": 16,
       "V": 7,
       "T": 9
@@ -2036,13 +2032,13 @@
      "T": 2
     },
     {
-     "dbgfnr": 3644,
-     "initials": "JL",
+     "dbgfnr": 5650,
+     "initials": "TS",
      "title": null,
-     "rating": 1183.79,
-     "K": 1,
-     "V": 1,
-     "T": 0
+     "rating": 1073.65,
+     "K": 6,
+     "V": 3,
+     "T": 3
     },
     {
      "dbgfnr": 3650,
@@ -2063,13 +2059,13 @@
      "T": 0
     },
     {
-     "dbgfnr": 14964,
-     "initials": "JM",
-     "title": "IM",
-     "rating": 1137.63,
-     "K": 5,
-     "V": 2,
-     "T": 3
+     "dbgfnr": 3644,
+     "initials": "JL",
+     "title": null,
+     "rating": 1183.79,
+     "K": 3,
+     "V": 1,
+     "T": 2
     },
     {
      "dbgfnr": 1985,
@@ -2085,18 +2081,18 @@
      "initials": "FC",
      "title": "GM",
      "rating": 1254.76,
+     "K": 8,
+     "V": 3,
+     "T": 5
+    },
+    {
+     "dbgfnr": 14964,
+     "initials": "JM",
+     "title": "IM",
+     "rating": 1137.63,
      "K": 6,
      "V": 2,
      "T": 4
-    },
-    {
-     "dbgfnr": 5650,
-     "initials": "TS",
-     "title": null,
-     "rating": 1073.65,
-     "K": 4,
-     "V": 1,
-     "T": 3
     },
     {
      "dbgfnr": 4059,
@@ -2112,9 +2108,9 @@
      "initials": "AT",
      "title": "IM",
      "rating": 1165.79,
-     "K": 7,
+     "K": 8,
      "V": 1,
-     "T": 6
+     "T": 7
     }
    ],
    "url": "https://www.backgammon.dk/KT%2bSenesteS%C3%A6son?view=HoldVisning&season=37&division=118&hold=637",
@@ -4254,15 +4250,87 @@
    "date": "2026-11-15T13:00",
    "home": 637,
    "away": 630,
-   "played": false,
-   "venue": "Et sted i København, kl. 13.00"
+   "played": true,
+   "venue": "Et sted i København, kl. 13.00",
+   "home_ekv": 2,
+   "away_ekv": 2,
+   "games": [
+    {
+     "home_player": "JM",
+     "home_dbgfnr": 14964,
+     "away_player": "ML",
+     "away_dbgfnr": 2382,
+     "home_score": 16,
+     "away_score": 17
+    },
+    {
+     "home_player": "FC",
+     "home_dbgfnr": 3948,
+     "away_player": "TR",
+     "away_dbgfnr": 5343,
+     "home_score": 17,
+     "away_score": 4
+    },
+    {
+     "home_player": "JL",
+     "home_dbgfnr": 3644,
+     "away_player": "MA",
+     "away_dbgfnr": 2150,
+     "home_score": 14,
+     "away_score": 17
+    },
+    {
+     "home_player": "TS",
+     "home_dbgfnr": 5650,
+     "away_player": "PR",
+     "away_dbgfnr": 1387,
+     "home_score": 17,
+     "away_score": 3
+    }
+   ]
   },
   {
    "date": "2026-11-15T13:00",
    "home": 630,
    "away": 637,
-   "played": false,
-   "venue": "Et sted i København, kl. 18.00"
+   "played": true,
+   "venue": "Et sted i København, kl. 18.00",
+   "home_ekv": 3,
+   "away_ekv": 1,
+   "games": [
+    {
+     "home_player": "ML",
+     "home_dbgfnr": 2382,
+     "away_player": "AT",
+     "away_dbgfnr": 3639,
+     "home_score": 17,
+     "away_score": 9
+    },
+    {
+     "home_player": "TJ",
+     "home_dbgfnr": 3032,
+     "away_player": "FC",
+     "away_dbgfnr": 3948,
+     "home_score": 17,
+     "away_score": 14
+    },
+    {
+     "home_player": "MA",
+     "home_dbgfnr": 2150,
+     "away_player": "TS",
+     "away_dbgfnr": 5650,
+     "home_score": 12,
+     "away_score": 17
+    },
+    {
+     "home_player": "TR",
+     "home_dbgfnr": 5343,
+     "away_player": "JL",
+     "away_dbgfnr": 3644,
+     "home_score": 17,
+     "away_score": 6
+    }
+   ]
   },
   {
    "date": "2026-11-19T19:00",
@@ -4292,8 +4360,8 @@
     {
      "home_player": null,
      "home_dbgfnr": null,
-     "away_player": "CN",
-     "away_dbgfnr": 1045
+     "away_player": "SS",
+     "away_dbgfnr": 14148
     }
    ]
   },
@@ -4450,26 +4518,26 @@
    "venue": "Malmø, kl. 15:00",
    "lineup": [
     {
-     "home_player": "FC",
-     "home_dbgfnr": 3948,
+     "home_player": null,
+     "home_dbgfnr": null,
      "away_player": "AB",
      "away_dbgfnr": 4175
     },
     {
-     "home_player": "GH",
-     "home_dbgfnr": 5782,
+     "home_player": null,
+     "home_dbgfnr": null,
      "away_player": "FB",
      "away_dbgfnr": 666
     },
     {
-     "home_player": "TS",
-     "home_dbgfnr": 5650,
+     "home_player": null,
+     "home_dbgfnr": null,
      "away_player": "MH",
      "away_dbgfnr": 15699
     },
     {
-     "home_player": "AT",
-     "home_dbgfnr": 3639,
+     "home_player": null,
+     "home_dbgfnr": null,
      "away_player": "TB",
      "away_dbgfnr": 6472
     }
