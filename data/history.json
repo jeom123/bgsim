@@ -1558,5 +1558,83 @@
     "strength": 1161.54
    }
   }
+ },
+ {
+  "date": "2026-11-20",
+  "n_matches_played": 54,
+  "teams": {
+   "633": {
+    "title": 0.5572,
+    "final4": 0.9395,
+    "relegated": 0.0006,
+    "strength": 1218.39
+   },
+   "639": {
+    "title": 0.0828,
+    "final4": 0.5729,
+    "relegated": 0.0268,
+    "strength": 1191.31
+   },
+   "634": {
+    "title": 0.107,
+    "final4": 0.5664,
+    "relegated": 0.0352,
+    "strength": 1199.0
+   },
+   "630": {
+    "title": 0.0628,
+    "final4": 0.4287,
+    "relegated": 0.0686,
+    "strength": 1202.93
+   },
+   "638": {
+    "title": 0.0637,
+    "final4": 0.4231,
+    "relegated": 0.0787,
+    "strength": 1200.18
+   },
+   "629": {
+    "title": 0.0899,
+    "final4": 0.5276,
+    "relegated": 0.0349,
+    "strength": 1233.65
+   },
+   "647": {
+    "title": 0.0145,
+    "final4": 0.2104,
+    "relegated": 0.1575,
+    "strength": 1182.47
+   },
+   "642": {
+    "title": 0.0006,
+    "final4": 0.0276,
+    "relegated": 0.584,
+    "strength": 1145.53
+   },
+   "702": {
+    "title": 0.0014,
+    "final4": 0.0376,
+    "relegated": 0.5774,
+    "strength": 1155.23
+   },
+   "628": {
+    "title": 0.0158,
+    "final4": 0.1696,
+    "relegated": 0.2286,
+    "strength": 1204.65
+   },
+   "631": {
+    "title": 0.0044,
+    "final4": 0.0934,
+    "relegated": 0.3471,
+    "strength": 1194.3
+   },
+   "637": {
+    "title": 0.0,
+    "final4": 0.0033,
+    "relegated": 0.8607,
+    "strength": 1159.13
+   }
+  }
  }
 ]
