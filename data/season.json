@@ -1,33 +1,28 @@
 {
  "player_ratings": {
-  "2869": 1205.12,
-  "2325": 1270.72,
-  "18879": 1282.93,
-  "19486": 1278.48,
-  "1162": 1206.92,
-  "6791": 1203.06,
-  "9": 1276.17,
-  "2791": 1283.65,
-  "2121": 1198.99,
   "8300": 1231.19,
   "8578": 1283.97,
-  "2111": 1176.14,
-  "10881": 1227.13,
+  "2111": 1185.04,
+  "10881": 1217.44,
+  "3639": 1158.3,
+  "5782": 1125.81,
+  "14964": 1130.33,
+  "3644": 1168.84,
   "3948": 1253.54,
   "5650": 1095.06,
   "4059": 1292.81,
-  "5782": 1125.81,
-  "4175": 1164.81,
-  "666": 1251.19,
+  "5555": 1194.24,
+  "666": 1241.26,
+  "1464": 1000.0,
   "15699": 1154.4,
-  "6472": 1174.65,
+  "6472": 1182.4,
   "127": 1116.56,
   "4880": 1232.92,
   "8649": 1071.14,
   "4413": 1277.49,
   "10": 1238.6
  },
- "scraped_at": "2026-11-27T04:11:57+00:00",
+ "scraped_at": "2026-11-29T04:12:18+00:00",
  "season_id": 37,
  "division_id": 118,
  "source": "https://www.backgammon.dk/KT%2bSenesteS%C3%A6son?season=37&division=118",
@@ -35,14 +30,14 @@
   {
    "id": 633,
    "name": "Team Casino Munkebjerg",
-   "K": 10,
+   "K": 12,
    "V": 5,
    "U": 4,
-   "T": 1,
-   "EKV": 27,
-   "EKT": 13,
+   "T": 3,
+   "EKV": 28,
+   "EKT": 20,
    "P": 14,
-   "pm": 7
+   "pm": 4
   },
   {
    "id": 639,
@@ -79,6 +74,18 @@
    "EKT": 16,
    "P": 11,
    "pm": 2
+  },
+  {
+   "id": 628,
+   "name": "Røde Stjerne 2.0",
+   "K": 11,
+   "V": 4,
+   "U": 3,
+   "T": 4,
+   "EKV": 23,
+   "EKT": 21,
+   "P": 11,
+   "pm": 1
   },
   {
    "id": 638,
@@ -129,18 +136,6 @@
    "pm": -2
   },
   {
-   "id": 628,
-   "name": "Røde Stjerne 2.0",
-   "K": 9,
-   "V": 2,
-   "U": 3,
-   "T": 4,
-   "EKV": 16,
-   "EKT": 20,
-   "P": 7,
-   "pm": -2
-  },
-  {
    "id": 642,
    "name": "Langebro (O)",
    "K": 11,
@@ -186,16 +181,25 @@
      "dbgfnr": 9,
      "initials": "CMC",
      "title": "SGM",
-     "rating": 1276.17,
-     "K": 10,
+     "rating": 1259.5,
+     "K": 12,
      "V": 7,
-     "T": 3
+     "T": 5
     },
     {
      "dbgfnr": 10945,
      "initials": "BK",
      "title": "IM",
      "rating": 1201.52,
+     "K": 6,
+     "V": 4,
+     "T": 2
+    },
+    {
+     "dbgfnr": 18879,
+     "initials": "LT",
+     "title": "SGM",
+     "rating": 1281.42,
      "K": 6,
      "V": 4,
      "T": 2
@@ -219,15 +223,6 @@
      "T": 1
     },
     {
-     "dbgfnr": 18879,
-     "initials": "LT",
-     "title": "SGM",
-     "rating": 1282.93,
-     "K": 4,
-     "V": 3,
-     "T": 1
-    },
-    {
      "dbgfnr": 11468,
      "initials": "MJE",
      "title": null,
@@ -240,19 +235,10 @@
      "dbgfnr": 2869,
      "initials": "DS",
      "title": "GM",
-     "rating": 1205.12,
-     "K": 2,
+     "rating": 1197.37,
+     "K": 4,
      "V": 2,
-     "T": 0
-    },
-    {
-     "dbgfnr": 1162,
-     "initials": "KJ",
-     "title": "GM",
-     "rating": 1206.92,
-     "K": 2,
-     "V": 1,
-     "T": 1
+     "T": 2
     },
     {
      "dbgfnr": 8860,
@@ -264,13 +250,22 @@
      "T": 1
     },
     {
+     "dbgfnr": 1162,
+     "initials": "KJ",
+     "title": "GM",
+     "rating": 1198.17,
+     "K": 3,
+     "V": 1,
+     "T": 2
+    },
+    {
      "dbgfnr": 2121,
      "initials": "BS",
      "title": "IM",
-     "rating": 1198.99,
-     "K": 0,
+     "rating": 1192.46,
+     "K": 1,
      "V": 0,
-     "T": 0
+     "T": 1
     },
     {
      "dbgfnr": 2530,
@@ -294,7 +289,7 @@
       "dbgfnr": 9,
       "initials": "CMC",
       "title": "SGM",
-      "rating": 1276.17,
+      "rating": 1259.5,
       "K": 20,
       "V": 14,
       "T": 6
@@ -303,7 +298,7 @@
       "dbgfnr": 18879,
       "initials": "LT",
       "title": "SGM",
-      "rating": 1282.93,
+      "rating": 1281.42,
       "K": 17,
       "V": 9,
       "T": 8
@@ -321,7 +316,7 @@
       "dbgfnr": 2121,
       "initials": "BS",
       "title": "IM",
-      "rating": 1198.99,
+      "rating": 1192.46,
       "K": 3,
       "V": 2,
       "T": 1
@@ -375,7 +370,7 @@
       "dbgfnr": 2869,
       "initials": "DS",
       "title": "GM",
-      "rating": 1205.12,
+      "rating": 1197.37,
       "K": 16,
       "V": 5,
       "T": 11
@@ -569,7 +564,7 @@
      "dbgfnr": 300,
      "initials": "TK",
      "title": null,
-     "rating": 1188.22,
+     "rating": 1178.73,
      "K": 7,
      "V": 5,
      "T": 2
@@ -578,7 +573,7 @@
      "dbgfnr": 5347,
      "initials": "FMD",
      "title": null,
-     "rating": 1180.69,
+     "rating": 1191.22,
      "K": 5,
      "V": 3,
      "T": 2
@@ -587,7 +582,7 @@
      "dbgfnr": 4107,
      "initials": "SB",
      "title": null,
-     "rating": 1167.98,
+     "rating": 1177.67,
      "K": 8,
      "V": 4,
      "T": 4
@@ -614,7 +609,7 @@
      "dbgfnr": 1312,
      "initials": "SKO",
      "title": null,
-     "rating": 1195.92,
+     "rating": 1187.02,
      "K": 2,
      "V": 0,
      "T": 2
@@ -650,7 +645,7 @@
       "dbgfnr": 5347,
       "initials": "FMD",
       "title": null,
-      "rating": 1180.69,
+      "rating": 1191.22,
       "K": 20,
       "V": 10,
       "T": 10
@@ -659,7 +654,7 @@
       "dbgfnr": 11,
       "initials": "CS",
       "title": null,
-      "rating": 1105.08,
+      "rating": 1113.29,
       "K": 1,
       "V": 0,
       "T": 1
@@ -668,7 +663,7 @@
       "dbgfnr": 300,
       "initials": "TK",
       "title": null,
-      "rating": 1188.22,
+      "rating": 1178.73,
       "K": 22,
       "V": 10,
       "T": 12
@@ -677,7 +672,7 @@
       "dbgfnr": 4107,
       "initials": "SB",
       "title": null,
-      "rating": 1167.98,
+      "rating": 1177.67,
       "K": 11,
       "V": 4,
       "T": 7
@@ -693,7 +688,7 @@
      "dbgfnr": 9601,
      "initials": "GH",
      "title": null,
-     "rating": 1207.53,
+     "rating": 1214.31,
      "K": 2,
      "V": 2,
      "T": 0
@@ -729,7 +724,7 @@
      "dbgfnr": 866,
      "initials": "PJT",
      "title": "SGM",
-     "rating": 1230.72,
+     "rating": 1238.39,
      "K": 3,
      "V": 2,
      "T": 1
@@ -738,7 +733,7 @@
      "dbgfnr": 3032,
      "initials": "TJ",
      "title": "GM",
-     "rating": 1226.85,
+     "rating": 1234.46,
      "K": 3,
      "V": 2,
      "T": 1
@@ -783,7 +778,7 @@
      "dbgfnr": 7699,
      "initials": "TH",
      "title": null,
-     "rating": 1257.67,
+     "rating": 1246.59,
      "K": 2,
      "V": 0,
      "T": 2
@@ -801,7 +796,7 @@
       "dbgfnr": 7699,
       "initials": "TH",
       "title": null,
-      "rating": 1257.67,
+      "rating": 1246.59,
       "K": 8,
       "V": 6,
       "T": 2
@@ -828,7 +823,7 @@
       "dbgfnr": 3032,
       "initials": "TJ",
       "title": "GM",
-      "rating": 1226.85,
+      "rating": 1234.46,
       "K": 13,
       "V": 7,
       "T": 6
@@ -864,7 +859,7 @@
       "dbgfnr": 866,
       "initials": "PJT",
       "title": "SGM",
-      "rating": 1230.72,
+      "rating": 1238.39,
       "K": 11,
       "V": 5,
       "T": 6
@@ -882,7 +877,7 @@
       "dbgfnr": 9601,
       "initials": "GH",
       "title": null,
-      "rating": 1207.53,
+      "rating": 1214.31,
       "K": 2,
       "V": 0,
       "T": 2
@@ -900,6 +895,175 @@
    }
   },
   {
+   "id": 628,
+   "name": "Røde Stjerne 2.0",
+   "players": [
+    {
+     "dbgfnr": 2325,
+     "initials": "JD",
+     "title": "GM",
+     "rating": 1278.65,
+     "K": 11,
+     "V": 7,
+     "T": 4
+    },
+    {
+     "dbgfnr": 19486,
+     "initials": "TK",
+     "title": "GM",
+     "rating": 1293.92,
+     "K": 2,
+     "V": 2,
+     "T": 0
+    },
+    {
+     "dbgfnr": 2791,
+     "initials": "TWH",
+     "title": "GM",
+     "rating": 1305.22,
+     "K": 7,
+     "V": 4,
+     "T": 3
+    },
+    {
+     "dbgfnr": 7,
+     "initials": "SPM",
+     "title": "SGM",
+     "rating": 1226.12,
+     "K": 1,
+     "V": 1,
+     "T": 0
+    },
+    {
+     "dbgfnr": 1339,
+     "initials": "LHM",
+     "title": "IM",
+     "rating": 1127.06,
+     "K": 2,
+     "V": 1,
+     "T": 1
+    },
+    {
+     "dbgfnr": 6791,
+     "initials": "BL",
+     "title": "GM",
+     "rating": 1196.06,
+     "K": 9,
+     "V": 4,
+     "T": 5
+    },
+    {
+     "dbgfnr": 9743,
+     "initials": "HHL",
+     "title": null,
+     "rating": 1121.19,
+     "K": 5,
+     "V": 2,
+     "T": 3
+    },
+    {
+     "dbgfnr": 9414,
+     "initials": "JR",
+     "title": "GM",
+     "rating": 1222.22,
+     "K": 3,
+     "V": 1,
+     "T": 2
+    },
+    {
+     "dbgfnr": 6744,
+     "initials": "SS",
+     "title": null,
+     "rating": 1010.7,
+     "K": 4,
+     "V": 1,
+     "T": 3
+    }
+   ],
+   "url": "https://www.backgammon.dk/KT%2bSenesteS%C3%A6son?view=HoldVisning&season=37&division=118&hold=628",
+   "previous": {
+    "id": 553,
+    "name": "Røde Stjerne 2.0",
+    "division": "Elitedivisionen",
+    "url": "https://www.backgammon.dk/KT%2bSenesteS%C3%A6son?view=HoldVisning&season=36&division=111&hold=553",
+    "season_label": "2025/2026",
+    "players": [
+     {
+      "dbgfnr": 2325,
+      "initials": "JD",
+      "title": "GM",
+      "rating": 1278.65,
+      "K": 24,
+      "V": 17,
+      "T": 7
+     },
+     {
+      "dbgfnr": 2791,
+      "initials": "TWH",
+      "title": "GM",
+      "rating": 1305.22,
+      "K": 21,
+      "V": 15,
+      "T": 6
+     },
+     {
+      "dbgfnr": 6791,
+      "initials": "BL",
+      "title": "GM",
+      "rating": 1196.06,
+      "K": 15,
+      "V": 9,
+      "T": 6
+     },
+     {
+      "dbgfnr": 9414,
+      "initials": "JR",
+      "title": "GM",
+      "rating": 1222.22,
+      "K": 12,
+      "V": 6,
+      "T": 6
+     },
+     {
+      "dbgfnr": 19486,
+      "initials": "TK",
+      "title": "GM",
+      "rating": 1293.92,
+      "K": 5,
+      "V": 2,
+      "T": 3
+     },
+     {
+      "dbgfnr": 6744,
+      "initials": "SS",
+      "title": null,
+      "rating": 1010.7,
+      "K": 7,
+      "V": 2,
+      "T": 5
+     },
+     {
+      "dbgfnr": 1339,
+      "initials": "LHM",
+      "title": "IM",
+      "rating": 1127.06,
+      "K": 6,
+      "V": 1,
+      "T": 5
+     },
+     {
+      "dbgfnr": 9743,
+      "initials": "HHL",
+      "title": null,
+      "rating": 1121.19,
+      "K": 10,
+      "V": 2,
+      "T": 8
+     }
+    ]
+   }
+  },
+  {
    "id": 638,
    "name": "Familien Nemesis I",
    "players": [
@@ -907,7 +1071,7 @@
      "dbgfnr": 666,
      "initials": "FB",
      "title": null,
-     "rating": 1251.19,
+     "rating": 1241.26,
      "K": 8,
      "V": 6,
      "T": 2
@@ -952,7 +1116,7 @@
      "dbgfnr": 6472,
      "initials": "TB",
      "title": "IM",
-     "rating": 1174.65,
+     "rating": 1182.4,
      "K": 7,
      "V": 3,
      "T": 4
@@ -961,7 +1125,7 @@
      "dbgfnr": 7112,
      "initials": "TS",
      "title": null,
-     "rating": 1223.31,
+     "rating": 1230.27,
      "K": 5,
      "V": 2,
      "T": 3
@@ -970,7 +1134,7 @@
      "dbgfnr": 4175,
      "initials": "AB",
      "title": "IM",
-     "rating": 1164.81,
+     "rating": 1157.29,
      "K": 5,
      "V": 1,
      "T": 4
@@ -997,7 +1161,7 @@
       "dbgfnr": 7112,
       "initials": "TS",
       "title": null,
-      "rating": 1223.31,
+      "rating": 1230.27,
       "K": 9,
       "V": 6,
       "T": 3
@@ -1015,7 +1179,7 @@
       "dbgfnr": 666,
       "initials": "FB",
       "title": null,
-      "rating": 1251.19,
+      "rating": 1241.26,
       "K": 18,
       "V": 9,
       "T": 9
@@ -1024,7 +1188,7 @@
       "dbgfnr": 6472,
       "initials": "TB",
       "title": "IM",
-      "rating": 1174.65,
+      "rating": 1182.4,
       "K": 17,
       "V": 8,
       "T": 9
@@ -1051,7 +1215,7 @@
       "dbgfnr": 4175,
       "initials": "AB",
       "title": "IM",
-      "rating": 1164.81,
+      "rating": 1157.29,
       "K": 10,
       "V": 2,
       "T": 8
@@ -1094,7 +1258,7 @@
      "dbgfnr": 2111,
      "initials": "PF",
      "title": "GM",
-     "rating": 1176.14,
+     "rating": 1185.04,
      "K": 4,
      "V": 2,
      "T": 2
@@ -1103,7 +1267,7 @@
      "dbgfnr": 10881,
      "initials": "RJ",
      "title": "IM",
-     "rating": 1227.13,
+     "rating": 1217.44,
      "K": 5,
      "V": 2,
      "T": 3
@@ -1121,7 +1285,7 @@
      "dbgfnr": 4444,
      "initials": "MJ",
      "title": "IM",
-     "rating": 1283.34,
+     "rating": 1272.81,
      "K": 10,
      "V": 4,
      "T": 6
@@ -1130,7 +1294,7 @@
      "dbgfnr": 20773,
      "initials": "HKM",
      "title": "IM",
-     "rating": 1139.05,
+     "rating": 1148.54,
      "K": 8,
      "V": 3,
      "T": 5
@@ -1157,7 +1321,7 @@
       "dbgfnr": 4444,
       "initials": "MJ",
       "title": "IM",
-      "rating": 1283.34,
+      "rating": 1272.81,
       "K": 18,
       "V": 12,
       "T": 6
@@ -1166,7 +1330,7 @@
       "dbgfnr": 10881,
       "initials": "RJ",
       "title": "IM",
-      "rating": 1227.13,
+      "rating": 1217.44,
       "K": 11,
       "V": 8,
       "T": 3
@@ -1184,7 +1348,7 @@
       "dbgfnr": 20773,
       "initials": "HKM",
       "title": "IM",
-      "rating": 1139.05,
+      "rating": 1148.54,
       "K": 18,
       "V": 9,
       "T": 9
@@ -1202,7 +1366,7 @@
       "dbgfnr": 2111,
       "initials": "PF",
       "title": "GM",
-      "rating": 1176.14,
+      "rating": 1185.04,
       "K": 13,
       "V": 6,
       "T": 7
@@ -1308,7 +1472,7 @@
       "dbgfnr": 5393,
       "initials": "BP",
       "title": null,
-      "rating": 1183.44,
+      "rating": 1189.36,
       "K": 2,
       "V": 2,
       "T": 0
@@ -1317,7 +1481,7 @@
       "dbgfnr": 10789,
       "initials": "RN",
       "title": "IM",
-      "rating": 1121.12,
+      "rating": 1114.34,
       "K": 16,
       "V": 8,
       "T": 8
@@ -1351,7 +1515,7 @@
      "dbgfnr": 8243,
      "initials": "BHL",
      "title": null,
-     "rating": 1145.91,
+     "rating": 1138.95,
      "K": 6,
      "V": 3,
      "T": 3
@@ -1360,7 +1524,7 @@
      "dbgfnr": 8016,
      "initials": "CL",
      "title": "IM",
-     "rating": 1213.78,
+     "rating": 1221.3,
      "K": 6,
      "V": 3,
      "T": 3
@@ -1387,7 +1551,7 @@
      "dbgfnr": 416,
      "initials": "SL",
      "title": "GM",
-     "rating": 1179.55,
+     "rating": 1189.48,
      "K": 9,
      "V": 4,
      "T": 5
@@ -1405,7 +1569,7 @@
      "dbgfnr": 7408,
      "initials": "MJ",
      "title": "IM",
-     "rating": 1137.19,
+     "rating": 1129.44,
      "K": 6,
      "V": 2,
      "T": 4
@@ -1423,7 +1587,7 @@
       "dbgfnr": 8016,
       "initials": "CL",
       "title": "IM",
-      "rating": 1213.78,
+      "rating": 1221.3,
       "K": 19,
       "V": 12,
       "T": 7
@@ -1441,7 +1605,7 @@
       "dbgfnr": 8243,
       "initials": "BHL",
       "title": null,
-      "rating": 1145.91,
+      "rating": 1138.95,
       "K": 13,
       "V": 7,
       "T": 6
@@ -1477,7 +1641,7 @@
       "dbgfnr": 416,
       "initials": "SL",
       "title": "GM",
-      "rating": 1179.55,
+      "rating": 1189.48,
       "K": 16,
       "V": 7,
       "T": 9
@@ -1486,179 +1650,10 @@
       "dbgfnr": 7408,
       "initials": "MJ",
       "title": "IM",
-      "rating": 1137.19,
+      "rating": 1129.44,
       "K": 12,
       "V": 5,
       "T": 7
-     }
-    ]
-   }
-  },
-  {
-   "id": 628,
-   "name": "Røde Stjerne 2.0",
-   "players": [
-    {
-     "dbgfnr": 2325,
-     "initials": "JD",
-     "title": "GM",
-     "rating": 1270.72,
-     "K": 9,
-     "V": 5,
-     "T": 4
-    },
-    {
-     "dbgfnr": 7,
-     "initials": "SPM",
-     "title": "SGM",
-     "rating": 1226.12,
-     "K": 1,
-     "V": 1,
-     "T": 0
-    },
-    {
-     "dbgfnr": 1339,
-     "initials": "LHM",
-     "title": "IM",
-     "rating": 1127.06,
-     "K": 2,
-     "V": 1,
-     "T": 1
-    },
-    {
-     "dbgfnr": 19486,
-     "initials": "TK",
-     "title": "GM",
-     "rating": 1278.48,
-     "K": 0,
-     "V": 0,
-     "T": 0
-    },
-    {
-     "dbgfnr": 6791,
-     "initials": "BL",
-     "title": "GM",
-     "rating": 1203.06,
-     "K": 7,
-     "V": 3,
-     "T": 4
-    },
-    {
-     "dbgfnr": 9743,
-     "initials": "HHL",
-     "title": null,
-     "rating": 1110.44,
-     "K": 5,
-     "V": 2,
-     "T": 3
-    },
-    {
-     "dbgfnr": 2791,
-     "initials": "TWH",
-     "title": "GM",
-     "rating": 1283.65,
-     "K": 5,
-     "V": 2,
-     "T": 3
-    },
-    {
-     "dbgfnr": 9414,
-     "initials": "JR",
-     "title": "GM",
-     "rating": 1222.22,
-     "K": 3,
-     "V": 1,
-     "T": 2
-    },
-    {
-     "dbgfnr": 6744,
-     "initials": "SS",
-     "title": null,
-     "rating": 1010.7,
-     "K": 4,
-     "V": 1,
-     "T": 3
-    }
-   ],
-   "url": "https://www.backgammon.dk/KT%2bSenesteS%C3%A6son?view=HoldVisning&season=37&division=118&hold=628",
-   "previous": {
-    "id": 553,
-    "name": "Røde Stjerne 2.0",
-    "division": "Elitedivisionen",
-    "url": "https://www.backgammon.dk/KT%2bSenesteS%C3%A6son?view=HoldVisning&season=36&division=111&hold=553",
-    "season_label": "2025/2026",
-    "players": [
-     {
-      "dbgfnr": 2325,
-      "initials": "JD",
-      "title": "GM",
-      "rating": 1270.72,
-      "K": 24,
-      "V": 17,
-      "T": 7
-     },
-     {
-      "dbgfnr": 2791,
-      "initials": "TWH",
-      "title": "GM",
-      "rating": 1283.65,
-      "K": 21,
-      "V": 15,
-      "T": 6
-     },
-     {
-      "dbgfnr": 6791,
-      "initials": "BL",
-      "title": "GM",
-      "rating": 1203.06,
-      "K": 15,
-      "V": 9,
-      "T": 6
-     },
-     {
-      "dbgfnr": 9414,
-      "initials": "JR",
-      "title": "GM",
-      "rating": 1222.22,
-      "K": 12,
-      "V": 6,
-      "T": 6
-     },
-     {
-      "dbgfnr": 19486,
-      "initials": "TK",
-      "title": "GM",
-      "rating": 1278.48,
-      "K": 5,
-      "V": 2,
-      "T": 3
-     },
-     {
-      "dbgfnr": 6744,
-      "initials": "SS",
-      "title": null,
-      "rating": 1010.7,
-      "K": 7,
-      "V": 2,
-      "T": 5
-     },
-     {
-      "dbgfnr": 1339,
-      "initials": "LHM",
-      "title": "IM",
-      "rating": 1127.06,
-      "K": 6,
-      "V": 1,
-      "T": 5
-     },
-     {
-      "dbgfnr": 9743,
-      "initials": "HHL",
-      "title": null,
-      "rating": 1110.44,
-      "K": 10,
-      "V": 2,
-      "T": 8
      }
     ]
    }
@@ -1671,7 +1666,7 @@
      "dbgfnr": 441,
      "initials": "RF",
      "title": null,
-     "rating": 1189.65,
+     "rating": 1181.98,
      "K": 3,
      "V": 2,
      "T": 1
@@ -1680,7 +1675,7 @@
      "dbgfnr": 10789,
      "initials": "RN",
      "title": "IM",
-     "rating": 1121.12,
+     "rating": 1114.34,
      "K": 6,
      "V": 3,
      "T": 3
@@ -1689,7 +1684,7 @@
      "dbgfnr": 3999,
      "initials": "JB",
      "title": null,
-     "rating": 1182.8,
+     "rating": 1175.19,
      "K": 4,
      "V": 2,
      "T": 2
@@ -1743,7 +1738,7 @@
      "dbgfnr": 3772,
      "initials": "SB",
      "title": null,
-     "rating": 1125.77,
+     "rating": 1136.85,
      "K": 7,
      "V": 2,
      "T": 5
@@ -1779,7 +1774,7 @@
       "dbgfnr": 3999,
       "initials": "JB",
       "title": null,
-      "rating": 1182.8,
+      "rating": 1175.19,
       "K": 8,
       "V": 5,
       "T": 3
@@ -1788,7 +1783,7 @@
       "dbgfnr": 3772,
       "initials": "SB",
       "title": null,
-      "rating": 1125.77,
+      "rating": 1136.85,
       "K": 15,
       "V": 8,
       "T": 7
@@ -1797,7 +1792,7 @@
       "dbgfnr": 441,
       "initials": "RF",
       "title": null,
-      "rating": 1189.65,
+      "rating": 1181.98,
       "K": 11,
       "V": 6,
       "T": 5
@@ -1849,7 +1844,7 @@
      "dbgfnr": 8093,
      "initials": "CE",
      "title": "GM",
-     "rating": 1224.87,
+     "rating": 1214.12,
      "K": 5,
      "V": 3,
      "T": 2
@@ -1858,7 +1853,7 @@
      "dbgfnr": 17606,
      "initials": "KNN",
      "title": "IM",
-     "rating": 1294.87,
+     "rating": 1302.88,
      "K": 3,
      "V": 2,
      "T": 1
@@ -1885,7 +1880,7 @@
      "dbgfnr": 7590,
      "initials": "FN",
      "title": "GM",
-     "rating": 1194.69,
+     "rating": 1203.36,
      "K": 7,
      "V": 3,
      "T": 4
@@ -1912,7 +1907,7 @@
      "dbgfnr": 9331,
      "initials": "KB",
      "title": null,
-     "rating": 1199.74,
+     "rating": 1192.91,
      "K": 2,
      "V": 0,
      "T": 2
@@ -1939,7 +1934,7 @@
       "dbgfnr": 8093,
       "initials": "CE",
       "title": "GM",
-      "rating": 1224.87,
+      "rating": 1214.12,
       "K": 11,
       "V": 8,
       "T": 3
@@ -1957,7 +1952,7 @@
       "dbgfnr": 17606,
       "initials": "KNN",
       "title": "IM",
-      "rating": 1294.87,
+      "rating": 1302.88,
       "K": 6,
       "V": 5,
       "T": 1
@@ -1966,7 +1961,7 @@
       "dbgfnr": 9331,
       "initials": "KB",
       "title": null,
-      "rating": 1199.74,
+      "rating": 1192.91,
       "K": 6,
       "V": 4,
       "T": 2
@@ -1975,7 +1970,7 @@
       "dbgfnr": 7590,
       "initials": "FN",
       "title": "GM",
-      "rating": 1194.69,
+      "rating": 1203.36,
       "K": 20,
       "V": 10,
       "T": 10
@@ -4742,32 +4737,42 @@
    "date": "2026-11-28T11:00",
    "home": 633,
    "away": 628,
-   "played": false,
+   "played": true,
    "venue": "Vejle, 1. kamp",
-   "lineup": [
+   "home_ekv": 0,
+   "away_ekv": 4,
+   "games": [
     {
      "home_player": "DS",
      "home_dbgfnr": 2869,
      "away_player": "JD",
-     "away_dbgfnr": 2325
+     "away_dbgfnr": 2325,
+     "home_score": 8,
+     "away_score": 17
     },
     {
      "home_player": "LT",
      "home_dbgfnr": 18879,
      "away_player": "TK",
-     "away_dbgfnr": 19486
+     "away_dbgfnr": 19486,
+     "home_score": 3,
+     "away_score": 17
     },
     {
      "home_player": "KJ",
      "home_dbgfnr": 1162,
      "away_player": "BL",
-     "away_dbgfnr": 6791
+     "away_dbgfnr": 6791,
+     "home_score": 13,
+     "away_score": 17
     },
     {
      "home_player": "CMC",
      "home_dbgfnr": 9,
      "away_player": "TWH",
-     "away_dbgfnr": 2791
+     "away_dbgfnr": 2791,
+     "home_score": 16,
+     "away_score": 17
     }
    ]
   },
@@ -4775,32 +4780,42 @@
    "date": "2026-11-28T11:00",
    "home": 628,
    "away": 633,
-   "played": false,
+   "played": true,
    "venue": "Vejle, 2. kamp",
-   "lineup": [
+   "home_ekv": 3,
+   "away_ekv": 1,
+   "games": [
     {
-     "home_player": null,
-     "home_dbgfnr": null,
+     "home_player": "JD",
+     "home_dbgfnr": 2325,
      "away_player": "CMC",
-     "away_dbgfnr": 9
+     "away_dbgfnr": 9,
+     "home_score": 17,
+     "away_score": 10
     },
     {
-     "home_player": null,
-     "home_dbgfnr": null,
+     "home_player": "TWH",
+     "home_dbgfnr": 2791,
      "away_player": "BS",
-     "away_dbgfnr": 2121
+     "away_dbgfnr": 2121,
+     "home_score": 17,
+     "away_score": 13
     },
     {
-     "home_player": null,
-     "home_dbgfnr": null,
+     "home_player": "TK",
+     "home_dbgfnr": 19486,
      "away_player": "DS",
-     "away_dbgfnr": 2869
+     "away_dbgfnr": 2869,
+     "home_score": 17,
+     "away_score": 9
     },
     {
-     "home_player": null,
-     "home_dbgfnr": null,
+     "home_player": "BL",
+     "home_dbgfnr": 6791,
      "away_player": "LT",
-     "away_dbgfnr": 18879
+     "away_dbgfnr": 18879,
+     "home_score": 12,
+     "away_score": 17
     }
    ]
   },
@@ -4863,7 +4878,33 @@
    "home": 628,
    "away": 637,
    "played": false,
-   "venue": null
+   "venue": null,
+   "lineup": [
+    {
+     "home_player": null,
+     "home_dbgfnr": null,
+     "away_player": "AT",
+     "away_dbgfnr": 3639
+    },
+    {
+     "home_player": null,
+     "home_dbgfnr": null,
+     "away_player": "GH",
+     "away_dbgfnr": 5782
+    },
+    {
+     "home_player": null,
+     "home_dbgfnr": null,
+     "away_player": "JM",
+     "away_dbgfnr": 14964
+    },
+    {
+     "home_player": null,
+     "home_dbgfnr": null,
+     "away_player": "JL",
+     "away_dbgfnr": 3644
+    }
+   ]
   },
   {
    "date": "2026-12-05T11:00",
@@ -4906,26 +4947,26 @@
    "venue": "Malmø, kl. 15:00",
    "lineup": [
     {
-     "home_player": null,
-     "home_dbgfnr": null,
-     "away_player": "AB",
-     "away_dbgfnr": 4175
+     "home_player": "FC",
+     "home_dbgfnr": 3948,
+     "away_player": "TK",
+     "away_dbgfnr": 5555
     },
     {
-     "home_player": null,
-     "home_dbgfnr": null,
+     "home_player": "GH",
+     "home_dbgfnr": 5782,
      "away_player": "FB",
      "away_dbgfnr": 666
     },
     {
-     "home_player": null,
-     "home_dbgfnr": null,
+     "home_player": "JB",
+     "home_dbgfnr": 1464,
      "away_player": "MH",
      "away_dbgfnr": 15699
     },
     {
-     "home_player": null,
-     "home_dbgfnr": null,
+     "home_player": "TS",
+     "home_dbgfnr": 5650,
      "away_player": "TB",
      "away_dbgfnr": 6472
     }
