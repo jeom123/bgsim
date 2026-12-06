@@ -4,14 +4,22 @@
   "7590": 1203.36,
   "9695": 1247.83,
   "3987": 1108.6,
+  "3639": 1163.94,
+  "3948": 1258.7,
+  "1985": 1054.9,
+  "14964": 1125.17,
   "127": 1116.56,
   "4880": 1232.92,
   "8649": 1071.14,
   "9414": 1222.22,
   "4413": 1277.49,
-  "10": 1238.6
+  "3644": 1168.84,
+  "10": 1238.6,
+  "4059": 1300.43,
+  "5650": 1098.23,
+  "5782": 1120.36
  },
- "scraped_at": "2026-12-06T00:51:05+00:00",
+ "scraped_at": "2026-12-06T13:29:41+00:00",
  "season_id": 37,
  "division_id": 118,
  "source": "https://www.backgammon.dk/KT%2bSenesteS%C3%A6son?season=37&division=118",
@@ -5154,7 +5162,33 @@
    "home": 642,
    "away": 637,
    "played": false,
-   "venue": null
+   "venue": null,
+   "lineup": [
+    {
+     "home_player": null,
+     "home_dbgfnr": null,
+     "away_player": "AT",
+     "away_dbgfnr": 3639
+    },
+    {
+     "home_player": null,
+     "home_dbgfnr": null,
+     "away_player": "FC",
+     "away_dbgfnr": 3948
+    },
+    {
+     "home_player": null,
+     "home_dbgfnr": null,
+     "away_player": "KH",
+     "away_dbgfnr": 1985
+    },
+    {
+     "home_player": null,
+     "home_dbgfnr": null,
+     "away_player": "JM",
+     "away_dbgfnr": 14964
+    }
+   ]
   },
   {
    "date": "2026-12-10T19:00",
@@ -5204,26 +5238,26 @@
    "venue": null,
    "lineup": [
     {
-     "home_player": null,
-     "home_dbgfnr": null,
+     "home_player": "JL",
+     "home_dbgfnr": 3644,
      "away_player": "ES",
      "away_dbgfnr": 10
     },
     {
-     "home_player": null,
-     "home_dbgfnr": null,
+     "home_player": "TT",
+     "home_dbgfnr": 4059,
      "away_player": "JM",
      "away_dbgfnr": 4880
     },
     {
-     "home_player": null,
-     "home_dbgfnr": null,
+     "home_player": "TS",
+     "home_dbgfnr": 5650,
      "away_player": "MP",
      "away_dbgfnr": 8649
     },
     {
-     "home_player": null,
-     "home_dbgfnr": null,
+     "home_player": "GH",
+     "home_dbgfnr": 5782,
      "away_player": "PLF",
      "away_dbgfnr": 4413
     }

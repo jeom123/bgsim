@@ -1954,75 +1954,75 @@
   "n_matches_played": 67,
   "teams": {
    "633": {
-    "title": 0.2953,
-    "final4": 0.785,
-    "relegated": 0.0058,
+    "title": 0.2965,
+    "final4": 0.7856,
+    "relegated": 0.006,
     "strength": 1213.55
    },
    "630": {
-    "title": 0.206,
-    "final4": 0.6621,
-    "relegated": 0.0207,
+    "title": 0.2034,
+    "final4": 0.6615,
+    "relegated": 0.021,
     "strength": 1206.57
    },
    "639": {
-    "title": 0.1265,
-    "final4": 0.5695,
-    "relegated": 0.0364,
+    "title": 0.1255,
+    "final4": 0.5642,
+    "relegated": 0.0378,
     "strength": 1189.65
    },
    "628": {
     "title": 0.1437,
-    "final4": 0.5972,
-    "relegated": 0.0242,
+    "final4": 0.5995,
+    "relegated": 0.0233,
     "strength": 1212.25
    },
    "634": {
-    "title": 0.0836,
-    "final4": 0.4372,
-    "relegated": 0.0651,
+    "title": 0.0864,
+    "final4": 0.4382,
+    "relegated": 0.0663,
     "strength": 1191.42
    },
    "629": {
-    "title": 0.0952,
-    "final4": 0.4549,
-    "relegated": 0.0473,
+    "title": 0.0945,
+    "final4": 0.4557,
+    "relegated": 0.0485,
     "strength": 1227.26
    },
    "647": {
     "title": 0.0158,
     "final4": 0.1636,
-    "relegated": 0.2162,
+    "relegated": 0.2165,
     "strength": 1174.33
    },
    "638": {
-    "title": 0.0219,
-    "final4": 0.1796,
-    "relegated": 0.1987,
+    "title": 0.0224,
+    "final4": 0.1797,
+    "relegated": 0.1994,
     "strength": 1195.53
    },
    "702": {
-    "title": 0.0026,
-    "final4": 0.0429,
-    "relegated": 0.5436,
+    "title": 0.0027,
+    "final4": 0.0436,
+    "relegated": 0.5427,
     "strength": 1159.99
    },
    "642": {
-    "title": 0.0005,
-    "final4": 0.0148,
-    "relegated": 0.6807,
+    "title": 0.0004,
+    "final4": 0.0155,
+    "relegated": 0.6719,
     "strength": 1149.37
    },
    "631": {
-    "title": 0.009,
-    "final4": 0.0893,
-    "relegated": 0.3463,
+    "title": 0.0086,
+    "final4": 0.0895,
+    "relegated": 0.3473,
     "strength": 1202.65
    },
    "637": {
     "title": 0.0001,
-    "final4": 0.0038,
-    "relegated": 0.8149,
+    "final4": 0.0036,
+    "relegated": 0.8194,
     "strength": 1163.16
    }
   }
