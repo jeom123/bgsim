@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Elitedivisionen: what if the match format changed?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Zilla+Slab:wght@600&display=swap">
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:#F5F7F5; --surface:#FFFFFF; --ink:#17201D; --muted:#5B6763;
+  --accent:#0E6B57; --line:#DCE3E0; --grid:#E8EDEB; --neutral:#A7B3AF;
+  --hover:#EEF4F1; --accent-soft:#E1EEE9; --dot:#808D89; --shadow:0 6px 24px rgba(15,21,19,.16);
+  --f-display:"Zilla Slab",Rockwell,"Roboto Slab",Georgia,serif;
+  --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0F1513; --surface:#17201D; --ink:#E4EBE8; --muted:#93A29D;
+    --accent:#3FB193; --line:#2B3632; --grid:#232D2A; --neutral:#5F6E69;
+    --hover:#1D2925; --accent-soft:#18332B; --dot:#6C7B76; --shadow:0 6px 24px rgba(0,0,0,.5);
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.55;-webkit-text-size-adjust:100%}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:2px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}
+h1,h2{margin:0;text-wrap:balance}
+p{margin:0}
+.page{max-width:980px;margin:0 auto;padding-inline:max(16px,3vw);padding-block:28px 48px;display:flex;flex-direction:column;gap:32px}
+.top{display:grid;gap:12px;border-bottom:1px solid var(--line);padding-bottom:20px}
+.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:500}
+h1{font-family:var(--f-display);font-weight:600;font-size:clamp(26px,4.2vw,38px);line-height:1.12}
+h2{font-family:var(--f-display);font-weight:600;font-size:21px;line-height:1.2}
+.lede{font-size:17px;max-width:68ch}
+section{display:grid;gap:14px}
+.sub{color:var(--muted);font-size:14px;max-width:75ch}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:grid;gap:2px}
+.tile .lab{font-size:13px;color:var(--muted)}
+.tile .val{font-size:30px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.15}
+.tile .fmt{font-weight:600}
+.tile .note{font-size:13px;color:var(--muted)}
+.tile.now{border-color:var(--accent)}
+.points{margin:0;padding-left:20px;display:grid;gap:8px;max-width:75ch}
+.chart{position:relative}
+.chart{min-width:600px}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart text{font-family:var(--f-body);font-size:12px;fill:var(--muted);font-variant-numeric:tabular-nums}
+.chart text.dl{fill:var(--ink);font-weight:500;font-size:12.5px}
+.chart .gl{stroke:var(--grid);stroke-width:1}
+.chart .ax{stroke:var(--line);stroke-width:1}
+.chart .lim{stroke:var(--neutral);stroke-width:1}
+.chart .leader{stroke:var(--muted);stroke-width:1}
+.chart circle.o{fill:var(--dot);stroke:var(--surface);stroke-width:1.5}
+.chart circle.h{fill:var(--accent);stroke:var(--surface);stroke-width:2}
+.chart circle.focus{fill:none;stroke:var(--ink);stroke-width:1.5}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.tip{position:absolute;pointer-events:none;background:var(--surface);border:1px solid var(--line);border-radius:8px;box-shadow:var(--shadow);padding:8px 10px;font-size:13px;min-width:180px;z-index:2}
+.tip b{display:block;margin-bottom:2px}
+.tip div{display:flex;justify-content:space-between;gap:14px;font-variant-numeric:tabular-nums}
+.tip span{color:var(--muted)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:7px 10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{font-size:12px;font-weight:500;color:var(--muted);vertical-align:bottom;white-space:normal;line-height:1.3}
+thead th button{all:unset;cursor:pointer;color:inherit}
+thead th button:hover{color:var(--ink)}
+thead th[aria-sort] button{color:var(--ink);font-weight:600}
+tbody tr:hover{background:var(--hover)}
+tr.now td{background:var(--accent-soft);font-weight:500}
+td .each{color:var(--muted);font-size:12.5px;margin-left:6px}
+.tag{display:inline-block;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--accent);border:1px solid var(--accent);border-radius:4px;padding:0 5px;margin-left:8px;font-weight:500}
+.controls{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px;align-items:center}
+.controls label{display:flex;gap:6px;align-items:center;cursor:pointer}
+.method ul{margin:0;padding-left:20px;display:grid;gap:8px;font-size:14px;max-width:80ch}
+footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:16px}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="top">
+    <p class="eyebrow">Side project · Elitedivisionen format lab</p>
+    <h1>Would another match format crown the best team more often?</h1>
+    <p class="lede" id="lede"></p>
+  </header>
+
+  <section aria-labelledby="h-key">
+    <h2 id="h-key">Chance that the strongest team becomes champion</h2>
+    <div class="tiles" id="tiles"></div>
+    <ul class="points" id="points"></ul>
+  </section>
+
+  <section aria-labelledby="h-chart">
+    <h2 id="h-chart">More points played, more deserving champion</h2>
+    <p class="sub">Each dot is one format that fits in the time limit. Horizontal: typical length of the evening. Vertical: share of simulated seasons in which the strongest team wins the title. Formats with the same number of points per player do about equally well, however the points are cut into matches. The lower edge of the cloud is the very short matches, which lose more of the evening to setting up between matches.</p>
+    <div class="card scroll">
+      <div class="legend"><span><i style="background:var(--accent)"></i>Formats discussed above</span><span><i style="background:var(--dot)"></i>Other formats</span></div>
+      <div class="chart" id="chart"></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-table">
+    <h2 id="h-table">All formats</h2>
+    <p class="sub">A format is written as individual matches per team match × match length; “each” is what one player plays against their one opponent. The table starts with the longest evening for each match length plus the formats discussed above. Click a column heading to sort.</p>
+    <div class="controls">
+      <label><input type="checkbox" id="all"> Show all <span id="nall"></span> formats</label>
+    </div>
+    <div class="card scroll"><table id="tbl"><thead></thead><tbody></tbody></table></div>
+  </section>
+
+  <section aria-labelledby="h-teams">
+    <h2 id="h-teams">Title chance for every team</h2>
+    <p class="sub">Teams are listed by strength and not named. A longer evening moves title chances from the lower half to the strongest teams.</p>
+    <div class="card scroll"><table id="teams"><thead></thead><tbody></tbody></table></div>
+  </section>
+
+  <section class="method" aria-labelledby="h-method">
+    <h2 id="h-method">Method and assumptions</h2>
+    <ul id="method"></ul>
+  </section>
+
+  <footer>
+    Side project to the <a href="../">Elitedivisionen simulation</a>. Not affiliated with DBgF.
+    Code: <a href="https://github.com/jeom123/bgsim/tree/main/formats">github.com/jeom123/bgsim/formats</a>.
+  </footer>
+</div>
+
+<script>
+const D = {"snapshot_date":"2026-12-06","strengths":[1227.3,1213.6,1212.3,1206.6,1202.7,1195.5,1191.4,1189.6,1174.3,1163.2,1160.0,1149.4],"n_sims":200000,"players":4,"time_limit_min":240,"min_per_point":6.5,"min_per_match":5.0,"final_four":4,"relegated":3,"formats":[{"k":1,"n":1,"games":4,"points":1,"minutes":11.5,"p_game_avg":0.5082,"match_avg":[0.325,0.3747,0.3003],"match_top2":[0.3184,0.375,0.3066],"match_extremes":[0.3468,0.3735,0.2797],"title":[0.1208,0.1033,0.1023,0.0962,0.0933,0.0847,0.0829,0.0794,0.0688,0.0598,0.0579,0.0507],"final4":[0.4114,0.379,0.3776,0.3669,0.3579,0.3421,0.3351,0.3294,0.3004,0.2759,0.2721,0.2522],"relegated":[0.1881,0.2087,0.2112,0.2212,0.2278,0.2381,0.2442,0.2495,0.2777,0.2999,0.3056,0.328],"best_first_regular":0.1171,"top4_correct":1.535,"bottom3_correct":0.933,"spearman":0.1241,"mean_abs_place_error":3.671},{"k":2,"n":1,"games":8,"points":2,"minutes":23.0,"p_game_avg":0.5082,"match_avg":[0.3815,0.273,0.3455],"match_top2":[0.3719,0.2734,0.3547],"match_extremes":[0.4133,0.2712,0.3155],"title":[0.1351,0.1123,0.109,0.101,0.0948,0.0849,0.0813,0.0786,0.0631,0.0504,0.0481,0.0413],"final4":[0.4441,0.4013,0.3965,0.3777,0.3665,0.3439,0.3337,0.3281,0.2862,0.2547,0.2448,0.2225],"relegated":[0.163,0.1901,0.1942,0.2076,0.2158,0.2337,0.2435,0.2467,0.2897,0.3203,0.3318,0.3636],"best_first_regular":0.1307,"top4_correct":1.62,"bottom3_correct":1.016,"spearman":0.1758,"mean_abs_place_error":3.542},{"k":3,"n":1,"games":12,"points":3,"minutes":34.5,"p_game_avg":0.5082,"match_avg":[0.4097,0.2251,0.3652],"match_top2":[0.3979,0.2255,0.3766],"match_extremes":[0.449,0.2229,0.3281],"title":[0.1503,0.1161,0.1148,0.1038,0.0967,0.0861,0.0787,0.0764,0.0561,0.045,0.0417,0.0344],"final4":[0.4715,0.4144,0.4101,0.39,0.3735,0.348,0.3322,0.3258,0.2723,0.2361,0.2284,0.1977],"relegated":[0.1462,0.1785,0.1821,0.1975,0.2081,0.2298,0.2403,0.2462,0.2979,0.3367,0.3495,0.3872],"best_first_regular":0.1442,"top4_correct":1.686,"bottom3_correct":1.073,"spearman":0.2141,"mean_abs_place_error":3.446},{"k":4,"n":1,"games":16,"points":4,"minutes":46.0,"p_game_avg":0.5082,"match_avg":[0.4279,0.1958,0.3763],"match_top2":[0.4142,0.1963,0.3895],"match_extremes":[0.4735,0.1932,0.3333],"title":[0.1608,0.1214,0.1195,0.1058,0.0983,0.0843,0.077,0.0752,0.0519,0.0403,0.037,0.0285],"final4":[0.4911,0.4255,0.4224,0.3974,0.3805,0.35,0.3298,0.3237,0.263,0.2226,0.2125,0.1816],"relegated":[0.1322,0.1698,0.1717,0.1896,0.2013,0.2231,0.2406,0.2452,0.3026,0.3489,0.3642,0.4108],"best_first_regular":0.155,"top4_correct":1.736,"bottom3_correct":1.124,"spearman":0.2448,"mean_abs_place_error":3.367},{"k":5,"n":1,"games":20,"points":5,"minutes":57.5,"p_game_avg":0.5082,"match_avg":[0.4412,0.1755,0.3833],"match_top2":[0.4258,0.1761,0.3981],"match_extremes":[0.4921,0.1727,0.3352],"title":[0.17,0.1269,0.1231,0.1081,0.0978,0.0844,0.0742,0.0721,0.049,0.0365,0.0331,0.0247],"final4":[0.5095,0.4386,0.4319,0.4036,0.3844,0.3507,0.327,0.3212,0.2543,0.2132,0.2,0.1656],"relegated":[0.1222,0.1589,0.1649,0.1816,0.1942,0.2196,0.2376,0.2447,0.3085,0.3606,0.3772,0.4302],"best_first_regular":0.1631,"top4_correct":1.784,"bottom3_correct":1.168,"spearman":0.2715,"mean_abs_place_error":3.297},{"k":6,"n":1,"games":24,"points":6,"minutes":69.0,"p_game_avg":0.5082,"match_avg":[0.4515,0.1604,0.388],"match_top2":[0.4347,0.1611,0.4042],"match_extremes":[0.5074,0.1573,0.3353],"title":[0.1801,0.1302,0.1256,0.1109,0.0991,0.082,0.0735,0.0697,0.045,0.0325,0.0294,0.022],"final4":[0.525,0.4471,0.4413,0.4105,0.3873,0.3484,0.3275,0.3205,0.2476,0.201,0.1901,0.1537],"relegated":[0.1121,0.1521,0.1563,0.1741,0.1893,0.2195,0.2335,0.2416,0.3136,0.3723,0.387,0.4488],"best_first_regular":0.1721,"top4_correct":1.824,"bottom3_correct":1.208,"spearman":0.2951,"mean_abs_place_error":3.235},{"k":7,"n":1,"games":28,"points":7,"minutes":80.5,"p_game_avg":0.5082,"match_avg":[0.46,0.1486,0.3913],"match_top2":[0.4418,0.1493,0.4088],"match_extremes":[0.5203,0.1453,0.3344],"title":[0.1888,0.1333,0.1285,0.111,0.0995,0.0813,0.0719,0.0687,0.0419,0.0301,0.0263,0.0189],"final4":[0.5427,0.4569,0.4493,0.4151,0.3911,0.3513,0.3273,0.3169,0.2373,0.1911,0.1789,0.142],"relegated":[0.1036,0.1447,0.1485,0.1675,0.1839,0.2139,0.2321,0.2405,0.3184,0.3817,0.3997,0.4655],"best_first_regular":0.1799,"top4_correct":1.864,"bottom3_correct":1.247,"spearman":0.3182,"mean_abs_place_error":3.175},{"k":8,"n":1,"games":32,"points":8,"minutes":92.0,"p_game_avg":0.5082,"match_avg":[0.4672,0.1391,0.3937],"match_top2":[0.4477,0.1398,0.4124],"match_extremes":[0.5316,0.1355,0.3329],"title":[0.1963,0.1354,0.1296,0.1119,0.0996,0.0799,0.0704,0.0679,0.0411,0.0271,0.0246,0.0161],"final4":[0.5552,0.4651,0.4543,0.4193,0.3954,0.3506,0.3267,0.3163,0.2333,0.1829,0.1706,0.1304],"relegated":[0.0968,0.1367,0.1432,0.1648,0.1787,0.2096,0.2289,0.2377,0.3221,0.3903,0.4096,0.4817],"best_first_regular":0.1862,"top4_correct":1.894,"bottom3_correct":1.282,"spearman":0.3374,"mean_abs_place_error":3.122},{"k":9,"n":1,"games":36,"points":9,"minutes":103.5,"p_game_avg":0.5082,"match_avg":[0.4734,0.1311,0.3954],"match_top2":[0.4528,0.1319,0.4153],"match_extremes":[0.5416,0.1274,0.331],"title":[0.2031,0.1377,0.1343,0.1123,0.0985,0.0794,0.0698,0.0655,0.0381,0.0249,0.0222,0.0142],"final4":[0.5679,0.4719,0.4642,0.4241,0.3973,0.3512,0.3229,0.3148,0.2267,0.1742,0.162,0.1227],"relegated":[0.0886,0.1322,0.135,0.1593,0.1725,0.2065,0.2298,0.2368,0.3266,0.3991,0.4192,0.4945],"best_first_regular":0.1943,"top4_correct":1.928,"bottom3_correct":1.313,"spearman":0.356,"mean_abs_place_error":3.073},{"k":10,"n":1,"games":40,"points":10,"minutes":115.0,"p_game_avg":0.5082,"match_avg":[0.4789,0.1244,0.3967],"match_top2":[0.4572,0.1252,0.4176],"match_extremes":[0.5507,0.1204,0.3288],"title":[0.2098,0.1412,0.135,0.112,0.1004,0.0788,0.0677,0.0634,0.036,0.0233,0.0196,0.0128],"final4":[0.5791,0.4802,0.4696,0.4266,0.4009,0.3517,0.3228,0.3114,0.2214,0.1683,0.1535,0.1146],"relegated":[0.0833,0.1262,0.1295,0.1528,0.1708,0.2046,0.227,0.2361,0.3289,0.4042,0.4288,0.5078],"best_first_regular":0.2003,"top4_correct":1.956,"bottom3_correct":1.341,"spearman":0.3726,"mean_abs_place_error":3.028},{"k":11,"n":1,"games":44,"points":11,"minutes":126.5,"p_game_avg":0.5082,"match_avg":[0.4838,0.1186,0.3976],"match_top2":[0.461,0.1194,0.4195],"match_extremes":[0.5591,0.1144,0.3265],"title":[0.2187,0.1412,0.1377,0.1145,0.0975,0.0766,0.0658,0.063,0.0341,0.0209,0.0187,0.0111],"final4":[0.5912,0.4842,0.475,0.4341,0.401,0.3517,0.3211,0.3112,0.2167,0.1605,0.1476,0.1056],"relegated":[0.0791,0.1204,0.1248,0.1481,0.166,0.2014,0.2246,0.2336,0.3299,0.4135,0.4388,0.5198],"best_first_regular":0.208,"top4_correct":1.985,"bottom3_correct":1.372,"spearman":0.3879,"mean_abs_place_error":2.985},{"k":12,"n":1,"games":48,"points":12,"minutes":138.0,"p_game_avg":0.5082,"match_avg":[0.4883,0.1135,0.3982],"match_top2":[0.4645,0.1144,0.4211],"match_extremes":[0.5668,0.1092,0.3241],"title":[0.2247,0.1436,0.1387,0.115,0.0983,0.0753,0.0649,0.0612,0.0322,0.0194,0.0166,0.01],"final4":[0.602,0.4916,0.4846,0.4353,0.4056,0.3496,0.3193,0.3077,0.2113,0.1543,0.1385,0.1003],"relegated":[0.0721,0.1153,0.1198,0.1436,0.1621,0.1969,0.2219,0.2326,0.3348,0.4201,0.4483,0.5326],"best_first_regular":0.2135,"top4_correct":2.013,"bottom3_correct":1.401,"spearman":0.4044,"mean_abs_place_error":2.94},{"k":13,"n":1,"games":52,"points":13,"minutes":149.5,"p_game_avg":0.5082,"match_avg":[0.4924,0.109,0.3986],"match_top2":[0.4676,0.1099,0.4225],"match_extremes":[0.5739,0.1045,0.3216],"title":[0.2296,0.1459,0.1396,0.1148,0.0982,0.0749,0.0644,0.0595,0.0306,0.0182,0.0156,0.0088],"final4":[0.6098,0.4974,0.4877,0.4392,0.407,0.3501,0.3213,0.305,0.2057,0.1488,0.1346,0.0934],"relegated":[0.0685,0.1107,0.1162,0.1412,0.1578,0.195,0.2191,0.2306,0.3365,0.4273,0.4543,0.5428],"best_first_regular":0.2183,"top4_correct":2.034,"bottom3_correct":1.424,"spearman":0.4165,"mean_abs_place_error":2.905},{"k":14,"n":1,"games":56,"points":14,"minutes":161.0,"p_game_avg":0.5082,"match_avg":[0.4961,0.105,0.3989],"match_top2":[0.4704,0.106,0.4236],"match_extremes":[0.5807,0.1003,0.319],"title":[0.2372,0.1478,0.1401,0.1147,0.099,0.074,0.0618,0.0577,0.0286,0.017,0.0139,0.0081],"final4":[0.6196,0.5039,0.492,0.4438,0.4097,0.3506,0.3164,0.305,0.1998,0.1436,0.1277,0.0878],"relegated":[0.0629,0.1069,0.1112,0.1337,0.1539,0.1928,0.2185,0.2295,0.3407,0.4343,0.4624,0.5531],"best_first_regular":0.2248,"top4_correct":2.059,"bottom3_correct":1.45,"spearman":0.4314,"mean_abs_place_error":2.865},{"k":15,"n":1,"games":60,"points":15,"minutes":172.5,"p_game_avg":0.5082,"match_avg":[0.4996,0.1014,0.399],"match_top2":[0.4731,0.1024,0.4246],"match_extremes":[0.587,0.0966,0.3164],"title":[0.2402,0.1487,0.1419,0.1157,0.099,0.0736,0.0616,0.056,0.0274,0.0151,0.0131,0.0078],"final4":[0.6285,0.5082,0.4965,0.4461,0.4128,0.3493,0.3152,0.3032,0.1966,0.1371,0.1231,0.0836],"relegated":[0.0599,0.1029,0.1086,0.1313,0.1512,0.1906,0.216,0.2281,0.3413,0.4388,0.4687,0.5626],"best_first_regular":0.2284,"top4_correct":2.079,"bottom3_correct":1.47,"spearman":0.4419,"mean_abs_place_error":2.833},{"k":16,"n":1,"games":64,"points":16,"minutes":184.0,"p_game_avg":0.5082,"match_avg":[0.5029,0.0981,0.399],"match_top2":[0.4755,0.0991,0.4254],"match_extremes":[0.593,0.0932,0.3139],"title":[0.2487,0.1494,0.1442,0.1142,0.0974,0.072,0.0598,0.0558,0.026,0.0145,0.0116,0.0065],"final4":[0.6375,0.5136,0.5014,0.4484,0.4127,0.3506,0.3148,0.3015,0.1924,0.1323,0.1171,0.0777],"relegated":[0.0561,0.0982,0.1037,0.1283,0.1472,0.1888,0.2153,0.2241,0.3438,0.4438,0.4758,0.575],"best_first_regular":0.2357,"top4_correct":2.101,"bottom3_correct":1.494,"spearman":0.4548,"mean_abs_place_error":2.797},{"k":17,"n":1,"games":68,"points":17,"minutes":195.5,"p_game_avg":0.5082,"match_avg":[0.506,0.0952,0.3989],"match_top2":[0.4777,0.0962,0.4261],"match_extremes":[0.5987,0.09,0.3113],"title":[0.2536,0.1513,0.1449,0.1141,0.0969,0.0719,0.0586,0.054,0.0246,0.0134,0.011,0.0057],"final4":[0.6454,0.5169,0.5058,0.4504,0.4165,0.3503,0.3147,0.298,0.189,0.1262,0.1131,0.0737],"relegated":[0.0529,0.0969,0.1007,0.1249,0.1443,0.1848,0.212,0.2235,0.3461,0.4512,0.4804,0.5824],"best_first_regular":0.241,"top4_correct":2.119,"bottom3_correct":1.514,"spearman":0.4648,"mean_abs_place_error":2.768},{"k":18,"n":1,"games":72,"points":18,"minutes":207.0,"p_game_avg":0.5082,"match_avg":[0.5089,0.0924,0.3987],"match_top2":[0.4798,0.0935,0.4267],"match_extremes":[0.6041,0.0872,0.3087],"title":[0.259,0.1533,0.1441,0.1138,0.0965,0.0709,0.0568,0.0532,0.0239,0.0128,0.0105,0.0051],"final4":[0.6554,0.5228,0.5096,0.4534,0.4166,0.3479,0.312,0.2962,0.1847,0.1236,0.1084,0.0693],"relegated":[0.0499,0.092,0.0971,0.1222,0.1415,0.1836,0.2108,0.2222,0.3474,0.4533,0.4869,0.5929],"best_first_regular":0.2452,"top4_correct":2.141,"bottom3_correct":1.533,"spearman":0.4758,"mean_abs_place_error":2.735},{"k":19,"n":1,"games":76,"points":19,"minutes":218.5,"p_game_avg":0.5082,"match_avg":[0.5117,0.0899,0.3984],"match_top2":[0.4818,0.091,0.4272],"match_extremes":[0.6093,0.0845,0.3062],"title":[0.2642,0.1547,0.1467,0.1147,0.0949,0.0691,0.0566,0.0512,0.0222,0.0116,0.0095,0.0046],"final4":[0.6625,0.5289,0.5171,0.4574,0.4174,0.3465,0.31,0.2951,0.1795,0.1176,0.103,0.065],"relegated":[0.0471,0.0885,0.0936,0.1182,0.1384,0.1815,0.2093,0.2198,0.3511,0.4598,0.4923,0.6004],"best_first_regular":0.2506,"top4_correct":2.166,"bottom3_correct":1.553,"spearman":0.4872,"mean_abs_place_error":2.702},{"k":20,"n":1,"games":80,"points":20,"minutes":230.0,"p_game_avg":0.5082,"match_avg":[0.5143,0.0876,0.3982],"match_top2":[0.4837,0.0887,0.4276],"match_extremes":[0.6143,0.0821,0.3036],"title":[0.2688,0.1563,0.1474,0.1138,0.0942,0.0689,0.0556,0.0497,0.0218,0.011,0.0084,0.0041],"final4":[0.6689,0.5329,0.5184,0.4594,0.4182,0.3484,0.3117,0.2937,0.175,0.1145,0.0985,0.0605],"relegated":[0.0445,0.0838,0.0907,0.1149,0.136,0.1788,0.2045,0.2182,0.3524,0.4658,0.5008,0.6096],"best_first_regular":0.2541,"top4_correct":2.18,"bottom3_correct":1.576,"spearman":0.4969,"mean_abs_place_error":2.674},{"k":1,"n":3,"games":4,"points":3,"minutes":24.5,"p_game_avg":0.5143,"match_avg":[0.3343,0.3741,0.2916],"match_top2":[0.3228,0.3749,0.3023],"match_extremes":[0.3728,0.3705,0.2567],"title":[0.1486,0.1177,0.1151,0.1034,0.0967,0.0848,0.0778,0.0773,0.0562,0.046,0.0425,0.034],"final4":[0.4706,0.4155,0.4112,0.388,0.3733,0.3455,0.3317,0.3268,0.2724,0.2397,0.2277,0.1976],"relegated":[0.1479,0.1783,0.1825,0.1955,0.2084,0.2295,0.2403,0.2459,0.2981,0.3342,0.3492,0.3901],"best_first_regular":0.1437,"top4_correct":1.685,"bottom3_correct":1.074,"spearman":0.2134,"mean_abs_place_error":3.447},{"k":2,"n":3,"games":8,"points":6,"minutes":49.0,"p_game_avg":0.5143,"match_avg":[0.395,0.2722,0.3328],"match_top2":[0.3783,0.2732,0.3484],"match_extremes":[0.4508,0.2669,0.2823],"title":[0.179,0.1296,0.1263,0.1092,0.0994,0.0823,0.0739,0.0711,0.0452,0.0332,0.0295,0.0213],"final4":[0.5241,0.4494,0.4426,0.4095,0.3855,0.35,0.3289,0.3205,0.2476,0.2025,0.1877,0.1517],"relegated":[0.1132,0.1502,0.1557,0.1743,0.191,0.2174,0.2343,0.2405,0.3139,0.3706,0.3918,0.4472],"best_first_regular":0.1714,"top4_correct":1.826,"bottom3_correct":1.21,"spearman":0.296,"mean_abs_place_error":3.233},{"k":3,"n":3,"games":12,"points":9,"minutes":73.5,"p_game_avg":0.5143,"match_avg":[0.4264,0.224,0.3495],"match_top2":[0.4058,0.2253,0.3689],"match_extremes":[0.4951,0.2176,0.2873],"title":[0.2028,0.1384,0.134,0.1116,0.0998,0.0797,0.0684,0.0654,0.0376,0.0254,0.0224,0.0145],"final4":[0.5659,0.4759,0.4637,0.4214,0.3986,0.3498,0.3235,0.3144,0.2264,0.1754,0.1627,0.1222],"relegated":[0.0888,0.1305,0.1358,0.1582,0.1748,0.2067,0.2291,0.2361,0.3275,0.3984,0.4213,0.4928],"best_first_regular":0.193,"top4_correct":1.927,"bottom3_correct":1.313,"spearman":0.3557,"mean_abs_place_error":3.074},{"k":4,"n":3,"games":16,"points":12,"minutes":98.0,"p_game_avg":0.5143,"match_avg":[0.4473,0.1946,0.3581],"match_top2":[0.4234,0.1961,0.3805],"match_extremes":[0.5265,0.1871,0.2863],"title":[0.224,0.1451,0.1378,0.1145,0.0981,0.0761,0.0656,0.0602,0.0319,0.0193,0.0172,0.0101],"final4":[0.6015,0.4947,0.4824,0.4371,0.4053,0.3508,0.3202,0.3061,0.2104,0.1528,0.1396,0.0992],"relegated":[0.0732,0.1145,0.12,0.1433,0.1619,0.197,0.2215,0.2327,0.3355,0.4218,0.4472,0.5314],"best_first_regular":0.2131,"top4_correct":2.016,"bottom3_correct":1.4,"spearman":0.4045,"mean_abs_place_error":2.939},{"k":5,"n":3,"games":20,"points":15,"minutes":122.5,"p_game_avg":0.5143,"match_avg":[0.4628,0.1742,0.363],"match_top2":[0.4361,0.1759,0.388],"match_extremes":[0.5512,0.1659,0.2829],"title":[0.2422,0.1471,0.1415,0.1149,0.0988,0.0735,0.0606,0.0569,0.0274,0.0165,0.0135,0.0071],"final4":[0.6307,0.5073,0.4964,0.4471,0.4125,0.3485,0.3172,0.303,0.1954,0.1375,0.122,0.0824],"relegated":[0.061,0.1026,0.1078,0.1317,0.1502,0.1905,0.2174,0.2279,0.3421,0.4386,0.4674,0.5629],"best_first_regular":0.2312,"top4_correct":2.082,"bottom3_correct":1.469,"spearman":0.443,"mean_abs_place_error":2.831},{"k":6,"n":3,"games":24,"points":18,"minutes":147.0,"p_game_avg":0.5143,"match_avg":[0.4752,0.159,0.3658],"match_top2":[0.446,0.1608,0.3932],"match_extremes":[0.5717,0.1499,0.2784],"title":[0.259,0.1535,0.1449,0.1139,0.0967,0.07,0.0581,0.052,0.0239,0.0128,0.0103,0.0049],"final4":[0.6545,0.5239,0.5107,0.455,0.4164,0.3486,0.3115,0.2963,0.1848,0.1227,0.1073,0.0683],"relegated":[0.0505,0.092,0.0976,0.1208,0.141,0.184,0.2093,0.2235,0.3473,0.4537,0.4873,0.5931],"best_first_regular":0.245,"top4_correct":2.144,"bottom3_correct":1.534,"spearman":0.4763,"mean_abs_place_error":2.735},{"k":7,"n":3,"games":28,"points":21,"minutes":171.5,"p_game_avg":0.5143,"match_avg":[0.4856,0.1471,0.3673],"match_top2":[0.454,0.1491,0.3969],"match_extremes":[0.5894,0.1374,0.2733],"title":[0.2718,0.1583,0.1472,0.1141,0.0943,0.0675,0.0538,0.0502,0.0207,0.0103,0.0079,0.0039],"final4":[0.6752,0.5361,0.5227,0.4611,0.4192,0.3485,0.3073,0.2924,0.1737,0.1091,0.0962,0.0583],"relegated":[0.0419,0.0827,0.0866,0.1113,0.1327,0.1757,0.2045,0.2184,0.3546,0.4716,0.5036,0.6164],"best_first_regular":0.2579,"top4_correct":2.195,"bottom3_correct":1.592,"spearman":0.5053,"mean_abs_place_error":2.649},{"k":8,"n":3,"games":32,"points":24,"minutes":196.0,"p_game_avg":0.5143,"match_avg":[0.4945,0.1374,0.3681],"match_top2":[0.4608,0.1395,0.3997],"match_extremes":[0.6049,0.1271,0.268],"title":[0.2861,0.1602,0.1493,0.1141,0.0944,0.0639,0.0509,0.0448,0.0178,0.0088,0.0069,0.0029],"final4":[0.6951,0.5498,0.5329,0.4677,0.4247,0.3475,0.303,0.286,0.1602,0.0997,0.0849,0.0485],"relegated":[0.0353,0.0734,0.0795,0.1041,0.1244,0.1689,0.1993,0.2132,0.3588,0.4825,0.5214,0.6393],"best_first_regular":0.2716,"top4_correct":2.246,"bottom3_correct":1.643,"spearman":0.532,"mean_abs_place_error":2.569},{"k":9,"n":3,"games":36,"points":27,"minutes":220.5,"p_game_avg":0.5143,"match_avg":[0.5023,0.1294,0.3683],"match_top2":[0.4666,0.1316,0.4018],"match_extremes":[0.6189,0.1185,0.2626],"title":[0.3013,0.1606,0.1503,0.1144,0.0912,0.061,0.0487,0.0429,0.0158,0.0066,0.0051,0.0021],"final4":[0.712,0.558,0.5444,0.4759,0.4272,0.3442,0.3002,0.2818,0.1502,0.0893,0.0757,0.0409],"relegated":[0.0305,0.0664,0.0716,0.0969,0.1158,0.1629,0.1938,0.2075,0.363,0.4954,0.5358,0.6605],"best_first_regular":0.2835,"top4_correct":2.29,"bottom3_correct":1.692,"spearman":0.5552,"mean_abs_place_error":2.498},{"k":1,"n":5,"games":4,"points":5,"minutes":37.5,"p_game_avg":0.5184,"match_avg":[0.3408,0.3736,0.2857],"match_top2":[0.3258,0.3748,0.2994],"match_extremes":[0.3909,0.3675,0.2415],"title":[0.171,0.1258,0.1228,0.1078,0.099,0.0839,0.0756,0.072,0.0488,0.0354,0.0335,0.0244],"final4":[0.5116,0.4372,0.4317,0.4036,0.384,0.3488,0.3305,0.3226,0.2538,0.212,0.1996,0.1646],"relegated":[0.1205,0.1587,0.164,0.1818,0.195,0.2213,0.2358,0.2432,0.3094,0.3603,0.3782,0.4319],"best_first_regular":0.1636,"top4_correct":1.784,"bottom3_correct":1.17,"spearman":0.2731,"mean_abs_place_error":3.295},{"k":2,"n":5,"games":8,"points":10,"minutes":75.0,"p_game_avg":0.5184,"match_avg":[0.4044,0.2713,0.3242],"match_top2":[0.3827,0.2731,0.3442],"match_extremes":[0.4769,0.2627,0.2604],"title":[0.21,0.1404,0.1349,0.1126,0.0999,0.0787,0.0681,0.0632,0.0359,0.023,0.0205,0.0128],"final4":[0.5805,0.4794,0.47,0.4276,0.4013,0.3494,0.3229,0.3111,0.2222,0.1679,0.1533,0.1143],"relegated":[0.0838,0.1265,0.1316,0.1514,0.1699,0.2055,0.2259,0.2356,0.3282,0.4059,0.4277,0.5082],"best_first_regular":0.2018,"top4_correct":1.958,"bottom3_correct":1.342,"spearman":0.3725,"mean_abs_place_error":3.027},{"k":3,"n":5,"games":12,"points":15,"minutes":112.5,"p_game_avg":0.5184,"match_avg":[0.438,0.223,0.339],"match_top2":[0.4113,0.2252,0.3636],"match_extremes":[0.5268,0.2124,0.2608],"title":[0.2397,0.1489,0.1423,0.1153,0.0989,0.0728,0.0622,0.0563,0.0274,0.016,0.0126,0.0076],"final4":[0.6283,0.5078,0.4983,0.4463,0.4128,0.3499,0.3173,0.302,0.1958,0.1358,0.1217,0.0839],"relegated":[0.0602,0.1035,0.1084,0.1323,0.1496,0.1904,0.217,0.2275,0.3427,0.4391,0.4672,0.5619],"best_first_regular":0.2275,"top4_correct":2.081,"bottom3_correct":1.468,"spearman":0.442,"mean_abs_place_error":2.834},{"k":4,"n":5,"games":16,"points":20,"minutes":150.0,"p_game_avg":0.5184,"match_avg":[0.4606,0.1934,0.346],"match_top2":[0.4297,0.1959,0.3744],"match_extremes":[0.5628,0.1812,0.256],"title":[0.2679,0.1556,0.1487,0.1134,0.0955,0.0683,0.055,0.05,0.0214,0.0111,0.009,0.0042],"final4":[0.6685,0.5317,0.52,0.4592,0.4198,0.3472,0.3098,0.2932,0.1756,0.1131,0.1002,0.0617],"relegated":[0.0446,0.0854,0.0907,0.1145,0.1354,0.1777,0.206,0.2191,0.3542,0.4649,0.4974,0.61],"best_first_regular":0.2533,"top4_correct":2.179,"bottom3_correct":1.572,"spearman":0.4963,"mean_abs_place_error":2.675},{"k":5,"n":5,"games":20,"points":25,"minutes":187.5,"p_game_avg":0.5184,"match_avg":[0.4777,0.1729,0.3494],"match_top2":[0.4432,0.1757,0.3811],"match_extremes":[0.5912,0.1594,0.2494],"title":[0.293,0.1602,0.1486,0.1129,0.0929,0.0633,0.0505,0.0448,0.0172,0.008,0.006,0.0025],"final4":[0.7019,0.551,0.5379,0.4695,0.4265,0.3448,0.3014,0.2834,0.159,0.0962,0.0823,0.0463],"relegated":[0.0331,0.071,0.0769,0.101,0.1221,0.1671,0.1977,0.2113,0.3598,0.4879,0.5251,0.647],"best_first_regular":0.2755,"top4_correct":2.26,"bottom3_correct":1.66,"spearman":0.5398,"mean_abs_place_error":2.545},{"k":6,"n":5,"games":24,"points":30,"minutes":225.0,"p_game_avg":0.5184,"match_avg":[0.4915,0.1575,0.3509],"match_top2":[0.4538,0.1606,0.3856],"match_extremes":[0.615,0.1429,0.2421],"title":[0.3117,0.161,0.1524,0.1144,0.0895,0.0593,0.0454,0.041,0.0138,0.0059,0.0041,0.0015],"final4":[0.7269,0.5666,0.5521,0.4807,0.4299,0.3419,0.2968,0.2765,0.1442,0.0816,0.0677,0.035],"relegated":[0.0255,0.0609,0.0658,0.0894,0.1099,0.1552,0.1886,0.2049,0.3647,0.5083,0.5495,0.6773],"best_first_regular":0.2937,"top4_correct":2.326,"bottom3_correct":1.735,"spearman":0.5746,"mean_abs_place_error":2.437},{"k":1,"n":7,"games":4,"points":7,"minutes":50.5,"p_game_avg":0.5217,"match_avg":[0.3461,0.373,0.2809],"match_top2":[0.3283,0.3747,0.297],"match_extremes":[0.4058,0.3646,0.2295],"title":[0.1862,0.1339,0.129,0.1118,0.0996,0.0805,0.0721,0.0692,0.0424,0.0297,0.027,0.0186],"final4":[0.5401,0.4566,0.4512,0.4164,0.3901,0.3504,0.3265,0.3186,0.2373,0.1913,0.1796,0.1418],"relegated":[0.1032,0.1458,0.1475,0.1675,0.1855,0.2149,0.2324,0.2389,0.3189,0.3824,0.399,0.464],"best_first_regular":0.1781,"top4_correct":1.864,"bottom3_correct":1.245,"spearman":0.3178,"mean_abs_place_error":3.175},{"k":2,"n":7,"games":8,"points":14,"minutes":101.0,"p_game_avg":0.5217,"match_avg":[0.4121,0.2705,0.3174],"match_top2":[0.3863,0.273,0.3407],"match_extremes":[0.4981,0.2585,0.2434],"title":[0.2361,0.1482,0.1421,0.1133,0.0984,0.0738,0.0625,0.0575,0.029,0.0166,0.0146,0.0079],"final4":[0.6205,0.504,0.4928,0.4425,0.4089,0.3511,0.3181,0.3031,0.2022,0.1417,0.1281,0.0872],"relegated":[0.0641,0.1066,0.1117,0.1371,0.1531,0.1927,0.2182,0.2296,0.3394,0.4325,0.4611,0.554],"best_first_regular":0.2244,"top4_correct":2.06,"bottom3_correct":1.448,"spearman":0.4306,"mean_abs_place_error":2.866},{"k":3,"n":7,"games":12,"points":21,"minutes":151.5,"p_game_avg":0.5217,"match_avg":[0.4474,0.222,0.3306],"match_top2":[0.4157,0.225,0.3593],"match_extremes":[0.5525,0.2074,0.2401],"title":[0.2728,0.1565,0.1464,0.1148,0.0956,0.0675,0.0533,0.0496,0.0208,0.0105,0.0082,0.004],"final4":[0.6745,0.535,0.5215,0.4617,0.4193,0.3491,0.3083,0.2933,0.1723,0.1109,0.0958,0.0585],"relegated":[0.0429,0.0818,0.087,0.1125,0.1338,0.1748,0.2042,0.2185,0.3539,0.4705,0.5033,0.6168],"best_first_regular":0.2593,"top4_correct":2.193,"bottom3_correct":1.591,"spearman":0.5047,"mean_abs_place_error":2.651},{"k":4,"n":7,"games":16,"points":28,"minutes":202.0,"p_game_avg":0.5217,"match_avg":[0.4715,0.1922,0.3363],"match_top2":[0.4349,0.1957,0.3694],"match_extremes":[0.5919,0.1755,0.2326],"title":[0.303,0.1613,0.1522,0.1129,0.0925,0.0603,0.0465,0.0429,0.015,0.0065,0.005,0.0019],"final4":[0.7163,0.5628,0.5456,0.4754,0.4271,0.344,0.2989,0.2813,0.1482,0.088,0.0732,0.0393],"relegated":[0.029,0.0641,0.07,0.0949,0.1147,0.161,0.1914,0.206,0.3643,0.4976,0.5405,0.6664],"best_first_regular":0.2873,"top4_correct":2.3,"bottom3_correct":1.705,"spearman":0.5608,"mean_abs_place_error":2.48},{"k":1,"n":9,"games":4,"points":9,"minutes":63.5,"p_game_avg":0.5247,"match_avg":[0.3507,0.3724,0.2769],"match_top2":[0.3304,0.3746,0.295],"match_extremes":[0.4188,0.3617,0.2195],"title":[0.2027,0.1371,0.1336,0.1115,0.0998,0.0798,0.0694,0.0652,0.039,0.0251,0.0222,0.0145],"final4":[0.5677,0.4709,0.4631,0.4239,0.3992,0.3509,0.3245,0.3147,0.2267,0.1754,0.1606,0.1225],"relegated":[0.0893,0.1313,0.1364,0.158,0.1744,0.2068,0.227,0.2365,0.3269,0.3987,0.4204,0.4942],"best_first_regular":0.1937,"top4_correct":1.926,"bottom3_correct":1.313,"spearman":0.3559,"mean_abs_place_error":3.073},{"k":2,"n":9,"games":8,"points":18,"minutes":127.0,"p_game_avg":0.5247,"match_avg":[0.4188,0.2697,0.3115],"match_top2":[0.3894,0.2728,0.3377],"match_extremes":[0.5165,0.2544,0.2291],"title":[0.2578,0.1523,0.1458,0.1164,0.0962,0.0691,0.0576,0.0527,0.0237,0.0127,0.0103,0.0054],"final4":[0.6529,0.5229,0.5106,0.4545,0.4157,0.3495,0.3111,0.2973,0.1835,0.124,0.108,0.07],"relegated":[0.0508,0.0914,0.0974,0.1209,0.1412,0.1821,0.2098,0.2222,0.3489,0.455,0.4878,0.5924],"best_first_regular":0.2442,"top4_correct":2.141,"bottom3_correct":1.535,"spearman":0.4757,"mean_abs_place_error":2.735},{"k":3,"n":9,"games":12,"points":27,"minutes":190.5,"p_game_avg":0.5247,"match_avg":[0.4556,0.221,0.3234],"match_top2":[0.4196,0.2248,0.3556],"match_extremes":[0.5745,0.2024,0.2231],"title":[0.3011,0.1598,0.1513,0.1139,0.0919,0.0613,0.0479,0.0427,0.0155,0.0071,0.0053,0.0022],"final4":[0.7134,0.5596,0.5439,0.4754,0.4263,0.3434,0.2993,0.281,0.1514,0.0898,0.0757,0.0407],"relegated":[0.0301,0.0659,0.0709,0.0967,0.1166,0.1637,0.1932,0.2086,0.3624,0.495,0.535,0.662],"best_first_regular":0.2851,"top4_correct":2.292,"bottom3_correct":1.692,"spearman":0.5555,"mean_abs_place_error":2.496},{"k":1,"n":11,"games":4,"points":11,"minutes":76.5,"p_game_avg":0.5272,"match_avg":[0.3548,0.3718,0.2733],"match_top2":[0.3324,0.3745,0.2931],"match_extremes":[0.4305,0.3588,0.2107],"title":[0.2166,0.1424,0.1362,0.1156,0.0993,0.0766,0.0661,0.0615,0.0348,0.0207,0.019,0.0112],"final4":[0.5895,0.4853,0.4766,0.4351,0.404,0.3498,0.3213,0.3092,0.2165,0.1593,0.1472,0.1062],"relegated":[0.0784,0.1215,0.1249,0.1484,0.1663,0.2009,0.2245,0.2343,0.3316,0.4132,0.4373,0.5187],"best_first_regular":0.2056,"top4_correct":1.986,"bottom3_correct":1.369,"spearman":0.3882,"mean_abs_place_error":2.984},{"k":2,"n":11,"games":8,"points":22,"minutes":153.0,"p_game_avg":0.5272,"match_avg":[0.4247,0.2689,0.3064],"match_top2":[0.3922,0.2727,0.3351],"match_extremes":[0.5328,0.2504,0.2168],"title":[0.2771,0.1577,0.1484,0.1143,0.0947,0.065,0.0534,0.0479,0.0202,0.0095,0.0081,0.0037],"final4":[0.683,0.5401,0.527,0.4623,0.4201,0.3471,0.3069,0.2908,0.1694,0.1064,0.0931,0.0539],"relegated":[0.0395,0.0795,0.084,0.1097,0.1313,0.1742,0.2032,0.2157,0.356,0.4729,0.5099,0.6241],"best_first_regular":0.2625,"top4_correct":2.212,"bottom3_correct":1.607,"spearman":0.5141,"mean_abs_place_error":2.623},{"k":3,"n":11,"games":12,"points":33,"minutes":229.5,"p_game_avg":0.5272,"match_avg":[0.4629,0.22,0.3171],"match_top2":[0.423,0.2247,0.3523],"match_extremes":[0.5939,0.1976,0.2084],"title":[0.3219,0.1636,0.1552,0.1104,0.0898,0.0569,0.0433,0.0377,0.0119,0.0046,0.0037,0.0011],"final4":[0.7414,0.5768,0.5612,0.4837,0.433,0.3392,0.2931,0.2724,0.1344,0.0736,0.0608,0.0305],"relegated":[0.0218,0.0554,0.0603,0.0837,0.103,0.1513,0.1819,0.1993,0.3692,0.5181,0.5604,0.6955],"best_first_regular":0.3047,"top4_correct":2.363,"bottom3_correct":1.774,"spearman":0.5937,"mean_abs_place_error":2.376},{"k":1,"n":13,"games":4,"points":13,"minutes":89.5,"p_game_avg":0.5296,"match_avg":[0.3586,0.3713,0.2701],"match_top2":[0.3341,0.3744,0.2915],"match_extremes":[0.4412,0.356,0.2028],"title":[0.2282,0.1466,0.139,0.1139,0.1007,0.0749,0.0635,0.0587,0.0309,0.0188,0.0159,0.0088],"final4":[0.6086,0.4976,0.4873,0.4389,0.4069,0.3514,0.3192,0.3064,0.2063,0.1492,0.1342,0.0939],"relegated":[0.0684,0.1112,0.1164,0.1401,0.1576,0.1968,0.2192,0.2306,0.3374,0.4275,0.453,0.5418],"best_first_regular":0.2161,"top4_correct":2.032,"bottom3_correct":1.422,"spearman":0.416,"mean_abs_place_error":2.907},{"k":2,"n":13,"games":8,"points":26,"minutes":179.0,"p_game_avg":0.5296,"match_avg":[0.4302,0.2681,0.3018],"match_top2":[0.3948,0.2726,0.3327],"match_extremes":[0.5477,0.2464,0.2059],"title":[0.2956,0.1588,0.151,0.1136,0.0921,0.0633,0.0487,0.0449,0.0164,0.0075,0.0059,0.0023],"final4":[0.7073,0.5561,0.54,0.4724,0.4246,0.344,0.3002,0.2841,0.1552,0.0924,0.0795,0.0441],"relegated":[0.0314,0.0686,0.0744,0.0991,0.1197,0.1655,0.1968,0.2088,0.3594,0.493,0.5294,0.6539],"best_first_regular":0.278,"top4_correct":2.276,"bottom3_correct":1.676,"spearman":0.547,"mean_abs_place_error":2.523},{"k":1,"n":15,"games":4,"points":15,"minutes":102.5,"p_game_avg":0.5318,"match_avg":[0.3622,0.3707,0.2671],"match_top2":[0.3357,0.3743,0.29],"match_extremes":[0.4511,0.3532,0.1957],"title":[0.2397,0.1482,0.144,0.1142,0.0991,0.0727,0.0613,0.0573,0.0277,0.0156,0.0132,0.007],"final4":[0.628,0.5082,0.4977,0.4461,0.4111,0.3486,0.3172,0.3036,0.1963,0.1379,0.1228,0.0825],"relegated":[0.0602,0.1035,0.1085,0.1302,0.1515,0.1899,0.2152,0.2277,0.3432,0.4385,0.4695,0.5621],"best_first_regular":0.2276,"top4_correct":2.08,"bottom3_correct":1.47,"spearman":0.4416,"mean_abs_place_error":2.835},{"k":2,"n":15,"games":8,"points":30,"minutes":205.0,"p_game_avg":0.5318,"match_avg":[0.4352,0.2673,0.2975],"match_top2":[0.3972,0.2724,0.3304],"match_extremes":[0.5614,0.2425,0.1961],"title":[0.3121,0.1624,0.1521,0.1126,0.0901,0.0592,0.046,0.04,0.0141,0.0057,0.0042,0.0016],"final4":[0.7275,0.5676,0.552,0.4787,0.4294,0.3424,0.2961,0.2768,0.1452,0.0812,0.0681,0.035],"relegated":[0.0262,0.0611,0.065,0.0896,0.1102,0.1565,0.1883,0.2044,0.3664,0.506,0.5481,0.6784],"best_first_regular":0.2949,"top4_correct":2.326,"bottom3_correct":1.732,"spearman":0.5745,"mean_abs_place_error":2.437},{"k":1,"n":17,"games":4,"points":17,"minutes":115.5,"p_game_avg":0.5338,"match_avg":[0.3655,0.3701,0.2644],"match_top2":[0.3373,0.3742,0.2885],"match_extremes":[0.4604,0.3504,0.1892],"title":[0.2511,0.1517,0.1447,0.115,0.0964,0.0712,0.0588,0.0547,0.0254,0.0136,0.0114,0.0058],"final4":[0.6452,0.5173,0.5053,0.4506,0.413,0.3503,0.3141,0.3009,0.1898,0.1262,0.1133,0.074],"relegated":[0.0539,0.0951,0.1011,0.1263,0.1448,0.1861,0.2127,0.2248,0.3451,0.4484,0.4797,0.5819],"best_first_regular":0.2392,"top4_correct":2.118,"bottom3_correct":1.51,"spearman":0.4635,"mean_abs_place_error":2.772},{"k":2,"n":17,"games":8,"points":34,"minutes":231.0,"p_game_avg":0.5338,"match_avg":[0.4399,0.2665,0.2936],"match_top2":[0.3994,0.2723,0.3283],"match_extremes":[0.5741,0.2387,0.1873],"title":[0.3284,0.1644,0.1529,0.1096,0.0891,0.0559,0.0421,0.0373,0.0115,0.0043,0.0033,0.0012],"final4":[0.7446,0.5806,0.5636,0.4848,0.4342,0.3396,0.2898,0.2714,0.1329,0.0715,0.0583,0.0287],"relegated":[0.0211,0.0539,0.0578,0.0811,0.1012,0.1479,0.1817,0.1973,0.3701,0.5229,0.565,0.6999],"best_first_regular":0.3079,"top4_correct":2.374,"bottom3_correct":1.788,"spearman":0.5994,"mean_abs_place_error":2.358},{"k":1,"n":19,"games":4,"points":19,"minutes":128.5,"p_game_avg":0.5357,"match_avg":[0.3686,0.3696,0.2618],"match_top2":[0.3387,0.3741,0.2872],"match_extremes":[0.4692,0.3476,0.1832],"title":[0.2637,0.1526,0.1458,0.1145,0.0965,0.069,0.0566,0.0523,0.0229,0.0117,0.0097,0.0048],"final4":[0.6608,0.5251,0.5145,0.4578,0.4174,0.3484,0.3123,0.297,0.1793,0.1184,0.1037,0.0654],"relegated":[0.0475,0.0887,0.0946,0.1174,0.1378,0.1804,0.2081,0.2202,0.3513,0.4609,0.4932,0.5999],"best_first_regular":0.2497,"top4_correct":2.158,"bottom3_correct":1.554,"spearman":0.4857,"mean_abs_place_error":2.707},{"k":1,"n":21,"games":4,"points":21,"minutes":141.5,"p_game_avg":0.5376,"match_avg":[0.3716,0.369,0.2594],"match_top2":[0.3401,0.374,0.2859],"match_extremes":[0.4775,0.3448,0.1777],"title":[0.2708,0.1569,0.1473,0.1154,0.0964,0.0665,0.054,0.0491,0.0206,0.0105,0.0086,0.0038],"final4":[0.6729,0.5364,0.5234,0.4626,0.4217,0.3469,0.3066,0.29,0.1731,0.1109,0.0963,0.0592],"relegated":[0.0426,0.0828,0.0868,0.1126,0.1329,0.1756,0.2057,0.2182,0.3527,0.4704,0.5032,0.6167],"best_first_regular":0.255,"top4_correct":2.195,"bottom3_correct":1.59,"spearman":0.5041,"mean_abs_place_error":2.652},{"k":1,"n":25,"games":4,"points":25,"minutes":167.5,"p_game_avg":0.5409,"match_avg":[0.3771,0.3679,0.255],"match_top2":[0.3426,0.3738,0.2835],"match_extremes":[0.493,0.3394,0.1676],"title":[0.2897,0.1592,0.1515,0.1133,0.0936,0.0632,0.0508,0.0447,0.0173,0.0076,0.0065,0.0027],"final4":[0.7,0.5508,0.537,0.4702,0.4283,0.3443,0.3023,0.284,0.1595,0.0957,0.0815,0.0462],"relegated":[0.0331,0.072,0.0766,0.102,0.1209,0.1675,0.1982,0.2131,0.3582,0.4878,0.5246,0.646],"best_first_regular":0.273,"top4_correct":2.258,"bottom3_correct":1.658,"spearman":0.5387,"mean_abs_place_error":2.549},{"k":1,"n":31,"games":4,"points":31,"minutes":206.5,"p_game_avg":0.5455,"match_avg":[0.3847,0.3663,0.249],"match_top2":[0.3461,0.3736,0.2803],"match_extremes":[0.5141,0.3315,0.1545],"title":[0.3142,0.1638,0.153,0.1123,0.09,0.0584,0.0447,0.0394,0.0133,0.0056,0.0038,0.0014],"final4":[0.7313,0.572,0.5546,0.4806,0.4316,0.3415,0.294,0.274,0.1412,0.0796,0.0657,0.034],"relegated":[0.0246,0.0592,0.0628,0.0877,0.109,0.1545,0.1869,0.2034,0.3664,0.5089,0.5518,0.6849],"best_first_regular":0.296,"top4_correct":2.338,"bottom3_correct":1.746,"spearman":0.5807,"mean_abs_place_error":2.418},{"k":1,"n":35,"games":4,"points":35,"minutes":232.5,"p_game_avg":0.5483,"match_avg":[0.3894,0.3652,0.2454],"match_top2":[0.3483,0.3734,0.2784],"match_extremes":[0.5269,0.3263,0.1468],"title":[0.3292,0.1653,0.1539,0.1115,0.0883,0.0549,0.0408,0.0366,0.011,0.0042,0.0032,0.001],"final4":[0.749,0.5836,0.5658,0.4861,0.4337,0.3391,0.2885,0.2697,0.1314,0.0688,0.0568,0.0276],"relegated":[0.0203,0.0511,0.0565,0.0805,0.0998,0.148,0.1815,0.1967,0.3695,0.5239,0.5688,0.7033],"best_first_regular":0.3108,"top4_correct":2.384,"bottom3_correct":1.796,"spearman":0.6041,"mean_abs_place_error":2.343}]};
+(function () {
+  const F = D.formats;
+  const pct = (v, d = 1) => (100 * v).toFixed(d) + "%";
+  const mins = m => { const h = Math.floor(m / 60), r = Math.round(m - 60 * h); return h ? h + " h " + String(r).padStart(2, "0") + " min" : r + " min"; };
+  const name = f => f.games + " × " + f.n + "p";
+  const get = (k, n) => F.find(f => f.k === k && f.n === n);
+  const el = (tag, attrs, text) => { const e = document.createElement(tag); for (const a in attrs || {}) e.setAttribute(a, attrs[a]); if (text != null) e.textContent = text; return e; };
+
+  const today = get(1, 17), ex1 = get(2, 7), ex2 = get(3, 5);
+  // The most selective format in which each player plays more than one match.
+  const bestMulti = F.filter(f => f.k > 1).reduce((a, b) => b.title[0] > a.title[0] ? b : a);
+  const picks = [today, ex1, ex2, bestMulti];
+  const isPick = f => picks.includes(f);
+  const pp = (a, b) => { const d = 100 * (a - b); return (d >= 0 ? "+" : "−") + Math.abs(d).toFixed(1) + " points"; };
+
+  document.getElementById("lede").textContent =
+    "Not by itself. Splitting today's " + name(today) + " into more, shorter matches (" + name(ex1) + " or " + name(ex2) +
+    ") leaves the strongest team's title chance about where it is. What helps is playing more points in total, and a " +
+    (D.time_limit_min / 60) + "-hour limit leaves room for roughly twice as many as today.";
+
+  const tiles = document.getElementById("tiles");
+  const notes = new Map([[today, "Today's format"], [ex1, pp(ex1.title[0], today.title[0]) + " vs today"], [ex2, pp(ex2.title[0], today.title[0]) + " vs today"]]);
+  for (const f of picks) {
+    const t = el("div", { class: "tile" + (f === today ? " now" : "") });
+    t.append(el("span", { class: "lab" }, ""), el("span", { class: "val" }, pct(f.title[0])), el("span", { class: "note" }, ""));
+    t.children[0].append(el("span", { class: "fmt" }, name(f)), " · " + mins(f.minutes));
+    t.children[2].textContent = notes.get(f) || (pp(f.title[0], today.title[0]) + " vs today");
+    tiles.append(t);
+  }
+
+  const points = document.getElementById("points");
+  const li = html => { const e = el("li"); e.innerHTML = html; points.append(e); };
+  li("<strong>Shorter matches do not help on their own.</strong> " + name(ex1) + " and " + name(ex2) + " take about as long as today's format (" +
+     mins(ex1.minutes) + " and " + mins(ex2.minutes) + " against " + mins(today.minutes) + ") and give the strongest team " + pct(ex1.title[0]) + " and " + pct(ex2.title[0]) +
+     " against " + pct(today.title[0]) + " today. Each short match is closer to a coin flip, which cancels the gain from playing more of them.");
+  li("<strong>More points help.</strong> Using the full " + (D.time_limit_min / 60) + " hours, " + name(bestMulti) + " (two matches to " + bestMulti.n + " each) raises the strongest team's title chance to " +
+     pct(bestMulti.title[0]) + ", and the final four then contains " + bestMulti.top4_correct.toFixed(2) + " of the four strongest teams on average, against " + today.top4_correct.toFixed(2) + " today.");
+  li("<strong>How the points are cut matters little.</strong> " + [get(6, 5), get(3, 11), get(2, 17), get(1, 35)].filter(Boolean).map(f => name(f) + " (" + pct(f.title[0]) + ")").join(", ") +
+     " all fill the evening and land close together. Fewer, longer matches are slightly ahead because less time goes to setting up between matches.");
+  li("<strong>The league stays open either way.</strong> The twelve teams are close in rating (" + Math.min(...D.strengths) + " to " + Math.max(...D.strengths) +
+     "), so even in the most selective format the strongest team wins the title in only about one season in three.");
+
+  // ---- Scatter chart -------------------------------------------------------
+  const W = 860, H = 440, m = { l: 48, r: 20, t: 16, b: 44 };
+  const x0 = 0, x1 = D.time_limit_min, y0 = 0.10, y1 = 0.35;
+  const X = v => m.l + (v - x0) / (x1 - x0) * (W - m.l - m.r);
+  const Y = v => H - m.b - (v - y0) / (y1 - y0) * (H - m.t - m.b);
+  const NS = "http://www.w3.org/2000/svg";
+  const s = (tag, attrs, text) => { const e = document.createElementNS(NS, tag); for (const a in attrs) e.setAttribute(a, attrs[a]); if (text != null) e.textContent = text; return e; };
+  const svg = s("svg", { viewBox: "0 0 " + W + " " + H, role: "img", "aria-label": "Scatter plot: typical evening length against the strongest team's title chance, one dot per format. The same numbers are in the table below." });
+  for (let v = 0.10; v <= 0.3501; v += 0.05) {
+    svg.append(s("line", { class: "gl", x1: m.l, x2: W - m.r, y1: Y(v), y2: Y(v) }));
+    svg.append(s("text", { x: m.l - 8, y: Y(v) + 4, "text-anchor": "end" }, Math.round(v * 100) + "%"));
+  }
+  for (let v = 0; v <= x1; v += 30) {
+    svg.append(s("text", { x: X(v), y: H - m.b + 18, "text-anchor": "middle" }, v % 60 ? (v / 60).toFixed(1) + " h" : v / 60 + " h"));
+  }
+  svg.append(s("line", { class: "ax", x1: m.l, x2: W - m.r, y1: Y(y0), y2: Y(y0) }));
+  svg.append(s("line", { class: "lim", x1: X(x1), x2: X(x1), y1: m.t, y2: Y(y0) }));
+  svg.append(s("text", { x: X(x1) - 6, y: m.t + 10, "text-anchor": "end" }, "time limit"));
+  svg.append(s("text", { x: (m.l + W - m.r) / 2, y: H - 6, "text-anchor": "middle" }, "Typical time for one player's matches"));
+  for (const f of F) if (!isPick(f)) svg.append(s("circle", { class: "o", cx: X(f.minutes), cy: Y(f.title[0]), r: 4 }));
+  // Direct labels for the picked formats, with leader lines where dots crowd.
+  const off = new Map([[today, [-10, -50]], [ex1, [-95, -60]], [ex2, [34, 58]], [bestMulti, [-75, -34]]]);
+  for (const f of picks) {
+    const cx = X(f.minutes), cy = Y(f.title[0]), o = off.get(f) || [0, -14];
+    const lx = cx + o[0], ly = cy + o[1];
+    svg.append(s("line", { class: "leader", x1: cx, y1: cy, x2: lx, y2: ly + (o[1] < 0 ? 4 : -12) }));
+    svg.append(s("text", { class: "dl", x: lx, y: ly, "text-anchor": "middle" }, name(f) + (f === today ? " (today)" : "")));
+  }
+  for (const f of picks) svg.append(s("circle", { class: "h", cx: X(f.minutes), cy: Y(f.title[0]), r: 5.5 }));
+  const ring = s("circle", { class: "focus", r: 8, visibility: "hidden" });
+  svg.append(ring);
+  const chart = document.getElementById("chart");
+  const tip = el("div", { class: "tip", hidden: "" });
+  chart.append(svg, tip);
+  const row = (a, b) => { const d = el("div"); d.append(el("span", null, a), document.createTextNode(b)); return d; };
+  function show(f) {
+    ring.setAttribute("cx", X(f.minutes)); ring.setAttribute("cy", Y(f.title[0])); ring.setAttribute("visibility", "visible");
+    tip.replaceChildren(el("b", null, name(f) + (f === today ? " (today)" : "")),
+      row("Each player", f.k + " × " + f.n + "p"), row("Typical time", mins(f.minutes)),
+      row("Strongest team champion", pct(f.title[0])), row("Stronger team wins a team match", pct(f.match_avg[0])));
+    tip.hidden = false;
+    const r = svg.getBoundingClientRect(), sc = r.width / W;
+    let left = X(f.minutes) * sc + 14;
+    if (left + tip.offsetWidth > r.width) left = X(f.minutes) * sc - tip.offsetWidth - 14;
+    tip.style.left = Math.max(0, left) + "px";
+    tip.style.top = Math.max(0, Y(f.title[0]) * sc - tip.offsetHeight - 10) + "px";
+  }
+  function hide() { tip.hidden = true; ring.setAttribute("visibility", "hidden"); }
+  svg.addEventListener("pointermove", e => {
+    const r = svg.getBoundingClientRect(), sc = W / r.width;
+    const px = (e.clientX - r.left) * sc, py = (e.clientY - r.top) * sc;
+    let bestF = null, bd = 1e9;
+    for (const f of F) { const d = Math.hypot(X(f.minutes) - px, Y(f.title[0]) - py); if (d < bd) { bd = d; bestF = f; } }
+    bd < 40 ? show(bestF) : hide();
+  });
+  svg.addEventListener("pointerleave", hide);
+
+  // ---- Format table --------------------------------------------------------
+  const cols = [
+    ["Format", f => f.minutes, null],
+    ["Typical time", f => f.minutes, f => mins(f.minutes)],
+    ["Points per player", f => f.points, f => f.points],
+    ["Strongest team champion", f => f.title[0], f => pct(f.title[0])],
+    ["Strongest team in final four", f => f.final4[0], f => pct(f.final4[0])],
+    ["Stronger team wins a team match", f => f.match_avg[0], f => pct(f.match_avg[0])],
+    ["Team match drawn", f => f.match_avg[1], f => pct(f.match_avg[1])],
+    ["Of the 4 strongest, in final four", f => f.top4_correct, f => f.top4_correct.toFixed(2)],
+    ["Of the 3 weakest, relegated", f => f.bottom3_correct, f => f.bottom3_correct.toFixed(2)],
+    ["Table vs strength (rank correlation)", f => f.spearman, f => f.spearman.toFixed(2)],
+  ];
+  const maxK = {}; for (const f of F) maxK[f.n] = Math.max(maxK[f.n] || 0, f.k);
+  const short = F.filter(f => isPick(f) || f.k === maxK[f.n]);
+  document.getElementById("nall").textContent = F.length;
+  let sortCol = 3, sortDir = -1;
+  const thead = document.querySelector("#tbl thead"), tbody = document.querySelector("#tbl tbody");
+  function draw() {
+    const htr = el("tr");
+    cols.forEach((c, i) => {
+      const th = el("th", { scope: "col" }), b = el("button", { type: "button" }, c[0]);
+      if (i === sortCol) th.setAttribute("aria-sort", sortDir < 0 ? "descending" : "ascending");
+      b.addEventListener("click", () => { if (sortCol === i) sortDir = -sortDir; else { sortCol = i; sortDir = -1; } draw(); });
+      th.append(b); htr.append(th);
+    });
+    thead.replaceChildren(htr);
+    const rows = (document.getElementById("all").checked ? F : short).slice()
+      .sort((a, b) => sortDir * (cols[sortCol][1](a) - cols[sortCol][1](b)) || b.title[0] - a.title[0]);
+    tbody.replaceChildren(...rows.map(f => {
+      const tr = el("tr", f === today ? { class: "now" } : {});
+      const td = el("td", null, name(f));
+      td.append(el("span", { class: "each" }, f.k + " × " + f.n + "p each"));
+      if (f === today) td.append(el("span", { class: "tag" }, "today"));
+      tr.append(td);
+      for (const c of cols.slice(1)) tr.append(el("td", null, c[2](f)));
+      return tr;
+    }));
+  }
+  document.getElementById("all").addEventListener("change", draw);
+  draw();
+
+  // ---- Per-team table ------------------------------------------------------
+  const tcols = picks.slice().sort((a, b) => a.title[0] - b.title[0]);
+  const th2 = el("tr");
+  th2.append(el("th", { scope: "col" }, "Team"), el("th", { scope: "col" }, "Strength"));
+  for (const f of tcols) th2.append(el("th", { scope: "col" }, name(f) + (f === today ? " (today)" : "")));
+  document.querySelector("#teams thead").append(th2);
+  D.strengths.forEach((st, i) => {
+    const tr = el("tr");
+    tr.append(el("td", null, "Team " + String.fromCharCode(65 + i)), el("td", null, st.toFixed(1)));
+    for (const f of tcols) tr.append(el("td", null, pct(f.title[i])));
+    document.querySelector("#teams tbody").append(tr);
+  });
+
+  // ---- Method --------------------------------------------------------------
+  const M = document.getElementById("method");
+  const ml = html => { const e = el("li"); e.innerHTML = html; M.append(e); };
+  ml("<strong>Formats.</strong> Four players per team, each meets one opponent and plays k matches to N points against them. Every format with N in {" + [...new Set(F.map(f => f.n))].join(", ") + "} that fits in " + (D.time_limit_min / 60) + " hours is included: " + F.length + " formats.");
+  ml("<strong>Typical time.</strong> " + D.min_per_point + " minutes per point of match length plus " + D.min_per_match + " minutes per match for setting up and a short break. That puts a match to 17 at just under two hours. This is an estimate of a normal evening, not a guarantee: single matches can run longer.");
+  ml("<strong>Win chance.</strong> The DBgF rating formula, P(underdog wins) = 1 / (10^(D·√N / 2000) + 1), with D the rating difference and N the match length. All four players are given their team's strength.");
+  ml("<strong>Team strengths.</strong> The twelve strengths used by the main simulation on " + D.snapshot_date + ", from " + Math.max(...D.strengths) + " down to " + Math.min(...D.strengths) + ". Teams are not named here.");
+  ml("<strong>Scoring.</strong> Every individual match gives 1 EKV. A team match gives 2 MP to the team with more EKV, 1 MP each when level. The table is ranked by EKV, then MP, then head-to-head, then a random draw.");
+  ml("<strong>Season.</strong> A full season from scratch: double round robin (22 team matches per team), then a final four in which the top four meet each other once with points carried over. Places 10–12 after the regular season are relegated. " + D.n_sims.toLocaleString("en") + " simulated seasons per format; the title chances are accurate to about ±0.2 percentage points.");
+  ml("<strong>Why total points decide.</strong> In the rating formula the favourite's edge grows with √N. Playing k matches adds evidence in proportion to √k. Together the evidence grows with √(k·N), the square root of the total points played, whatever the split. This is a property of the formula; real play could differ, for example if skill counts for more or less than the formula says in very short matches.");
+  ml("<strong>Not modelled.</strong> Line-up choices, fatigue over a long evening, differences between players within a team, and any change in how people play when the format changes.");
+})();
+</script>
+</body>
+</html>
