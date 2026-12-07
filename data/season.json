@@ -1,8 +1,12 @@
 {
  "player_ratings": {
+  "300": 1185.51,
   "8093": 1214.12,
+  "5797": 1245.85,
   "7590": 1203.36,
+  "4107": 1177.67,
   "9695": 1247.83,
+  "5347": 1183.87,
   "3987": 1108.6,
   "3639": 1163.94,
   "3948": 1258.7,
@@ -19,7 +23,7 @@
   "5650": 1098.23,
   "5782": 1120.36
  },
- "scraped_at": "2026-12-06T13:29:41+00:00",
+ "scraped_at": "2026-12-07T22:41:25+00:00",
  "season_id": 37,
  "division_id": 118,
  "source": "https://www.backgammon.dk/KT%2bSenesteS%C3%A6son?season=37&division=118",
@@ -5132,26 +5136,26 @@
    "venue": null,
    "lineup": [
     {
-     "home_player": null,
-     "home_dbgfnr": null,
+     "home_player": "TK",
+     "home_dbgfnr": 300,
      "away_player": "CE",
      "away_dbgfnr": 8093
     },
     {
-     "home_player": null,
-     "home_dbgfnr": null,
+     "home_player": "FM",
+     "home_dbgfnr": 5797,
      "away_player": "FN",
      "away_dbgfnr": 7590
     },
     {
-     "home_player": null,
-     "home_dbgfnr": null,
+     "home_player": "SB",
+     "home_dbgfnr": 4107,
      "away_player": "TM",
      "away_dbgfnr": 9695
     },
     {
-     "home_player": null,
-     "home_dbgfnr": null,
+     "home_player": "FMD",
+     "home_dbgfnr": 5347,
      "away_player": "MD",
      "away_dbgfnr": 3987
     }
@@ -5264,6 +5268,20 @@
    ]
   },
   {
+   "date": "2026-12-19T11:00",
+   "home": 633,
+   "away": 630,
+   "played": false,
+   "venue": "Vejle, 1. kamp"
+  },
+  {
+   "date": "2026-12-19T11:00",
+   "home": 630,
+   "away": 633,
+   "played": false,
+   "venue": "Vejle, 2. kamp"
+  },
+  {
    "date": "2027-01-07T19:00",
    "home": 629,
    "away": 702,
@@ -5297,20 +5315,6 @@
    "away": 638,
    "played": false,
    "venue": null
-  },
-  {
-   "date": "2027-01-09T11:00",
-   "home": 633,
-   "away": 630,
-   "played": false,
-   "venue": "Vejle, 1. kamp"
-  },
-  {
-   "date": "2027-01-09T11:00",
-   "home": 630,
-   "away": 633,
-   "played": false,
-   "venue": "Vejle, 2. kamp"
   },
   {
    "date": "2027-01-10T11:00",
