@@ -125,10 +125,6 @@ def simulate(strengths: list[float], k: int, n: int, sims: int, rng) -> dict:
                 for key, (size, rounds) in PLAYOFFS.items()}
     final4 = (pos < FINAL_FOUR).mean(axis=0)
     releg = (pos >= t - RELEGATED).mean(axis=0)
-    # The strongest team's EKV lead over the average of the other teams after the
-    # regular season, in standard deviations of that lead (signal to noise).
-    lead = ekv[:, 0] - ekv[:, 1:].mean(axis=1)
-    lead_sd = float(lead.mean() / lead.std())
     ahead = (pos[:, :1] < pos[:, 1:]).mean(axis=0)          # P(strongest finishes above team i)
     # Spearman correlation between true strength order (team index) and final place.
     idx = np.arange(t)
@@ -138,7 +134,6 @@ def simulate(strengths: list[float], k: int, n: int, sims: int, rng) -> dict:
         title=variants["final4"], playoffs=variants,
         final4=[round(float(v), 4) for v in final4],
         relegated=[round(float(v), 4) for v in releg],
-        lead_sd=round(lead_sd, 3),
         ahead_of_second=round(float(ahead[0]), 4),
         ahead_of_other=round(float(ahead.mean()), 4),
         best_first_regular=round(float((pos[:, 0] == 0).mean()), 4),
