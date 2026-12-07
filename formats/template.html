@@ -84,6 +84,9 @@ th{font-size:12px;font-weight:500;color:var(--muted);vertical-align:bottom;white
 thead th button{all:unset;cursor:pointer;color:inherit}
 thead th button:hover{color:var(--ink)}
 thead th[aria-sort] button{color:var(--ink);font-weight:600}
+#tbl th,#tbl td{padding:7px 5px}
+#tbl .each{display:none}
+#tbl{font-size:13.5px}
 tbody tr:hover{background:var(--hover)}
 td .each{color:var(--muted);font-size:12.5px;margin-left:6px}
 .tag{display:inline-block;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--accent);border:1px solid var(--accent);border-radius:4px;padding:0 5px;margin-left:8px;font-weight:500}
@@ -115,13 +118,13 @@ footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);paddin
 
   <section aria-labelledby="h-var">
     <h2 id="h-var">Every format with a single or a double final four</h2>
-    <p class="sub">“Strength rank of the champion” is 1 when the strongest team wins and 12 when the weakest does; the average over all seasons is shown. Click a column heading to sort.</p>
+    <p class="sub">“Strength rank of the champion” is 1 when the strongest team wins and 12 when the weakest does; the average over all seasons is shown. “Spread of title chances” is the standard deviation of the twelve teams' title chances in percentage points: 0 if every team had the same chance (8.3%), higher the more the title chances are concentrated on a few teams. Click a column heading to sort.</p>
     <div class="card scroll"><table id="var"><thead></thead><tbody></tbody></table></div>
   </section>
 
   <section aria-labelledby="h-table">
     <h2 id="h-table">Team matches and the regular season</h2>
-    <p class="sub">These numbers do not depend on how the final four is played. Click a column heading to sort.</p>
+    <p class="sub">These numbers do not depend on how the final four is played. The columns from “Lead over the others” to “Reaches final four” are about the strongest team. “Lead over the others” is the strongest team's expected EKV lead over the average of the other eleven teams after the regular season, divided by how much that lead varies from season to season. “Finishes above another team” is the same edge as a chance: how often the strongest team ends the regular season above a given other team, averaged over the eleven. Click a column heading to sort.</p>
     <div class="card scroll"><table id="tbl"><thead></thead><tbody></tbody></table></div>
   </section>
 
@@ -162,6 +165,7 @@ const D = /*__DATA__*/null;
     ["One of the 3 strongest champion", t => sum(t.slice(0, 3)), pct],
     ["Champion from the weaker half", t => sum(t.slice(T / 2)), pct],
     ["Strength rank of the champion", t => sum(t.map((p, i) => p * (i + 1))), v => v.toFixed(2)],
+    ["Spread of title chances (SD, points)", t => Math.sqrt(sum(t.map(p => (p - 1 / T) ** 2)) / T), v => (100 * v).toFixed(1)],
   ];
   const M = (f, v, i) => metrics[i][1](f.playoffs[v]);
   const range = (i, v) => { const a = F.map(f => M(f, v, i)); return [Math.min(...a), Math.max(...a)]; };
@@ -276,8 +280,11 @@ const D = /*__DATA__*/null;
     ["Points per player", f => f.points, f => f.points],
     ["Stronger team wins a team match", f => f.match_avg[0], f => pct(f.match_avg[0])],
     ["Team match drawn", f => f.match_avg[1], f => pct(f.match_avg[1])],
-    ["Strongest team wins the regular season", f => f.playoffs.none[0], f => pct(f.playoffs.none[0])],
-    ["Strongest team in final four", f => f.final4[0], f => pct(f.final4[0])],
+    ["Lead over the others (SD)", f => f.lead_sd, f => f.lead_sd.toFixed(2)],
+    ["Finishes above another team", f => f.ahead_of_other, f => pct(f.ahead_of_other)],
+    ["… above the 2nd strongest", f => f.ahead_of_second, f => pct(f.ahead_of_second)],
+    ["Wins the regular season", f => f.playoffs.none[0], f => pct(f.playoffs.none[0])],
+    ["Reaches final four", f => f.final4[0], f => pct(f.final4[0])],
     ["Of the 4 strongest, in final four", f => f.top4_correct, f => f.top4_correct.toFixed(2)],
     ["Weaker-half teams in final four", f => sum(f.final4.slice(T / 2)), f => sum(f.final4.slice(T / 2)).toFixed(2)],
     ["Of the 3 weakest, relegated", f => f.bottom3_correct, f => f.bottom3_correct.toFixed(2)],
