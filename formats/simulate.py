@@ -17,8 +17,6 @@ Model (same assumptions as the main simulation, apart from the format):
   EKV, MP, head-to-head (EKV, then MP between the tied teams), random draw.
   Top 4 play a final four (each meets the other three once, points added);
   the leader is champion. Places 10-12 after the regular season go down.
-* Typical duration of a player's evening:
-      k * (MIN_PER_POINT * N + MIN_PER_MATCH) minutes.
 """
 
 from __future__ import annotations
@@ -32,18 +30,12 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 
 PLAYERS = 4
-TIME_LIMIT_MIN = 240
-MIN_PER_POINT = 6.5      # typical playing time per point of match length
-MIN_PER_MATCH = 5.0      # setting up, changeover, short break
-MATCH_LENGTHS = (1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 25, 31, 35)
+# (k, N): matches per player, match length. Team-match notation: 4k x Np.
+FORMATS = ((1, 17), (1, 15), (1, 19), (3, 5), (2, 7), (2, 9), (2, 11))
 FINAL_FOUR = 4
 RELEGATED = 3
 N_SIMS = 200_000
 SEED = 20261207
-
-
-def duration(k: int, n: int) -> float:
-    return k * (MIN_PER_POINT * n + MIN_PER_MATCH)
 
 
 def win_prob(d: float, n: int) -> float:
@@ -144,26 +136,21 @@ def main() -> None:
     pairs = [(a, b) for a in range(t) for b in range(a + 1, t)]
     rng = np.random.default_rng(SEED)
     formats = []
-    for n in MATCH_LENGTHS:
-        k = 1
-        while duration(k, n) <= TIME_LIMIT_MIN:
-            tm = [team_match(strengths[a] - strengths[b], k, n) for a, b in pairs]
-            f = dict(
-                k=k, n=n, games=PLAYERS * k, points=k * n, minutes=round(duration(k, n), 1),
-                p_game_avg=round(sum(win_prob(strengths[a] - strengths[b], n) for a, b in pairs) / len(pairs), 4),
-                match_avg=[round(sum(x[i] for x in tm) / len(tm), 4) for i in range(3)],
-                match_top2=[round(v, 4) for v in team_match(strengths[0] - strengths[1], k, n)],
-                match_extremes=[round(v, 4) for v in team_match(strengths[0] - strengths[-1], k, n)],
-            )
-            f.update(simulate(strengths, k, n, N_SIMS, rng))
-            formats.append(f)
-            print(f"{k:>2} x {n:>2}p  {f['minutes']:>5} min  title best {f['title'][0]:.3f}  "
-                  f"rho {f['spearman']:.3f}", flush=True)
-            k += 1
+    for k, n in FORMATS:
+        tm = [team_match(strengths[a] - strengths[b], k, n) for a, b in pairs]
+        f = dict(
+            k=k, n=n, games=PLAYERS * k, points=k * n,
+            p_game_avg=round(sum(win_prob(strengths[a] - strengths[b], n) for a, b in pairs) / len(pairs), 4),
+            match_avg=[round(sum(x[i] for x in tm) / len(tm), 4) for i in range(3)],
+            match_top2=[round(v, 4) for v in team_match(strengths[0] - strengths[1], k, n)],
+            match_extremes=[round(v, 4) for v in team_match(strengths[0] - strengths[-1], k, n)],
+        )
+        f.update(simulate(strengths, k, n, N_SIMS, rng))
+        formats.append(f)
+        print(f"{PLAYERS * k:>2} x {n:>2}p  title best {f['title'][0]:.3f}  rho {f['spearman']:.3f}", flush=True)
     out = dict(
         snapshot_date=snap["snapshot_date"], strengths=strengths, n_sims=N_SIMS,
-        players=PLAYERS, time_limit_min=TIME_LIMIT_MIN, min_per_point=MIN_PER_POINT,
-        min_per_match=MIN_PER_MATCH, final_four=FINAL_FOUR, relegated=RELEGATED,
+        players=PLAYERS, final_four=FINAL_FOUR, relegated=RELEGATED,
         formats=formats,
     )
     (HERE / "results.json").write_text(json.dumps(out, indent=1))

@@ -47,10 +47,15 @@ section{display:grid;gap:14px}
 .tile.now{border-color:var(--accent)}
 .points{margin:0;padding-left:20px;display:grid;gap:8px;max-width:75ch}
 .chart{position:relative}
-.chart{min-width:600px}
-.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart svg{display:block;width:100%;max-width:720px;height:auto;overflow:visible}
 .chart text{font-family:var(--f-body);font-size:12px;fill:var(--muted);font-variant-numeric:tabular-nums}
-.chart text.dl{fill:var(--ink);font-weight:500;font-size:12.5px}
+.chart text.dl{fill:var(--ink);font-size:13px}
+.chart text.dl.now{font-weight:600}
+.chart text.val{fill:var(--ink);font-size:13px}
+.chart path.bar{fill:var(--dot)}
+.chart path.bar.now{fill:var(--accent)}
+.chart rect.hit{fill:transparent}
+.chart g.row:hover rect.hit{fill:var(--hover)}
 .chart .gl{stroke:var(--grid);stroke-width:1}
 .chart .ax{stroke:var(--line);stroke-width:1}
 .chart .lim{stroke:var(--neutral);stroke-width:1}
@@ -91,33 +96,24 @@ footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);paddin
     <p class="lede" id="lede"></p>
   </header>
 
-  <section aria-labelledby="h-key">
-    <h2 id="h-key">Chance that the strongest team becomes champion</h2>
-    <div class="tiles" id="tiles"></div>
+  <section aria-labelledby="h-chart">
+    <h2 id="h-chart">Chance that the strongest team becomes champion</h2>
+    <p class="sub">Share of simulated seasons in which the team with the highest rating wins the title. A format is written as individual matches per team match × match length: in 8 × 7p each of the four players plays two matches to 7 against the same opponent.</p>
+    <div class="card">
+      <div class="chart" id="chart"></div>
+    </div>
     <ul class="points" id="points"></ul>
   </section>
 
-  <section aria-labelledby="h-chart">
-    <h2 id="h-chart">More points played, more deserving champion</h2>
-    <p class="sub">Each dot is one format that fits in the time limit. Horizontal: typical length of the evening. Vertical: share of simulated seasons in which the strongest team wins the title. Formats with the same number of points per player do about equally well, however the points are cut into matches. The lower edge of the cloud is the very short matches, which lose more of the evening to setting up between matches.</p>
-    <div class="card scroll">
-      <div class="legend"><span><i style="background:var(--accent)"></i>Formats discussed above</span><span><i style="background:var(--dot)"></i>Other formats</span></div>
-      <div class="chart" id="chart"></div>
-    </div>
-  </section>
-
   <section aria-labelledby="h-table">
-    <h2 id="h-table">All formats</h2>
-    <p class="sub">A format is written as individual matches per team match × match length; “each” is what one player plays against their one opponent. The table starts with the longest evening for each match length plus the formats discussed above. Click a column heading to sort.</p>
-    <div class="controls">
-      <label><input type="checkbox" id="all"> Show all <span id="nall"></span> formats</label>
-    </div>
+    <h2 id="h-table">The formats in detail</h2>
+    <p class="sub">Click a column heading to sort.</p>
     <div class="card scroll"><table id="tbl"><thead></thead><tbody></tbody></table></div>
   </section>
 
   <section aria-labelledby="h-teams">
     <h2 id="h-teams">Title chance for every team</h2>
-    <p class="sub">Teams are listed by strength and not named. A longer evening moves title chances from the lower half to the strongest teams.</p>
+    <p class="sub">Teams are listed by strength and not named. Formats are ordered from fewest to most points per player.</p>
     <div class="card scroll"><table id="teams"><thead></thead><tbody></tbody></table></div>
   </section>
 
@@ -137,106 +133,78 @@ const D = /*__DATA__*/null;
 (function () {
   const F = D.formats;
   const pct = (v, d = 1) => (100 * v).toFixed(d) + "%";
-  const mins = m => { const h = Math.floor(m / 60), r = Math.round(m - 60 * h); return h ? h + " h " + String(r).padStart(2, "0") + " min" : r + " min"; };
   const name = f => f.games + " × " + f.n + "p";
-  const get = (k, n) => F.find(f => f.k === k && f.n === n);
   const el = (tag, attrs, text) => { const e = document.createElement(tag); for (const a in attrs || {}) e.setAttribute(a, attrs[a]); if (text != null) e.textContent = text; return e; };
-
-  const today = get(1, 17), ex1 = get(2, 7), ex2 = get(3, 5);
-  // The most selective format in which each player plays more than one match.
-  const bestMulti = F.filter(f => f.k > 1).reduce((a, b) => b.title[0] > a.title[0] ? b : a);
-  const picks = [today, ex1, ex2, bestMulti];
-  const isPick = f => picks.includes(f);
-  const pp = (a, b) => { const d = 100 * (a - b); return (d >= 0 ? "+" : "−") + Math.abs(d).toFixed(1) + " points"; };
+  const list = a => a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1];
+  const today = F.find(f => f.k === 1 && f.n === 17);
+  const byTitle = F.slice().sort((a, b) => b.title[0] - a.title[0]);
+  const best = byTitle[0], worst = byTitle[byTitle.length - 1];
+  const better = byTitle.filter(f => f.title[0] > today.title[0]);
+  const worse = byTitle.filter(f => f.title[0] < today.title[0]).reverse();
+  const pp = (a, b) => (100 * Math.abs(a - b)).toFixed(1) + " percentage points";
 
   document.getElementById("lede").textContent =
-    "Not by itself. Splitting today's " + name(today) + " into more, shorter matches (" + name(ex1) + " or " + name(ex2) +
-    ") leaves the strongest team's title chance about where it is. What helps is playing more points in total, and a " +
-    (D.time_limit_min / 60) + "-hour limit leaves room for roughly twice as many as today.";
+    "A little, if the new format has more points in it. Of the six alternatives, " + list(better.map(name)) + " beat today's " + name(today) +
+    ", while " + list(worse.map(name)) + " do slightly worse. The differences are small: the strongest team wins the title in " +
+    pct(worst.title[0], 0) + " to " + pct(best.title[0], 0) + " of seasons, whichever format is used.";
 
-  const tiles = document.getElementById("tiles");
-  const notes = new Map([[today, "Today's format"], [ex1, pp(ex1.title[0], today.title[0]) + " vs today"], [ex2, pp(ex2.title[0], today.title[0]) + " vs today"]]);
-  for (const f of picks) {
-    const t = el("div", { class: "tile" + (f === today ? " now" : "") });
-    t.append(el("span", { class: "lab" }, ""), el("span", { class: "val" }, pct(f.title[0])), el("span", { class: "note" }, ""));
-    t.children[0].append(el("span", { class: "fmt" }, name(f)), " · " + mins(f.minutes));
-    t.children[2].textContent = notes.get(f) || (pp(f.title[0], today.title[0]) + " vs today");
-    tiles.append(t);
+  // ---- Bar chart -----------------------------------------------------------
+  const chart = document.getElementById("chart");
+  const tip = el("div", { class: "tip", hidden: "" });
+  function render() {
+  const W = Math.max(280, Math.min(720, chart.clientWidth)), rowH = 38, m = { l: W < 480 ? 104 : 150, r: 52, t: 6, b: 30 };
+  const H = m.t + m.b + rowH * F.length, xMax = 0.30;
+  const X = v => m.l + v / xMax * (W - m.l - m.r);
+  const NS = "http://www.w3.org/2000/svg";
+  const s = (tag, attrs, text) => { const e = document.createElementNS(NS, tag); for (const a in attrs) e.setAttribute(a, attrs[a]); if (text != null) e.textContent = text; return e; };
+  const svg = s("svg", { viewBox: "0 0 " + W + " " + H, role: "img", "aria-label": "Bar chart of the strongest team's title chance in each format. The same numbers are in the table below." });
+  for (let v = 0; v <= xMax + 1e-9; v += W < 480 ? 0.10 : 0.05) {
+    svg.append(s("line", { class: v ? "gl" : "ax", x1: X(v), x2: X(v), y1: m.t, y2: H - m.b }));
+    svg.append(s("text", { x: X(v), y: H - m.b + 18, "text-anchor": "middle" }, Math.round(v * 100) + "%"));
   }
+  const row = (a, b) => { const d = el("div"); d.append(el("span", null, a), document.createTextNode(b)); return d; };
+  byTitle.forEach((f, i) => {
+    const y = m.t + i * rowH, g = s("g", { class: "row" });
+    const x1 = X(f.title[0]), by = y + (rowH - 18) / 2, r = 4;
+    g.append(s("rect", { class: "hit", x: 0, y: y, width: W, height: rowH }));
+    g.append(s("text", { class: "dl" + (f === today ? " now" : ""), x: m.l - 10, y: y + rowH / 2 + 4.5, "text-anchor": "end" }, name(f) + (f === today ? " (today)" : "")));
+    g.append(s("path", { class: "bar" + (f === today ? " now" : ""), d: "M" + X(0) + " " + by + "H" + (x1 - r) + "a" + r + " " + r + " 0 0 1 " + r + " " + r + "v" + (18 - 2 * r) + "a" + r + " " + r + " 0 0 1 " + (-r) + " " + r + "H" + X(0) + "Z" }));
+    g.append(s("text", { class: "val", x: x1 + 8, y: y + rowH / 2 + 4.5 }, pct(f.title[0])));
+    g.addEventListener("pointerenter", () => {
+      tip.replaceChildren(el("b", null, name(f) + (f === today ? " (today)" : "")),
+        row("Each player", f.k + " × " + f.n + "p (" + f.points + " points)"),
+        row("Strongest team champion", pct(f.title[0])), row("Strongest team in final four", pct(f.final4[0])),
+        row("Stronger team wins a team match", pct(f.match_avg[0])), row("Team match drawn", pct(f.match_avg[1])));
+      tip.hidden = false;
+      const sc = svg.getBoundingClientRect().width / W;
+      tip.style.left = Math.max(0, Math.min(x1 * sc + 60, chart.clientWidth - tip.offsetWidth)) + "px";
+      tip.style.top = (y + rowH) * sc + "px";
+    });
+    g.addEventListener("pointerleave", () => { tip.hidden = true; });
+    svg.append(g);
+  });
+  chart.replaceChildren(svg, tip);
+  }
+  render();
+  let lastW = chart.clientWidth;
+  addEventListener("resize", () => { if (chart.clientWidth !== lastW) { lastW = chart.clientWidth; render(); } });
 
   const points = document.getElementById("points");
   const li = html => { const e = el("li"); e.innerHTML = html; points.append(e); };
-  li("<strong>Shorter matches do not help on their own.</strong> " + name(ex1) + " and " + name(ex2) + " take about as long as today's format (" +
-     mins(ex1.minutes) + " and " + mins(ex2.minutes) + " against " + mins(today.minutes) + ") and give the strongest team " + pct(ex1.title[0]) + " and " + pct(ex2.title[0]) +
-     " against " + pct(today.title[0]) + " today. Each short match is closer to a coin flip, which cancels the gain from playing more of them.");
-  li("<strong>More points help.</strong> Using the full " + (D.time_limit_min / 60) + " hours, " + name(bestMulti) + " (two matches to " + bestMulti.n + " each) raises the strongest team's title chance to " +
-     pct(bestMulti.title[0]) + ", and the final four then contains " + bestMulti.top4_correct.toFixed(2) + " of the four strongest teams on average, against " + today.top4_correct.toFixed(2) + " today.");
-  li("<strong>How the points are cut matters little.</strong> " + [get(6, 5), get(3, 11), get(2, 17), get(1, 35)].filter(Boolean).map(f => name(f) + " (" + pct(f.title[0]) + ")").join(", ") +
-     " all fill the evening and land close together. Fewer, longer matches are slightly ahead because less time goes to setting up between matches.");
+  const byPts = F.slice().sort((a, b) => a.points - b.points || a.title[0] - b.title[0]);
+  li("<strong>Total points decide.</strong> Ordered by points per player (" + byPts.map(f => name(f) + ": " + f.points).join(", ") +
+     ") the formats come out in almost the same order as in the chart. More, shorter matches do not help on their own: each short match is closer to a coin flip, which cancels the gain from playing more of them.");
+  li("<strong>Best and worst.</strong> " + name(best) + " gives the strongest team " + pct(best.title[0]) + ", " + pp(best.title[0], today.title[0]) + " more than today's " + pct(today.title[0]) +
+     ". " + name(worst) + " gives " + pct(worst.title[0]) + ", " + pp(worst.title[0], today.title[0]) + " less.");
+  const dmin = F.reduce((a, b) => b.match_avg[1] < a.match_avg[1] ? b : a);
+  li("<strong>Fewer drawn team matches.</strong> With " + today.games + " individual matches, " + pct(today.match_avg[1], 0) + " of team matches end level. With " + dmin.games + " it is " + pct(dmin.match_avg[1], 0) +
+     ", and the stronger team wins " + pct(dmin.match_avg[0], 0) + " of team matches instead of " + pct(today.match_avg[0], 0) + ".");
   li("<strong>The league stays open either way.</strong> The twelve teams are close in rating (" + Math.min(...D.strengths) + " to " + Math.max(...D.strengths) +
-     "), so even in the most selective format the strongest team wins the title in only about one season in three.");
-
-  // ---- Scatter chart -------------------------------------------------------
-  const W = 860, H = 440, m = { l: 48, r: 20, t: 16, b: 44 };
-  const x0 = 0, x1 = D.time_limit_min, y0 = 0.10, y1 = 0.35;
-  const X = v => m.l + (v - x0) / (x1 - x0) * (W - m.l - m.r);
-  const Y = v => H - m.b - (v - y0) / (y1 - y0) * (H - m.t - m.b);
-  const NS = "http://www.w3.org/2000/svg";
-  const s = (tag, attrs, text) => { const e = document.createElementNS(NS, tag); for (const a in attrs) e.setAttribute(a, attrs[a]); if (text != null) e.textContent = text; return e; };
-  const svg = s("svg", { viewBox: "0 0 " + W + " " + H, role: "img", "aria-label": "Scatter plot: typical evening length against the strongest team's title chance, one dot per format. The same numbers are in the table below." });
-  for (let v = 0.10; v <= 0.3501; v += 0.05) {
-    svg.append(s("line", { class: "gl", x1: m.l, x2: W - m.r, y1: Y(v), y2: Y(v) }));
-    svg.append(s("text", { x: m.l - 8, y: Y(v) + 4, "text-anchor": "end" }, Math.round(v * 100) + "%"));
-  }
-  for (let v = 0; v <= x1; v += 30) {
-    svg.append(s("text", { x: X(v), y: H - m.b + 18, "text-anchor": "middle" }, v % 60 ? (v / 60).toFixed(1) + " h" : v / 60 + " h"));
-  }
-  svg.append(s("line", { class: "ax", x1: m.l, x2: W - m.r, y1: Y(y0), y2: Y(y0) }));
-  svg.append(s("line", { class: "lim", x1: X(x1), x2: X(x1), y1: m.t, y2: Y(y0) }));
-  svg.append(s("text", { x: X(x1) - 6, y: m.t + 10, "text-anchor": "end" }, "time limit"));
-  svg.append(s("text", { x: (m.l + W - m.r) / 2, y: H - 6, "text-anchor": "middle" }, "Typical time for one player's matches"));
-  for (const f of F) if (!isPick(f)) svg.append(s("circle", { class: "o", cx: X(f.minutes), cy: Y(f.title[0]), r: 4 }));
-  // Direct labels for the picked formats, with leader lines where dots crowd.
-  const off = new Map([[today, [-10, -50]], [ex1, [-95, -60]], [ex2, [34, 58]], [bestMulti, [-75, -34]]]);
-  for (const f of picks) {
-    const cx = X(f.minutes), cy = Y(f.title[0]), o = off.get(f) || [0, -14];
-    const lx = cx + o[0], ly = cy + o[1];
-    svg.append(s("line", { class: "leader", x1: cx, y1: cy, x2: lx, y2: ly + (o[1] < 0 ? 4 : -12) }));
-    svg.append(s("text", { class: "dl", x: lx, y: ly, "text-anchor": "middle" }, name(f) + (f === today ? " (today)" : "")));
-  }
-  for (const f of picks) svg.append(s("circle", { class: "h", cx: X(f.minutes), cy: Y(f.title[0]), r: 5.5 }));
-  const ring = s("circle", { class: "focus", r: 8, visibility: "hidden" });
-  svg.append(ring);
-  const chart = document.getElementById("chart");
-  const tip = el("div", { class: "tip", hidden: "" });
-  chart.append(svg, tip);
-  const row = (a, b) => { const d = el("div"); d.append(el("span", null, a), document.createTextNode(b)); return d; };
-  function show(f) {
-    ring.setAttribute("cx", X(f.minutes)); ring.setAttribute("cy", Y(f.title[0])); ring.setAttribute("visibility", "visible");
-    tip.replaceChildren(el("b", null, name(f) + (f === today ? " (today)" : "")),
-      row("Each player", f.k + " × " + f.n + "p"), row("Typical time", mins(f.minutes)),
-      row("Strongest team champion", pct(f.title[0])), row("Stronger team wins a team match", pct(f.match_avg[0])));
-    tip.hidden = false;
-    const r = svg.getBoundingClientRect(), sc = r.width / W;
-    let left = X(f.minutes) * sc + 14;
-    if (left + tip.offsetWidth > r.width) left = X(f.minutes) * sc - tip.offsetWidth - 14;
-    tip.style.left = Math.max(0, left) + "px";
-    tip.style.top = Math.max(0, Y(f.title[0]) * sc - tip.offsetHeight - 10) + "px";
-  }
-  function hide() { tip.hidden = true; ring.setAttribute("visibility", "hidden"); }
-  svg.addEventListener("pointermove", e => {
-    const r = svg.getBoundingClientRect(), sc = W / r.width;
-    const px = (e.clientX - r.left) * sc, py = (e.clientY - r.top) * sc;
-    let bestF = null, bd = 1e9;
-    for (const f of F) { const d = Math.hypot(X(f.minutes) - px, Y(f.title[0]) - py); if (d < bd) { bd = d; bestF = f; } }
-    bd < 40 ? show(bestF) : hide();
-  });
-  svg.addEventListener("pointerleave", hide);
+     "), so in every format the strongest team fails to win the title in about three seasons out of four.");
 
   // ---- Format table --------------------------------------------------------
   const cols = [
-    ["Format", f => f.minutes, null],
-    ["Typical time", f => f.minutes, f => mins(f.minutes)],
+    ["Format", f => f.points, null],
     ["Points per player", f => f.points, f => f.points],
     ["Strongest team champion", f => f.title[0], f => pct(f.title[0])],
     ["Strongest team in final four", f => f.final4[0], f => pct(f.final4[0])],
@@ -246,10 +214,7 @@ const D = /*__DATA__*/null;
     ["Of the 3 weakest, relegated", f => f.bottom3_correct, f => f.bottom3_correct.toFixed(2)],
     ["Table vs strength (rank correlation)", f => f.spearman, f => f.spearman.toFixed(2)],
   ];
-  const maxK = {}; for (const f of F) maxK[f.n] = Math.max(maxK[f.n] || 0, f.k);
-  const short = F.filter(f => isPick(f) || f.k === maxK[f.n]);
-  document.getElementById("nall").textContent = F.length;
-  let sortCol = 3, sortDir = -1;
+  let sortCol = 2, sortDir = -1;
   const thead = document.querySelector("#tbl thead"), tbody = document.querySelector("#tbl tbody");
   function draw() {
     const htr = el("tr");
@@ -260,8 +225,7 @@ const D = /*__DATA__*/null;
       th.append(b); htr.append(th);
     });
     thead.replaceChildren(htr);
-    const rows = (document.getElementById("all").checked ? F : short).slice()
-      .sort((a, b) => sortDir * (cols[sortCol][1](a) - cols[sortCol][1](b)) || b.title[0] - a.title[0]);
+    const rows = F.slice().sort((a, b) => sortDir * (cols[sortCol][1](a) - cols[sortCol][1](b)) || b.title[0] - a.title[0]);
     tbody.replaceChildren(...rows.map(f => {
       const tr = el("tr", f === today ? { class: "now" } : {});
       const td = el("td", null, name(f));
@@ -272,33 +236,30 @@ const D = /*__DATA__*/null;
       return tr;
     }));
   }
-  document.getElementById("all").addEventListener("change", draw);
   draw();
 
   // ---- Per-team table ------------------------------------------------------
-  const tcols = picks.slice().sort((a, b) => a.title[0] - b.title[0]);
   const th2 = el("tr");
   th2.append(el("th", { scope: "col" }, "Team"), el("th", { scope: "col" }, "Strength"));
-  for (const f of tcols) th2.append(el("th", { scope: "col" }, name(f) + (f === today ? " (today)" : "")));
+  for (const f of byPts) th2.append(el("th", { scope: "col" }, name(f) + (f === today ? " (today)" : "")));
   document.querySelector("#teams thead").append(th2);
   D.strengths.forEach((st, i) => {
     const tr = el("tr");
     tr.append(el("td", null, "Team " + String.fromCharCode(65 + i)), el("td", null, st.toFixed(1)));
-    for (const f of tcols) tr.append(el("td", null, pct(f.title[i])));
+    for (const f of byPts) tr.append(el("td", null, pct(f.title[i])));
     document.querySelector("#teams tbody").append(tr);
   });
 
   // ---- Method --------------------------------------------------------------
   const M = document.getElementById("method");
   const ml = html => { const e = el("li"); e.innerHTML = html; M.append(e); };
-  ml("<strong>Formats.</strong> Four players per team, each meets one opponent and plays k matches to N points against them. Every format with N in {" + [...new Set(F.map(f => f.n))].join(", ") + "} that fits in " + (D.time_limit_min / 60) + " hours is included: " + F.length + " formats.");
-  ml("<strong>Typical time.</strong> " + D.min_per_point + " minutes per point of match length plus " + D.min_per_match + " minutes per match for setting up and a short break. That puts a match to 17 at just under two hours. This is an estimate of a normal evening, not a guarantee: single matches can run longer.");
+  ml("<strong>Formats.</strong> Four players per team. Each player meets one opponent and plays one, two or three matches against them: " + list(byPts.map(name)) + ". How long each format takes to play is not estimated here.");
   ml("<strong>Win chance.</strong> The DBgF rating formula, P(underdog wins) = 1 / (10^(D·√N / 2000) + 1), with D the rating difference and N the match length. All four players are given their team's strength.");
   ml("<strong>Team strengths.</strong> The twelve strengths used by the main simulation on " + D.snapshot_date + ", from " + Math.max(...D.strengths) + " down to " + Math.min(...D.strengths) + ". Teams are not named here.");
   ml("<strong>Scoring.</strong> Every individual match gives 1 EKV. A team match gives 2 MP to the team with more EKV, 1 MP each when level. The table is ranked by EKV, then MP, then head-to-head, then a random draw.");
   ml("<strong>Season.</strong> A full season from scratch: double round robin (22 team matches per team), then a final four in which the top four meet each other once with points carried over. Places 10–12 after the regular season are relegated. " + D.n_sims.toLocaleString("en") + " simulated seasons per format; the title chances are accurate to about ±0.2 percentage points.");
-  ml("<strong>Why total points decide.</strong> In the rating formula the favourite's edge grows with √N. Playing k matches adds evidence in proportion to √k. Together the evidence grows with √(k·N), the square root of the total points played, whatever the split. This is a property of the formula; real play could differ, for example if skill counts for more or less than the formula says in very short matches.");
-  ml("<strong>Not modelled.</strong> Line-up choices, fatigue over a long evening, differences between players within a team, and any change in how people play when the format changes.");
+  ml("<strong>Why total points decide.</strong> In the rating formula the favourite's edge grows with √N. Playing k matches adds evidence in proportion to √k. Together the evidence grows with √(k·N), the square root of the total points played, whatever the split. This is a property of the formula; real play could differ, for example if skill counts for more or less than the formula says in short matches.");
+  ml("<strong>Not modelled.</strong> Line-up choices, fatigue, differences between players within a team, and any change in how people play when the format changes.");
 })();
 </script>
 </body>

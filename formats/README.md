@@ -5,7 +5,7 @@ What happens to Elitedivisionen if a team match is played as, say, 8 × 7p or
 snapshot of the twelve team strengths (`strengths.json`, no team names).
 
 ```
-python3 formats/simulate.py   # needs numpy; ~5 min; writes formats/results.json
+python3 formats/simulate.py   # needs numpy; under a minute; writes formats/results.json
 python3 formats/build.py      # writes docs/formats/index.html
 ```
 
