@@ -140,6 +140,13 @@ footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);paddin
     <ul id="method"></ul>
   </section>
 
+  <section aria-labelledby="h-bonus">
+    <h2 id="h-bonus">Bonus: an all-star team</h2>
+    <p class="sub" id="bonus-sub"></p>
+    <div class="tiles" id="bonus-tiles"></div>
+    <ul class="points" id="bonus-points"></ul>
+  </section>
+
   <footer>
     Side project to the <a href="../">Elitedivisionen simulation</a>. Not affiliated with DBgF.
     Code: <a href="https://github.com/jeom123/bgsim/tree/main/formats">github.com/jeom123/bgsim/formats</a>.
@@ -316,6 +323,28 @@ const D = /*__DATA__*/null;
      D.n_sims.toLocaleString("en") + " simulated seasons per format; the single and double final four are played on the same simulated regular seasons. Title chances are accurate to about ±0.2 percentage points.");
   ml("<strong>Why total points decide.</strong> In the rating formula the favourite's edge grows with √N. Playing k matches adds evidence in proportion to √k. Together the evidence grows with √(k·N), the square root of the total points played, whatever the split. This is a property of the formula; real play could differ, for example if skill counts for more or less than the formula says in short matches.");
   ml("<strong>Not modelled.</strong> Line-up choices, fatigue, differences between players within a team, and any change in how people play when the format changes.");
+
+  // ---- Bonus: all-star team ------------------------------------------------
+  const A = D.allstar;
+  document.getElementById("bonus-sub").textContent =
+    "What if the six highest-rated players in Elitedivisionen, whatever their team, formed one team and played equally often? Their ratings are " + list(A.ratings.map(r => r.toFixed(1))) +
+    ", an average of " + A.strength.toFixed(1) + ". That is " + (A.strength - D.strengths[0]).toFixed(1) + " points above the strongest real team. The all-star team is added as a thirteenth team in today's format (" + name(today) +
+    ", single final four); the other twelve keep their strengths.";
+  const bt = document.getElementById("bonus-tiles");
+  for (const [lab, val, note] of [
+    ["Becomes champion", pct(A.title), "The strongest real team: " + pct(A.others_title[0])],
+    ["Reaches the final four", pct(A.final4), "The strongest real team today: " + pct(today.final4[0])],
+    ["Wins a team match against the strongest real team", pct(A.match_vs_best[0]), "Drawn " + pct(A.match_vs_best[1], 0) + ", lost " + pct(A.match_vs_best[2], 0)],
+    ["Wins one match to 17 against the strongest real team", pct(A.p_game_vs_best), "Against an average team: " + pct(A.p_game_vs_avg)],
+  ]) {
+    const t = el("div", { class: "tile" });
+    t.append(el("span", { class: "lab" }, lab), el("span", { class: "val" }, val), el("span", { class: "note" }, note));
+    bt.append(t);
+  }
+  const bp = document.getElementById("bonus-points");
+  const bl = html => { const e = el("li"); e.innerHTML = html; bp.append(e); };
+  bl("<strong>Clear favourite, not a certainty.</strong> Even a team this far ahead misses the title in about one season in " + Math.round(1 / (1 - A.title)) + ". Without a final four its chance would be " + pct(A.title_none) + ", with a double final four " + pct(A.title_double) + ".");
+  bl("<strong>Assumptions.</strong> The six are the highest-rated players who have played at least one match this season, with ratings from " + D.snapshot_date + ". The teams they come from are not weakened, and the season has 24 team matches per team instead of 22.");
 })();
 </script>
 </body>

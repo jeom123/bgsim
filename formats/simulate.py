@@ -17,6 +17,8 @@ Model (same assumptions as the main simulation, apart from the format):
   EKV, MP, head-to-head (EKV, then MP between the tied teams), random draw.
   Top 4 play a final four (each meets the other three once, points added);
   the leader is champion. Places 10-12 after the regular season go down.
+* Bonus: the six highest-rated players who have played this season form an
+  all-star team (strength = their average rating), added as a 13th team.
 * The title is also computed for other endings of the season (PLAYOFFS):
   no play-off, and a double final four (the top four meet twice).
 """
@@ -163,10 +165,26 @@ def main() -> None:
         f.update(simulate(strengths, k, n, N_SIMS, rng))
         formats.append(f)
         print(f"{PLAYERS * k:>2} x {n:>2}p  " + "  ".join(f"{key} {v[0]:.3f}" for key, v in f["playoffs"].items()), flush=True)
+    # Bonus: an all-star team of the six highest-rated players in the division,
+    # each playing equally often, added as a 13th team in today's format.
+    stars = snap["allstar_ratings"]
+    star = sum(stars) / len(stars)
+    res = simulate([star] + strengths, 1, 17, N_SIMS, rng)
+    allstar = dict(
+        ratings=stars, strength=round(star, 1), k=1, n=17,
+        title=res["playoffs"]["final4"][0], title_none=res["playoffs"]["none"][0],
+        title_double=res["playoffs"]["final4_double"][0], final4=res["final4"][0],
+        others_title=res["playoffs"]["final4"][1:],
+        p_game_vs_best=round(win_prob(star - strengths[0], 17), 4),
+        p_game_vs_avg=round(sum(win_prob(star - x, 17) for x in strengths) / t, 4),
+        match_vs_best=[round(v, 4) for v in team_match(star - strengths[0], 1, 17)],
+        match_vs_avg=[round(sum(team_match(star - x, 1, 17)[i] for x in strengths) / t, 4) for i in range(3)],
+    )
+    print("all-star", allstar, flush=True)
     out = dict(
         snapshot_date=snap["snapshot_date"], strengths=strengths, n_sims=N_SIMS,
         players=PLAYERS, final_four=FINAL_FOUR, relegated=RELEGATED,
-        formats=formats,
+        formats=formats, allstar=allstar,
     )
     (HERE / "results.json").write_text(json.dumps(out, indent=1))
 
