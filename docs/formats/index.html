@@ -12,7 +12,7 @@
   color-scheme:light dark;
   --bg:#F5F7F5; --surface:#FFFFFF; --ink:#17201D; --muted:#5B6763;
   --accent:#0E6B57; --line:#DCE3E0; --grid:#E8EDEB; --neutral:#A7B3AF;
-  --hover:#EEF4F1; --accent-soft:#E1EEE9; --dot:#808D89; --shadow:0 6px 24px rgba(15,21,19,.16);
+  --hover:#EEF4F1; --accent-soft:#E1EEE9; --dot:#808D89; --s1:#0A7D5F; --s2:#B8862B; --shadow:0 6px 24px rgba(15,21,19,.16);
   --f-display:"Zilla Slab",Rockwell,"Roboto Slab",Georgia,serif;
   --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
 }
@@ -20,7 +20,7 @@
   :root{
     --bg:#0F1513; --surface:#17201D; --ink:#E4EBE8; --muted:#93A29D;
     --accent:#3FB193; --line:#2B3632; --grid:#232D2A; --neutral:#5F6E69;
-    --hover:#1D2925; --accent-soft:#18332B; --dot:#6C7B76; --shadow:0 6px 24px rgba(0,0,0,.5);
+    --hover:#1D2925; --accent-soft:#18332B; --dot:#6C7B76; --s1:#3FB193; --s2:#C4952F; --shadow:0 6px 24px rgba(0,0,0,.5);
   }
 }
 *{box-sizing:border-box}
@@ -52,9 +52,12 @@ section{display:grid;gap:14px}
 .chart text.dl{fill:var(--ink);font-size:13px}
 .chart text.dl.now{font-weight:600}
 .chart text.val{fill:var(--ink);font-size:13px}
-.chart path.bar{fill:var(--accent)}
-.chart path.bar.no{fill:var(--dot)}
-.chart text.val.no{fill:var(--muted)}
+.chart path.bar{fill:var(--s1)}
+.chart path.bar.b2{fill:var(--s2)}
+.seg{display:inline-flex;flex-wrap:wrap;gap:6px}
+.seg button{font:inherit;font-size:13.5px;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:5px 10px;cursor:pointer}
+.seg button[aria-pressed=true]{border-color:var(--ink);font-weight:600}
+.stack{display:grid;gap:10px}
 .prop td:first-child{white-space:normal;min-width:240px}
 .prop tr.pick td{background:var(--accent-soft);font-weight:500}
 .prose{display:grid;gap:10px;max-width:75ch}
@@ -82,7 +85,6 @@ thead th button{all:unset;cursor:pointer;color:inherit}
 thead th button:hover{color:var(--ink)}
 thead th[aria-sort] button{color:var(--ink);font-weight:600}
 tbody tr:hover{background:var(--hover)}
-tr.now td{background:var(--accent-soft);font-weight:500}
 td .each{color:var(--muted);font-size:12.5px;margin-left:6px}
 .tag{display:inline-block;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--accent);border:1px solid var(--accent);border-radius:4px;padding:0 5px;margin-left:8px;font-weight:500}
 .controls{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px;align-items:center}
@@ -101,31 +103,32 @@ footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);paddin
   </header>
 
   <section aria-labelledby="h-chart">
-    <h2 id="h-chart">Chance that the strongest team becomes champion</h2>
-    <p class="sub">Share of simulated seasons in which the team with the highest rating wins the title. A format is written as individual matches per team match × match length: in 8 × 7p each of the four players plays two matches to 7 against the same opponent.</p>
-    <div class="card">
-      <div class="legend" style="margin-bottom:8px"><span><i style="background:var(--accent)"></i>With final four (as today)</span><span><i style="background:var(--dot)"></i>Without final four: the regular-season winner is champion</span></div>
+    <h2 id="h-chart">Who becomes champion, by format</h2>
+    <p class="sub">Share of simulated seasons. A format is written as individual matches per team match × match length: in 8 × 7p each of the four players plays two matches to 7 against the same opponent. Formats are listed from fewest to most points per player. In a single final four the top four meet each other once, as today; in a double final four they meet twice.</p>
+    <div class="card stack">
+      <div class="seg" id="metric" role="group" aria-label="Number shown in the chart"></div>
+      <div class="legend"><span><i style="background:var(--s1)"></i>Single final four</span><span><i style="background:var(--s2)"></i>Double final four</span></div>
       <div class="chart" id="chart"></div>
     </div>
     <ul class="points" id="points"></ul>
   </section>
 
-  <section aria-labelledby="h-table">
-    <h2 id="h-table">The formats in detail</h2>
-    <p class="sub">Click a column heading to sort.</p>
-    <div class="card scroll"><table id="tbl"><thead></thead><tbody></tbody></table></div>
+  <section aria-labelledby="h-var">
+    <h2 id="h-var">Every format with a single or a double final four</h2>
+    <p class="sub">“Strength rank of the champion” is 1 when the strongest team wins and 12 when the weakest does; the average over all seasons is shown. Click a column heading to sort.</p>
+    <div class="card scroll"><table id="var"><thead></thead><tbody></tbody></table></div>
   </section>
 
-  <section aria-labelledby="h-prop">
-    <h2 id="h-prop">A proposal: play 8 × 11p and double the final four</h2>
-    <div class="prose" id="prop-text"></div>
-    <div class="card scroll"><table id="prop" class="prop"><thead></thead><tbody></tbody></table></div>
-    <p class="sub" id="prop-note"></p>
+  <section aria-labelledby="h-table">
+    <h2 id="h-table">Team matches and the regular season</h2>
+    <p class="sub">These numbers do not depend on how the final four is played. Click a column heading to sort.</p>
+    <div class="card scroll"><table id="tbl"><thead></thead><tbody></tbody></table></div>
   </section>
 
   <section aria-labelledby="h-teams">
     <h2 id="h-teams">Title chance for every team</h2>
-    <p class="sub">Teams are listed by strength and not named. With the final four, as today. Formats are ordered from fewest to most points per player.</p>
+    <p class="sub">Teams are listed by strength and not named.</p>
+    <div class="seg" id="tsel" role="group" aria-label="Final four"></div>
     <div class="card scroll"><table id="teams"><thead></thead><tbody></tbody></table></div>
   </section>
 
@@ -141,182 +144,171 @@ footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);paddin
 </div>
 
 <script>
-const D = {"snapshot_date":"2026-12-06","strengths":[1227.3,1213.6,1212.3,1206.6,1202.7,1195.5,1191.4,1189.6,1174.3,1163.2,1160.0,1149.4],"n_sims":200000,"players":4,"final_four":4,"relegated":3,"formats":[{"k":1,"n":17,"games":4,"points":17,"extra":false,"p_game_avg":0.5338,"match_avg":[0.3655,0.3701,0.2644],"match_top2":[0.3373,0.3742,0.2885],"match_extremes":[0.4604,0.3504,0.1892],"title":[0.2526,0.1514,0.144,0.1148,0.0978,0.0699,0.0591,0.054,0.0255,0.0135,0.0116,0.0059],"playoffs":{"none":[0.2385,0.1491,0.1406,0.1145,0.0984,0.0728,0.0625,0.0569,0.0288,0.0162,0.0141,0.0076],"final4":[0.2526,0.1514,0.144,0.1148,0.0978,0.0699,0.0591,0.054,0.0255,0.0135,0.0116,0.0059],"final4_double":[0.2638,0.1546,0.1452,0.1156,0.0966,0.0686,0.056,0.0504,0.0233,0.0117,0.0096,0.0046],"top6":[0.2593,0.1529,0.1453,0.1148,0.097,0.0697,0.0571,0.0517,0.0241,0.0125,0.0104,0.0051]},"final4":[0.6444,0.5184,0.5054,0.4535,0.4154,0.3488,0.3149,0.2971,0.1888,0.127,0.1129,0.0733],"relegated":[0.0543,0.0959,0.1009,0.1263,0.1441,0.184,0.2106,0.224,0.3467,0.4498,0.4805,0.5828],"best_first_regular":0.2385,"top4_correct":2.122,"bottom3_correct":1.513,"spearman":0.4642,"mean_abs_place_error":2.769},{"k":1,"n":15,"games":4,"points":15,"extra":false,"p_game_avg":0.5318,"match_avg":[0.3622,0.3707,0.2671],"match_top2":[0.3357,0.3743,0.29],"match_extremes":[0.4511,0.3532,0.1957],"title":[0.2416,0.1493,0.1408,0.1142,0.0989,0.0732,0.0599,0.0574,0.0278,0.0162,0.0134,0.0074],"playoffs":{"none":[0.2295,0.1462,0.1384,0.1132,0.0998,0.0757,0.0632,0.0599,0.031,0.0188,0.0155,0.0088],"final4":[0.2416,0.1493,0.1408,0.1142,0.0989,0.0732,0.0599,0.0574,0.0278,0.0162,0.0134,0.0074],"final4_double":[0.2511,0.1525,0.1436,0.1137,0.0969,0.0725,0.0585,0.0547,0.0254,0.0136,0.0115,0.0061],"top6":[0.2488,0.1507,0.1426,0.1133,0.0986,0.072,0.0594,0.0556,0.0261,0.0146,0.012,0.0063]},"final4":[0.6301,0.5094,0.495,0.445,0.4119,0.3503,0.3166,0.3026,0.1973,0.1368,0.1216,0.0836],"relegated":[0.061,0.1038,0.108,0.1317,0.1507,0.1908,0.2154,0.2288,0.3399,0.4388,0.4682,0.5631],"best_first_regular":0.2295,"top4_correct":2.08,"bottom3_correct":1.47,"spearman":0.4416,"mean_abs_place_error":2.834},{"k":1,"n":19,"games":4,"points":19,"extra":false,"p_game_avg":0.5357,"match_avg":[0.3686,0.3696,0.2618],"match_top2":[0.3387,0.3741,0.2872],"match_extremes":[0.4692,0.3476,0.1832],"title":[0.2635,0.1545,0.1461,0.1139,0.0968,0.0683,0.0559,0.0516,0.0226,0.012,0.0097,0.0052],"playoffs":{"none":[0.2484,0.1506,0.1445,0.1149,0.0982,0.0712,0.0594,0.054,0.0257,0.0146,0.0118,0.0068],"final4":[0.2635,0.1545,0.1461,0.1139,0.0968,0.0683,0.0559,0.0516,0.0226,0.012,0.0097,0.0052],"final4_double":[0.2749,0.1571,0.1487,0.1141,0.095,0.0665,0.0534,0.0481,0.02,0.0104,0.008,0.0038],"top6":[0.2701,0.1557,0.149,0.1135,0.096,0.0674,0.0543,0.0499,0.0207,0.0106,0.0085,0.0043]},"final4":[0.6618,0.5255,0.516,0.4573,0.4181,0.3487,0.3084,0.2953,0.1789,0.1197,0.104,0.0663],"relegated":[0.0474,0.0885,0.0943,0.1182,0.1388,0.1813,0.2092,0.2228,0.3501,0.4587,0.4921,0.5986],"best_first_regular":0.2484,"top4_correct":2.161,"bottom3_correct":1.549,"spearman":0.4854,"mean_abs_place_error":2.708},{"k":3,"n":5,"games":12,"points":15,"extra":false,"p_game_avg":0.5184,"match_avg":[0.438,0.223,0.339],"match_top2":[0.4113,0.2252,0.3636],"match_extremes":[0.5268,0.2124,0.2608],"title":[0.2424,0.1502,0.1427,0.1137,0.0977,0.0721,0.0615,0.0562,0.0275,0.0159,0.0132,0.0069],"playoffs":{"none":[0.2295,0.1458,0.1412,0.1137,0.0984,0.075,0.0638,0.0596,0.0304,0.0182,0.0157,0.0088],"final4":[0.2424,0.1502,0.1427,0.1137,0.0977,0.0721,0.0615,0.0562,0.0275,0.0159,0.0132,0.0069],"final4_double":[0.2521,0.1518,0.1451,0.1147,0.0963,0.0711,0.0591,0.0541,0.0246,0.0138,0.0113,0.0059],"top6":[0.2483,0.1508,0.1454,0.1141,0.0969,0.072,0.0596,0.0548,0.0255,0.0144,0.0118,0.0062]},"final4":[0.6282,0.509,0.4976,0.446,0.4108,0.3482,0.3166,0.3037,0.1964,0.1384,0.1228,0.0823],"relegated":[0.0598,0.1021,0.1077,0.1325,0.1515,0.1914,0.2144,0.2263,0.3437,0.4393,0.4677,0.5635],"best_first_regular":0.2295,"top4_correct":2.081,"bottom3_correct":1.471,"spearman":0.4422,"mean_abs_place_error":2.833},{"k":2,"n":7,"games":8,"points":14,"extra":false,"p_game_avg":0.5217,"match_avg":[0.4121,0.2705,0.3174],"match_top2":[0.3863,0.273,0.3407],"match_extremes":[0.4981,0.2585,0.2434],"title":[0.2364,0.1472,0.1412,0.1137,0.0973,0.0739,0.0627,0.0588,0.0291,0.0169,0.0147,0.0082],"playoffs":{"none":[0.2243,0.1432,0.1391,0.1135,0.0988,0.0753,0.0659,0.0608,0.032,0.0194,0.0175,0.01],"final4":[0.2364,0.1472,0.1412,0.1137,0.0973,0.0739,0.0627,0.0588,0.0291,0.0169,0.0147,0.0082],"final4_double":[0.2467,0.1499,0.1425,0.1138,0.0976,0.0724,0.061,0.0559,0.026,0.0151,0.0124,0.0067],"top6":[0.2421,0.1483,0.1425,0.115,0.0984,0.0727,0.061,0.0564,0.0273,0.0158,0.0133,0.0073]},"final4":[0.6206,0.5017,0.4921,0.4422,0.4076,0.3504,0.3178,0.3052,0.2022,0.1411,0.13,0.0891],"relegated":[0.064,0.1074,0.1119,0.1361,0.1553,0.1942,0.2168,0.2301,0.3409,0.4307,0.4603,0.5524],"best_first_regular":0.2243,"top4_correct":2.057,"bottom3_correct":1.443,"spearman":0.4292,"mean_abs_place_error":2.87},{"k":2,"n":9,"games":8,"points":18,"extra":false,"p_game_avg":0.5247,"match_avg":[0.4188,0.2697,0.3115],"match_top2":[0.3894,0.2728,0.3377],"match_extremes":[0.5165,0.2544,0.2291],"title":[0.2581,0.1536,0.1444,0.1141,0.0968,0.0699,0.058,0.0524,0.0243,0.0127,0.0105,0.0053],"playoffs":{"none":[0.2438,0.1493,0.1428,0.1145,0.0977,0.0727,0.0608,0.0561,0.0276,0.0151,0.0129,0.0067],"final4":[0.2581,0.1536,0.1444,0.1141,0.0968,0.0699,0.058,0.0524,0.0243,0.0127,0.0105,0.0053],"final4_double":[0.2694,0.1557,0.147,0.1142,0.0954,0.0673,0.0552,0.0505,0.0214,0.0108,0.0092,0.004],"top6":[0.2632,0.1548,0.1469,0.1133,0.0967,0.0689,0.0564,0.0518,0.0223,0.0115,0.0096,0.0045]},"final4":[0.6535,0.5236,0.5109,0.4539,0.4156,0.3482,0.3119,0.2974,0.1854,0.1229,0.1072,0.0695],"relegated":[0.0505,0.0924,0.0963,0.1222,0.1419,0.1838,0.2109,0.2216,0.3477,0.4553,0.4871,0.5902],"best_first_regular":0.2438,"top4_correct":2.142,"bottom3_correct":1.533,"spearman":0.4755,"mean_abs_place_error":2.737},{"k":2,"n":11,"games":8,"points":22,"extra":false,"p_game_avg":0.5272,"match_avg":[0.4247,0.2689,0.3064],"match_top2":[0.3922,0.2727,0.3351],"match_extremes":[0.5328,0.2504,0.2168],"title":[0.2778,0.1581,0.1484,0.1145,0.0944,0.0659,0.0524,0.0485,0.0197,0.0092,0.0076,0.0035],"playoffs":{"none":[0.2623,0.1549,0.1461,0.1151,0.096,0.0697,0.0558,0.0516,0.0225,0.0119,0.0095,0.0046],"final4":[0.2778,0.1581,0.1484,0.1145,0.0944,0.0659,0.0524,0.0485,0.0197,0.0092,0.0076,0.0035],"final4_double":[0.2914,0.1605,0.1496,0.1136,0.0929,0.0635,0.049,0.0455,0.0173,0.0079,0.0064,0.0027],"top6":[0.2857,0.159,0.1493,0.1144,0.0937,0.0645,0.0509,0.046,0.0183,0.0085,0.007,0.003]},"final4":[0.6819,0.5414,0.5242,0.4638,0.421,0.3468,0.3071,0.2897,0.1697,0.1065,0.0917,0.0562],"relegated":[0.0395,0.0794,0.085,0.1105,0.1306,0.1729,0.2032,0.2175,0.3545,0.4749,0.5098,0.622],"best_first_regular":0.2623,"top4_correct":2.211,"bottom3_correct":1.607,"spearman":0.5134,"mean_abs_place_error":2.625},{"k":1,"n":21,"games":4,"points":21,"extra":true,"p_game_avg":0.5376,"match_avg":[0.3716,0.369,0.2594],"match_top2":[0.3401,0.374,0.2859],"match_extremes":[0.4775,0.3448,0.1777],"title":[0.2741,0.1558,0.1471,0.1134,0.096,0.0672,0.0544,0.0492,0.0205,0.01,0.0083,0.004],"playoffs":{"none":[0.2586,0.1531,0.1451,0.1138,0.0984,0.0703,0.0563,0.0523,0.0239,0.0124,0.0104,0.0054],"final4":[0.2741,0.1558,0.1471,0.1134,0.096,0.0672,0.0544,0.0492,0.0205,0.01,0.0083,0.004],"final4_double":[0.2868,0.1595,0.1483,0.1125,0.0935,0.0652,0.0512,0.0463,0.0181,0.0086,0.0069,0.003],"top6":[0.2794,0.1571,0.1499,0.1133,0.0955,0.0662,0.0522,0.0466,0.0198,0.0093,0.0074,0.0034]},"final4":[0.6753,0.5346,0.5221,0.4609,0.4209,0.3489,0.3086,0.29,0.1727,0.1112,0.0957,0.0592],"relegated":[0.0423,0.0833,0.0862,0.1132,0.1327,0.1752,0.2049,0.2185,0.3551,0.4708,0.5032,0.6145],"best_first_regular":0.2586,"top4_correct":2.193,"bottom3_correct":1.589,"spearman":0.504,"mean_abs_place_error":2.653},{"k":2,"n":13,"games":8,"points":26,"extra":true,"p_game_avg":0.5296,"match_avg":[0.4302,0.2681,0.3018],"match_top2":[0.3948,0.2726,0.3327],"match_extremes":[0.5477,0.2464,0.2059],"title":[0.2949,0.16,0.1516,0.1138,0.0923,0.0623,0.0493,0.0438,0.0165,0.0075,0.0056,0.0024],"playoffs":{"none":[0.2778,0.157,0.1488,0.1145,0.0951,0.0658,0.0535,0.0478,0.0193,0.0096,0.0074,0.0034],"final4":[0.2949,0.16,0.1516,0.1138,0.0923,0.0623,0.0493,0.0438,0.0165,0.0075,0.0056,0.0024],"final4_double":[0.3084,0.1632,0.153,0.1132,0.0902,0.0589,0.0464,0.0407,0.0135,0.006,0.0045,0.002],"top6":[0.3031,0.1619,0.1508,0.1131,0.0914,0.0614,0.0475,0.042,0.0153,0.0066,0.005,0.0019]},"final4":[0.7042,0.5529,0.5402,0.4722,0.4282,0.3448,0.301,0.2835,0.1557,0.0931,0.0803,0.0438],"relegated":[0.0318,0.0697,0.0733,0.0992,0.1188,0.1647,0.1943,0.2111,0.3622,0.4913,0.5313,0.6525],"best_first_regular":0.2778,"top4_correct":2.27,"bottom3_correct":1.675,"spearman":0.5461,"mean_abs_place_error":2.526}]};
+const D = {"snapshot_date":"2026-12-06","strengths":[1227.3,1213.6,1212.3,1206.6,1202.7,1195.5,1191.4,1189.6,1174.3,1163.2,1160.0,1149.4],"n_sims":200000,"players":4,"final_four":4,"relegated":3,"formats":[{"k":1,"n":17,"games":4,"points":17,"p_game_avg":0.5338,"match_avg":[0.3655,0.3701,0.2644],"match_top2":[0.3373,0.3742,0.2885],"match_extremes":[0.4604,0.3504,0.1892],"title":[0.2526,0.1514,0.144,0.1148,0.0978,0.0699,0.0591,0.054,0.0255,0.0135,0.0116,0.0059],"playoffs":{"none":[0.2385,0.1491,0.1406,0.1145,0.0984,0.0728,0.0625,0.0569,0.0288,0.0162,0.0141,0.0076],"final4":[0.2526,0.1514,0.144,0.1148,0.0978,0.0699,0.0591,0.054,0.0255,0.0135,0.0116,0.0059],"final4_double":[0.2638,0.1546,0.1452,0.1156,0.0966,0.0686,0.056,0.0504,0.0233,0.0117,0.0096,0.0046]},"final4":[0.6444,0.5184,0.5054,0.4535,0.4154,0.3488,0.3149,0.2971,0.1888,0.127,0.1129,0.0733],"relegated":[0.0543,0.0959,0.1009,0.1263,0.1441,0.184,0.2106,0.224,0.3467,0.4498,0.4805,0.5828],"best_first_regular":0.2385,"top4_correct":2.122,"bottom3_correct":1.513,"spearman":0.4642,"mean_abs_place_error":2.769},{"k":1,"n":15,"games":4,"points":15,"p_game_avg":0.5318,"match_avg":[0.3622,0.3707,0.2671],"match_top2":[0.3357,0.3743,0.29],"match_extremes":[0.4511,0.3532,0.1957],"title":[0.2421,0.1494,0.1424,0.1133,0.0987,0.0727,0.062,0.0563,0.0275,0.016,0.0128,0.0067],"playoffs":{"none":[0.2289,0.1473,0.1387,0.113,0.0997,0.0748,0.0646,0.0588,0.031,0.0186,0.0159,0.0088],"final4":[0.2421,0.1494,0.1424,0.1133,0.0987,0.0727,0.062,0.0563,0.0275,0.016,0.0128,0.0067],"final4_double":[0.2525,0.1524,0.1442,0.1132,0.0971,0.0715,0.0591,0.0539,0.0254,0.0134,0.0113,0.006]},"final4":[0.6282,0.5083,0.4969,0.4463,0.4089,0.3503,0.318,0.3018,0.1987,0.1384,0.1221,0.0821],"relegated":[0.0595,0.1035,0.1079,0.1331,0.1523,0.1884,0.2163,0.2287,0.3408,0.437,0.4699,0.5626],"best_first_regular":0.2289,"top4_correct":2.08,"bottom3_correct":1.47,"spearman":0.4415,"mean_abs_place_error":2.835},{"k":1,"n":19,"games":4,"points":19,"p_game_avg":0.5357,"match_avg":[0.3686,0.3696,0.2618],"match_top2":[0.3387,0.3741,0.2872],"match_extremes":[0.4692,0.3476,0.1832],"title":[0.2612,0.1533,0.1454,0.1162,0.0968,0.0697,0.0566,0.052,0.023,0.0118,0.0093,0.0047],"playoffs":{"none":[0.2466,0.15,0.1434,0.1154,0.0987,0.0722,0.0604,0.0556,0.026,0.0143,0.0116,0.0059],"final4":[0.2612,0.1533,0.1454,0.1162,0.0968,0.0697,0.0566,0.052,0.023,0.0118,0.0093,0.0047],"final4_double":[0.2731,0.1571,0.1471,0.1153,0.0958,0.0663,0.0544,0.0494,0.0201,0.0099,0.0078,0.0036]},"final4":[0.6604,0.5266,0.5151,0.4579,0.4188,0.3475,0.3123,0.2947,0.1801,0.1183,0.1029,0.0655],"relegated":[0.0477,0.0892,0.0942,0.1182,0.1398,0.1803,0.2072,0.2205,0.3495,0.4588,0.4939,0.6006],"best_first_regular":0.2466,"top4_correct":2.16,"bottom3_correct":1.553,"spearman":0.4858,"mean_abs_place_error":2.707},{"k":3,"n":5,"games":12,"points":15,"p_game_avg":0.5184,"match_avg":[0.438,0.223,0.339],"match_top2":[0.4113,0.2252,0.3636],"match_extremes":[0.5268,0.2124,0.2608],"title":[0.2409,0.1489,0.142,0.1144,0.0986,0.0735,0.0611,0.0569,0.0277,0.0155,0.0132,0.0073],"playoffs":{"none":[0.2282,0.1469,0.1389,0.1142,0.0996,0.0756,0.064,0.0594,0.031,0.0177,0.0157,0.0087],"final4":[0.2409,0.1489,0.142,0.1144,0.0986,0.0735,0.0611,0.0569,0.0277,0.0155,0.0132,0.0073],"final4_double":[0.2513,0.152,0.1438,0.114,0.0976,0.0716,0.059,0.0548,0.0253,0.0132,0.0114,0.0058]},"final4":[0.6281,0.51,0.4989,0.4433,0.4116,0.3496,0.3176,0.3021,0.1956,0.137,0.1228,0.0833],"relegated":[0.0596,0.1023,0.1078,0.1324,0.1516,0.1913,0.2153,0.2292,0.3425,0.4383,0.4675,0.5623],"best_first_regular":0.2282,"top4_correct":2.08,"bottom3_correct":1.468,"spearman":0.4422,"mean_abs_place_error":2.833},{"k":2,"n":7,"games":8,"points":14,"p_game_avg":0.5217,"match_avg":[0.4121,0.2705,0.3174],"match_top2":[0.3863,0.273,0.3407],"match_extremes":[0.4981,0.2585,0.2434],"title":[0.2377,0.1483,0.1403,0.1147,0.0978,0.0734,0.0622,0.0576,0.0287,0.017,0.0141,0.0081],"playoffs":{"none":[0.2255,0.1452,0.1378,0.1143,0.0986,0.0758,0.0644,0.06,0.0317,0.0199,0.0164,0.0103],"final4":[0.2377,0.1483,0.1403,0.1147,0.0978,0.0734,0.0622,0.0576,0.0287,0.017,0.0141,0.0081],"final4_double":[0.2487,0.1494,0.1434,0.1149,0.0978,0.0717,0.0593,0.0552,0.0258,0.0151,0.0121,0.0066]},"final4":[0.6219,0.5044,0.4905,0.4445,0.4074,0.3497,0.3176,0.3033,0.2003,0.1437,0.128,0.0888],"relegated":[0.0649,0.1074,0.1126,0.136,0.1557,0.1928,0.2175,0.229,0.341,0.4326,0.4586,0.5519],"best_first_regular":0.2255,"top4_correct":2.061,"bottom3_correct":1.443,"spearman":0.4295,"mean_abs_place_error":2.868},{"k":2,"n":9,"games":8,"points":18,"p_game_avg":0.5247,"match_avg":[0.4188,0.2697,0.3115],"match_top2":[0.3894,0.2728,0.3377],"match_extremes":[0.5165,0.2544,0.2291],"title":[0.2556,0.1544,0.1464,0.1159,0.0977,0.0693,0.0575,0.0524,0.023,0.0122,0.0105,0.0052],"playoffs":{"none":[0.2425,0.1518,0.143,0.1152,0.098,0.0717,0.0609,0.0557,0.0267,0.0152,0.0125,0.007],"final4":[0.2556,0.1544,0.1464,0.1159,0.0977,0.0693,0.0575,0.0524,0.023,0.0122,0.0105,0.0052],"final4_double":[0.2673,0.1569,0.1476,0.116,0.0952,0.0676,0.0554,0.0496,0.0208,0.0107,0.0086,0.0044]},"final4":[0.6518,0.5234,0.5128,0.4553,0.4167,0.3489,0.313,0.2962,0.1824,0.1227,0.1078,0.0689],"relegated":[0.0512,0.0912,0.0962,0.1209,0.141,0.1822,0.2102,0.2231,0.3488,0.4563,0.4862,0.5927],"best_first_regular":0.2425,"top4_correct":2.143,"bottom3_correct":1.535,"spearman":0.4764,"mean_abs_place_error":2.734},{"k":2,"n":11,"games":8,"points":22,"p_game_avg":0.5272,"match_avg":[0.4247,0.2689,0.3064],"match_top2":[0.3922,0.2727,0.3351],"match_extremes":[0.5328,0.2504,0.2168],"title":[0.2763,0.1578,0.1493,0.1132,0.0957,0.0656,0.0529,0.0482,0.0203,0.0095,0.0077,0.0035],"playoffs":{"none":[0.2614,0.154,0.1469,0.1139,0.0977,0.0692,0.056,0.0513,0.0232,0.0117,0.0097,0.0049],"final4":[0.2763,0.1578,0.1493,0.1132,0.0957,0.0656,0.0529,0.0482,0.0203,0.0095,0.0077,0.0035],"final4_double":[0.2893,0.1605,0.1508,0.1129,0.0952,0.0629,0.0499,0.0446,0.0175,0.0078,0.0063,0.0024]},"final4":[0.682,0.5394,0.5262,0.4632,0.4224,0.3473,0.3062,0.2893,0.1701,0.1068,0.0922,0.055],"relegated":[0.0408,0.08,0.0838,0.1101,0.1302,0.1724,0.2041,0.2168,0.3558,0.4732,0.5098,0.623],"best_first_regular":0.2614,"top4_correct":2.211,"bottom3_correct":1.606,"spearman":0.5132,"mean_abs_place_error":2.626}]};
 (function () {
-  const ALL = D.formats, F = ALL.filter(f => !f.extra);
-  const fmt = (k, n) => ALL.find(f => f.k === k && f.n === n);
   const pct = (v, d = 1) => (100 * v).toFixed(d) + "%";
   const name = f => f.games + " × " + f.n + "p";
   const el = (tag, attrs, text) => { const e = document.createElement(tag); for (const a in attrs || {}) e.setAttribute(a, attrs[a]); if (text != null) e.textContent = text; return e; };
   const list = a => a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1];
+  const sum = a => a.reduce((x, y) => x + y, 0);
+  // Fixed order everywhere: fewest to most points per player, then by match length.
+  const F = D.formats.slice().sort((a, b) => a.points - b.points || a.n - b.n);
   const today = F.find(f => f.k === 1 && f.n === 17);
-  const byTitle = F.slice().sort((a, b) => b.title[0] - a.title[0]);
-  const best = byTitle[0], worst = byTitle[byTitle.length - 1];
-  const better = byTitle.filter(f => f.title[0] > today.title[0]);
-  const worse = byTitle.filter(f => f.title[0] < today.title[0]).reverse();
-  const pp = (a, b) => (100 * Math.abs(a - b)).toFixed(1) + " percentage points";
+  const label = f => name(f) + (f === today ? " (today)" : "");
+  const T = F[0].title.length;
+  const V = [["final4", "Single final four"], ["final4_double", "Double final four"]];
+  const metrics = [
+    ["Strongest team champion", t => t[0], pct],
+    ["One of the 3 strongest champion", t => sum(t.slice(0, 3)), pct],
+    ["Champion from the weaker half", t => sum(t.slice(T / 2)), pct],
+    ["Strength rank of the champion", t => sum(t.map((p, i) => p * (i + 1))), v => v.toFixed(2)],
+  ];
+  const M = (f, v, i) => metrics[i][1](f.playoffs[v]);
+  const range = (i, v) => { const a = F.map(f => M(f, v, i)); return [Math.min(...a), Math.max(...a)]; };
 
+  const r0 = range(0, "final4"), r0d = range(0, "final4_double");
   document.getElementById("lede").textContent =
-    "A little, if the new format has more points in it. Of the six alternatives, " + list(better.map(name)) + " beat today's " + name(today) +
-    ", while " + list(worse.map(name)) + " do slightly worse. The differences are small: the strongest team wins the title in " +
-    pct(worst.title[0], 0) + " to " + pct(best.title[0], 0) + " of seasons, whichever format is used.";
+    "Seven match formats and two ways of playing the final four, each simulated over " + D.n_sims.toLocaleString("en") + " seasons with the teams' real strengths. " +
+    "The strongest team wins the title in " + pct(r0[0], 0) + " to " + pct(r0d[1], 0) + " of seasons, depending on the format. Formats with more points per player, and a double final four, favour the stronger teams a little more.";
 
-  // ---- Bar chart -----------------------------------------------------------
+  // ---- Bar chart with metric selector --------------------------------------
   const chart = document.getElementById("chart");
   const tip = el("div", { class: "tip", hidden: "" });
-  function render() {
-  const W = Math.max(280, Math.min(720, chart.clientWidth)), rowH = 50, m = { l: W < 480 ? 104 : 150, r: 52, t: 6, b: 30 };
-  const H = m.t + m.b + rowH * F.length, xMax = 0.30;
-  const X = v => m.l + v / xMax * (W - m.l - m.r);
   const NS = "http://www.w3.org/2000/svg";
   const s = (tag, attrs, text) => { const e = document.createElementNS(NS, tag); for (const a in attrs) e.setAttribute(a, attrs[a]); if (text != null) e.textContent = text; return e; };
-  const svg = s("svg", { viewBox: "0 0 " + W + " " + H, role: "img", "aria-label": "Bar chart of the strongest team's title chance in each format, with and without the final four. The same numbers are in the table below." });
-  for (let v = 0; v <= xMax + 1e-9; v += W < 480 ? 0.10 : 0.05) {
-    svg.append(s("line", { class: v ? "gl" : "ax", x1: X(v), x2: X(v), y1: m.t, y2: H - m.b }));
-    svg.append(s("text", { x: X(v), y: H - m.b + 18, "text-anchor": "middle" }, Math.round(v * 100) + "%"));
-  }
   const row = (a, b) => { const d = el("div"); d.append(el("span", null, a), document.createTextNode(b)); return d; };
-  byTitle.forEach((f, i) => {
-    const y = m.t + i * rowH, g = s("g", { class: "row" });
-    const r = 4, bh = 14, no = f.playoffs.none[0];
-    const bar = (v, by, cls) => { const x1 = X(v); return s("path", { class: "bar" + cls, d: "M" + X(0) + " " + by + "H" + (x1 - r) + "a" + r + " " + r + " 0 0 1 " + r + " " + r + "v" + (bh - 2 * r) + "a" + r + " " + r + " 0 0 1 " + (-r) + " " + r + "H" + X(0) + "Z" }); };
-    const x1 = X(f.title[0]), by = y + (rowH - 2 * bh - 2) / 2;
-    g.append(s("rect", { class: "hit", x: 0, y: y, width: W, height: rowH }));
-    g.append(s("text", { class: "dl" + (f === today ? " now" : ""), x: m.l - 10, y: y + rowH / 2 + 4.5, "text-anchor": "end" }, name(f) + (f === today ? " (today)" : "")));
-    g.append(bar(f.title[0], by, ""), bar(no, by + bh + 2, " no"));
-    g.append(s("text", { class: "val", x: x1 + 8, y: by + bh - 2.5 }, pct(f.title[0])));
-    g.append(s("text", { class: "val no", x: X(no) + 8, y: by + 2 * bh - 0.5 }, pct(no)));
-    g.addEventListener("pointerenter", () => {
-      tip.replaceChildren(el("b", null, name(f) + (f === today ? " (today)" : "")),
-        row("Each player", f.k + " × " + f.n + "p (" + f.points + " points)"),
-        row("Champion, with final four", pct(f.title[0])), row("Champion, without final four", pct(f.playoffs.none[0])),
-        row("Strongest team in final four", pct(f.final4[0])),
-        row("Stronger team wins a team match", pct(f.match_avg[0])), row("Team match drawn", pct(f.match_avg[1])));
-      tip.hidden = false;
-      const sc = svg.getBoundingClientRect().width / W;
-      tip.style.left = Math.max(0, Math.min(x1 * sc + 60, chart.clientWidth - tip.offsetWidth)) + "px";
-      tip.style.top = (y + rowH) * sc + "px";
+  let mi = 0;
+  const chartMetrics = [0, 1, 2];
+  function render() {
+    const W = Math.max(280, Math.min(720, chart.clientWidth)), rowH = 50, m = { l: W < 480 ? 104 : 150, r: 52, t: 6, b: 30 };
+    const H = m.t + m.b + rowH * F.length;
+    const top = Math.max(...F.map(f => Math.max(M(f, "final4", mi), M(f, "final4_double", mi))));
+    const step = top > 0.4 ? 0.2 : top > 0.2 ? 0.1 : 0.05, xMax = Math.ceil(top / step + 0.15) * step;
+    const X = v => m.l + v / xMax * (W - m.l - m.r);
+    const svg = s("svg", { viewBox: "0 0 " + W + " " + H, role: "img", "aria-label": "Bar chart: " + metrics[mi][0] + ", for each format with a single and a double final four. The same numbers are in the table below." });
+    for (let v = 0; v <= xMax + 1e-9; v += (W < 480 && step < 0.1 ? 2 : 1) * step) {
+      svg.append(s("line", { class: v ? "gl" : "ax", x1: X(v), x2: X(v), y1: m.t, y2: H - m.b }));
+      svg.append(s("text", { x: X(v), y: H - m.b + 18, "text-anchor": "middle" }, Math.round(v * 100) + "%"));
+    }
+    F.forEach((f, i) => {
+      const y = m.t + i * rowH, g = s("g", { class: "row" }), r = 4, bh = 14, by = y + (rowH - 2 * bh - 2) / 2;
+      const a = M(f, "final4", mi), b = M(f, "final4_double", mi);
+      const bar = (v, yy, cls) => { const x1 = X(v); return s("path", { class: "bar" + cls, d: "M" + X(0) + " " + yy + "H" + (x1 - r) + "a" + r + " " + r + " 0 0 1 " + r + " " + r + "v" + (bh - 2 * r) + "a" + r + " " + r + " 0 0 1 " + (-r) + " " + r + "H" + X(0) + "Z" }); };
+      g.append(s("rect", { class: "hit", x: 0, y: y, width: W, height: rowH }));
+      g.append(s("text", { class: "dl", x: m.l - 10, y: y + rowH / 2 + 4.5, "text-anchor": "end" }, label(f)));
+      g.append(bar(a, by, ""), bar(b, by + bh + 2, " b2"));
+      g.append(s("text", { class: "val", x: X(a) + 8, y: by + bh - 2.5 }, pct(a)));
+      g.append(s("text", { class: "val", x: X(b) + 8, y: by + 2 * bh - 0.5 }, pct(b)));
+      g.addEventListener("pointerenter", () => {
+        tip.replaceChildren(el("b", null, label(f)), row("Each player", f.k + " × " + f.n + "p (" + f.points + " points)"),
+          row("Single final four", pct(a)), row("Double final four", pct(b)), row("No final four", pct(metrics[mi][1](f.playoffs.none))));
+        tip.hidden = false;
+        const sc = svg.getBoundingClientRect().width / W;
+        tip.style.left = Math.max(0, Math.min(X(a) * sc + 60, chart.clientWidth - tip.offsetWidth)) + "px";
+        tip.style.top = (y + rowH) * sc + "px";
+      });
+      g.addEventListener("pointerleave", () => { tip.hidden = true; });
+      svg.append(g);
     });
-    g.addEventListener("pointerleave", () => { tip.hidden = true; });
-    svg.append(g);
-  });
-  chart.replaceChildren(svg, tip);
+    chart.replaceChildren(svg, tip);
   }
+  function seg(host, labels, current, onPick) {
+    labels.forEach((t, i) => {
+      const b = el("button", { type: "button", "aria-pressed": String(i === current) }, t);
+      b.addEventListener("click", () => { [...host.children].forEach((c, j) => c.setAttribute("aria-pressed", String(i === j))); onPick(i); });
+      host.append(b);
+    });
+  }
+  seg(document.getElementById("metric"), chartMetrics.map(i => metrics[i][0]), 0, i => { mi = chartMetrics[i]; render(); });
   render();
   let lastW = chart.clientWidth;
   addEventListener("resize", () => { if (chart.clientWidth !== lastW) { lastW = chart.clientWidth; render(); } });
 
+  // ---- Observations --------------------------------------------------------
   const points = document.getElementById("points");
   const li = html => { const e = el("li"); e.innerHTML = html; points.append(e); };
-  const byPts = F.slice().sort((a, b) => a.points - b.points || a.title[0] - b.title[0]);
-  li("<strong>Total points decide.</strong> Ordered by points per player (" + byPts.map(f => name(f) + ": " + f.points).join(", ") +
-     ") the formats come out in almost the same order as in the chart. More, shorter matches do not help on their own: each short match is closer to a coin flip, which cancels the gain from playing more of them.");
-  li("<strong>Best and worst.</strong> " + name(best) + " gives the strongest team " + pct(best.title[0]) + ", " + pp(best.title[0], today.title[0]) + " more than today's " + pct(today.title[0]) +
-     ". " + name(worst) + " gives " + pct(worst.title[0]) + ", " + pp(worst.title[0], today.title[0]) + " less.");
-  const gains = F.map(f => f.title[0] - f.playoffs.none[0]);
-  li("<strong>The final four helps the strongest team.</strong> Without it, the regular-season winner would be champion and the strongest team's chance would be " +
-     (100 * Math.min(...gains)).toFixed(1) + " to " + (100 * Math.max(...gains)).toFixed(1) + " percentage points lower in every format (today: " + pct(today.playoffs.none[0]) + " instead of " + pct(today.title[0]) +
-     "). The final four is three more team matches between exactly the teams that are fighting for the title, with points carried over.");
-  const dmin = F.reduce((a, b) => b.match_avg[1] < a.match_avg[1] ? b : a);
-  li("<strong>Fewer drawn team matches.</strong> With " + today.games + " individual matches, " + pct(today.match_avg[1], 0) + " of team matches end level. With " + dmin.games + " it is " + pct(dmin.match_avg[1], 0) +
-     ", and the stronger team wins " + pct(dmin.match_avg[0], 0) + " of team matches instead of " + pct(today.match_avg[0], 0) + ".");
-  li("<strong>The league stays open either way.</strong> The twelve teams are close in rating (" + Math.min(...D.strengths) + " to " + Math.max(...D.strengths) +
-     "), so in every format the strongest team fails to win the title in about three seasons out of four.");
+  const span = (a, d = 1) => (100 * a[0]).toFixed(d) + " to " + (100 * a[1]).toFixed(d);
+  const dbl = F.map(f => M(f, "final4_double", 0) - M(f, "final4", 0)), non = F.map(f => M(f, "final4", 0) - M(f, "none", 0));
+  const r1 = range(1, "final4"), r2 = range(2, "final4");
+  li("<strong>Points per player set the order.</strong> " + F.map(f => name(f) + " has " + f.points).join(", ") +
+     ". The strongest team's title chance follows that order closely. More, shorter matches do not help on their own: each short match is closer to a coin flip, which cancels the gain from playing more of them.");
+  li("<strong>The final four.</strong> A double final four gives the strongest team " + span([Math.min(...dbl), Math.max(...dbl)]) + " percentage points more than a single one in every format. With no final four at all, where the regular-season winner is champion, it would have " +
+     span([Math.min(...non), Math.max(...non)]) + " percentage points less than with a single one.");
+  li("<strong>The three strongest teams.</strong> One of them becomes champion in " + pct(r1[0], 0) + " to " + pct(r1[1], 0) + " of seasons with a single final four. A team from the weaker half wins in " + pct(r2[0], 0) + " to " + pct(r2[1], 0) + ".");
+  const dr = F.map(f => f.match_avg[1]), fmin = F[dr.indexOf(Math.min(...dr))];
+  li("<strong>Drawn team matches.</strong> With 4 individual matches, " + pct(today.match_avg[1], 0) + " of team matches end level. With 8 it is about " + pct(F.find(f => f.games === 8).match_avg[1], 0) + " and with " + fmin.games + " it is " + pct(fmin.match_avg[1], 0) + ".");
+  li("<strong>The differences are small.</strong> The twelve teams are close in rating (" + Math.min(...D.strengths) + " to " + Math.max(...D.strengths) + "). The two strongest are " + (D.strengths[0] - D.strengths[1]).toFixed(1) +
+     " points apart, which is a " + pct(1 - 1 / (Math.pow(10, (D.strengths[0] - D.strengths[1]) * Math.sqrt(17) / 2000) + 1)) + " chance of winning a match to 17.");
 
-  // ---- Format table --------------------------------------------------------
-  const cols = [
-    ["Format", f => f.points, null],
+  // ---- Sortable tables -----------------------------------------------------
+  function table(id, cols, rows, first) {
+    const thead = document.querySelector(id + " thead"), tbody = document.querySelector(id + " tbody");
+    let sc = -1, sd = -1;
+    (function draw() {
+      const htr = el("tr");
+      cols.forEach((c, i) => {
+        const th = el("th", { scope: "col" }), b = el("button", { type: "button" }, c[0]);
+        if (i === sc) th.setAttribute("aria-sort", sd < 0 ? "descending" : "ascending");
+        b.addEventListener("click", () => { if (sc === i) sd = -sd; else { sc = i; sd = -1; } draw(); });
+        th.append(b); htr.append(th);
+      });
+      thead.replaceChildren(htr);
+      const rs = sc < 0 ? rows : rows.slice().sort((a, b) => sd * (cols[sc][1](a) - cols[sc][1](b)));
+      tbody.replaceChildren(...rs.map(r => {
+        const tr = el("tr");
+        tr.append(first(r));
+        for (const c of cols.slice(1)) tr.append(el("td", null, c[2](r)));
+        return tr;
+      }));
+    })();
+  }
+  const fcell = f => { const td = el("td", null, name(f)); td.append(el("span", { class: "each" }, f.k + " × " + f.n + "p each")); if (f === today) td.append(el("span", { class: "tag" }, "today")); return td; };
+
+  const vrows = []; F.forEach((f, i) => V.forEach(([v, vl], j) => vrows.push({ f, v, vl, o: 2 * i + j })));
+  table("#var", [["Format", r => r.o, null], ["Final four", r => (r.v === "final4" ? 0 : 1) * 100 + r.o, r => r.v === "final4" ? "Single" : "Double"]]
+    .concat(metrics.map((mt, i) => [mt[0], r => M(r.f, r.v, i), r => mt[2](M(r.f, r.v, i))])), vrows, r => fcell(r.f));
+  // The "Final four" column is text: left-align it.
+  const fix = () => document.querySelectorAll("#var tr > :nth-child(2)").forEach(c => { c.style.textAlign = "left"; });
+  fix(); new MutationObserver(fix).observe(document.querySelector("#var"), { childList: true, subtree: true });
+
+  table("#tbl", [
+    ["Format", f => F.indexOf(f), null],
     ["Points per player", f => f.points, f => f.points],
-    ["Strongest team champion", f => f.title[0], f => pct(f.title[0])],
-    ["… without final four", f => f.playoffs.none[0], f => pct(f.playoffs.none[0])],
-    ["Strongest team in final four", f => f.final4[0], f => pct(f.final4[0])],
     ["Stronger team wins a team match", f => f.match_avg[0], f => pct(f.match_avg[0])],
     ["Team match drawn", f => f.match_avg[1], f => pct(f.match_avg[1])],
+    ["Strongest team wins the regular season", f => f.playoffs.none[0], f => pct(f.playoffs.none[0])],
+    ["Strongest team in final four", f => f.final4[0], f => pct(f.final4[0])],
     ["Of the 4 strongest, in final four", f => f.top4_correct, f => f.top4_correct.toFixed(2)],
+    ["Weaker-half teams in final four", f => sum(f.final4.slice(T / 2)), f => sum(f.final4.slice(T / 2)).toFixed(2)],
     ["Of the 3 weakest, relegated", f => f.bottom3_correct, f => f.bottom3_correct.toFixed(2)],
     ["Table vs strength (rank correlation)", f => f.spearman, f => f.spearman.toFixed(2)],
-  ];
-  let sortCol = 2, sortDir = -1;
-  const thead = document.querySelector("#tbl thead"), tbody = document.querySelector("#tbl tbody");
-  function draw() {
-    const htr = el("tr");
-    cols.forEach((c, i) => {
-      const th = el("th", { scope: "col" }), b = el("button", { type: "button" }, c[0]);
-      if (i === sortCol) th.setAttribute("aria-sort", sortDir < 0 ? "descending" : "ascending");
-      b.addEventListener("click", () => { if (sortCol === i) sortDir = -sortDir; else { sortCol = i; sortDir = -1; } draw(); });
-      th.append(b); htr.append(th);
-    });
-    thead.replaceChildren(htr);
-    const rows = F.slice().sort((a, b) => sortDir * (cols[sortCol][1](a) - cols[sortCol][1](b)) || b.title[0] - a.title[0]);
-    tbody.replaceChildren(...rows.map(f => {
-      const tr = el("tr", f === today ? { class: "now" } : {});
-      const td = el("td", null, name(f));
-      td.append(el("span", { class: "each" }, f.k + " × " + f.n + "p each"));
-      if (f === today) td.append(el("span", { class: "tag" }, "today"));
-      tr.append(td);
-      for (const c of cols.slice(1)) tr.append(el("td", null, c[2](f)));
+  ], F, fcell);
+
+  // ---- Per-team table ------------------------------------------------------
+  function teams(v) {
+    const h = el("tr");
+    h.append(el("th", { scope: "col" }, "Team"), el("th", { scope: "col" }, "Strength"));
+    for (const f of F) h.append(el("th", { scope: "col" }, label(f)));
+    document.querySelector("#teams thead").replaceChildren(h);
+    document.querySelector("#teams tbody").replaceChildren(...D.strengths.map((st, i) => {
+      const tr = el("tr");
+      tr.append(el("td", null, "Team " + String.fromCharCode(65 + i)), el("td", null, st.toFixed(1)));
+      for (const f of F) tr.append(el("td", null, pct(f.playoffs[v][i])));
       return tr;
     }));
   }
-  draw();
-
-  // ---- Proposal -----------------------------------------------------------
-  const f11 = fmt(2, 11), f9 = fmt(2, 9), f21 = fmt(1, 21);
-  const base = today.title[0];
-  const opts = [
-    [name(today) + ", no final four", today.playoffs.none[0], "3 fewer team matches for the top four", false],
-    [name(today) + " and final four (today)", base, "—", false],
-    [name(today) + " and a championship round for the top six (meet once)", today.playoffs.top6[0], "5 team matches for six teams instead of 3 for four", false],
-    [name(today) + " and a double final four (the top four meet twice)", today.playoffs.final4_double[0], "3 more team matches for the top four", false],
-    [name(f9) + " and final four", f9.title[0], "1 more point per player in every team match", false],
-    [name(f21) + " and final four", f21.title[0], "4 more points per player in every team match", false],
-    [name(f11) + " and final four", f11.title[0], "5 more points per player in every team match", false],
-    [name(f11) + " and a double final four", f11.playoffs.final4_double[0], "both of the above", true],
-  ];
-  const hp = el("tr");
-  for (const h of ["Season format", "Strongest team champion", "Change from today", "Extra play"]) hp.append(el("th", { scope: "col" }, h));
-  document.querySelector("#prop thead").append(hp);
-  for (const [label, v, cost, pick] of opts) {
-    const tr = el("tr", pick ? { class: "pick" } : v === base ? { class: "now" } : {});
-    const d = 100 * (v - base);
-    tr.append(el("td", null, label), el("td", null, pct(v)), el("td", null, v === base ? "—" : (d > 0 ? "+" : "−") + Math.abs(d).toFixed(1)), el("td", { style: "white-space:normal;text-align:left" }, cost));
-    document.querySelector("#prop tbody").append(tr);
-  }
-  const P = document.getElementById("prop-text");
-  const para = html => { const e = el("p"); e.innerHTML = html; P.append(e); };
-  const perLeague = (f9.title[0] - base) * 100, perF4 = (today.playoffs.final4_double[0] - base) * 100;
-  para("In this model only one thing moves the strongest team's chance: how many points are played between the teams that matter. Two changes follow from that, and they add up.");
-  para("<strong>1. Play " + name(f11) + " in every team match.</strong> Each player plays two matches to 11 against their opponent. Of the formats compared above it has the most points per player (" + f11.points + " against " + today.points +
-       "), so it separates the teams best: " + pct(f11.title[0]) + " for the strongest team. It also cuts drawn team matches from " + pct(today.match_avg[1], 0) + " to " + pct(f11.match_avg[1], 0) + ".");
-  para("<strong>2. Let the final four meet twice.</strong> Extra play is worth most where the title is decided. One more round of the final four is 6 team matches in all and adds " + perF4.toFixed(1) +
-       " percentage points. Going from " + name(today) + " to " + name(f9) + " adds a point per player to all 132 regular-season team matches and gives " + perLeague.toFixed(1) + ".");
-  para("Together: <strong>" + pct(f11.playoffs.final4_double[0]) + "</strong> against " + pct(base) + " today. If " + f11.points + " points per player is too long for a league evening, keep " + name(today) +
-       " and double the final four: " + pct(today.playoffs.final4_double[0]) + ".");
-  document.getElementById("prop-note").textContent =
-    "No format gets far beyond this. The two strongest teams are " + (D.strengths[0] - D.strengths[1]).toFixed(1) + " rating points apart, which is a " +
-    pct(1 - 1 / (Math.pow(10, (D.strengths[0] - D.strengths[1]) * Math.sqrt(17) / 2000) + 1)) + " chance of winning a match to 17. All variants in the table are run on the same simulated regular seasons, so they can be compared directly. " +
-    "A double final four needs a second day, and three 8 × 11p team matches in one day is a long day; neither is costed here.";
-
-  // ---- Per-team table ------------------------------------------------------
-  const th2 = el("tr");
-  th2.append(el("th", { scope: "col" }, "Team"), el("th", { scope: "col" }, "Strength"));
-  for (const f of byPts) th2.append(el("th", { scope: "col" }, name(f) + (f === today ? " (today)" : "")));
-  document.querySelector("#teams thead").append(th2);
-  D.strengths.forEach((st, i) => {
-    const tr = el("tr");
-    tr.append(el("td", null, "Team " + String.fromCharCode(65 + i)), el("td", null, st.toFixed(1)));
-    for (const f of byPts) tr.append(el("td", null, pct(f.title[i])));
-    document.querySelector("#teams tbody").append(tr);
-  });
+  seg(document.getElementById("tsel"), V.map(v => v[1]), 0, i => teams(V[i][0]));
+  teams("final4");
 
   // ---- Method --------------------------------------------------------------
-  const M = document.getElementById("method");
-  const ml = html => { const e = el("li"); e.innerHTML = html; M.append(e); };
-  ml("<strong>Formats.</strong> Four players per team. Each player meets one opponent and plays one, two or three matches against them: " + list(byPts.map(name)) + ". How long each format takes to play is not estimated here.");
+  const Me = document.getElementById("method");
+  const ml = html => { const e = el("li"); e.innerHTML = html; Me.append(e); };
+  ml("<strong>Formats.</strong> Four players per team. Each player meets one opponent and plays one, two or three matches against them: " + list(F.map(name)) + ". How long each format takes to play is not estimated here.");
   ml("<strong>Win chance.</strong> The DBgF rating formula, P(underdog wins) = 1 / (10^(D·√N / 2000) + 1), with D the rating difference and N the match length. All four players are given their team's strength.");
   ml("<strong>Team strengths.</strong> The twelve strengths used by the main simulation on " + D.snapshot_date + ", from " + Math.max(...D.strengths) + " down to " + Math.min(...D.strengths) + ". Teams are not named here.");
   ml("<strong>Scoring.</strong> Every individual match gives 1 EKV. A team match gives 2 MP to the team with more EKV, 1 MP each when level. The table is ranked by EKV, then MP, then head-to-head, then a random draw.");
-  ml("<strong>Season.</strong> A full season from scratch: double round robin (22 team matches per team), then a final four in which the top four meet each other once with points carried over. Places 10–12 after the regular season are relegated. The title is also computed without a final four, with a double final four (the four meet twice) and with a championship round in which the top six meet once. " + D.n_sims.toLocaleString("en") + " simulated seasons per format; the title chances are accurate to about ±0.2 percentage points.");
+  ml("<strong>Season.</strong> A full season from scratch: double round robin (22 team matches per team), then a final four in which the top four meet each other once (single) or twice (double), with points carried over from the regular season. Places 10–12 after the regular season are relegated. " +
+     D.n_sims.toLocaleString("en") + " simulated seasons per format; the single and double final four are played on the same simulated regular seasons. Title chances are accurate to about ±0.2 percentage points.");
   ml("<strong>Why total points decide.</strong> In the rating formula the favourite's edge grows with √N. Playing k matches adds evidence in proportion to √k. Together the evidence grows with √(k·N), the square root of the total points played, whatever the split. This is a property of the formula; real play could differ, for example if skill counts for more or less than the formula says in short matches.");
   ml("<strong>Not modelled.</strong> Line-up choices, fatigue, differences between players within a team, and any change in how people play when the format changes.");
 })();

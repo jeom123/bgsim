@@ -12,7 +12,7 @@
   color-scheme:light dark;
   --bg:#F5F7F5; --surface:#FFFFFF; --ink:#17201D; --muted:#5B6763;
   --accent:#0E6B57; --line:#DCE3E0; --grid:#E8EDEB; --neutral:#A7B3AF;
-  --hover:#EEF4F1; --accent-soft:#E1EEE9; --dot:#808D89; --shadow:0 6px 24px rgba(15,21,19,.16);
+  --hover:#EEF4F1; --accent-soft:#E1EEE9; --dot:#808D89; --s1:#0A7D5F; --s2:#B8862B; --shadow:0 6px 24px rgba(15,21,19,.16);
   --f-display:"Zilla Slab",Rockwell,"Roboto Slab",Georgia,serif;
   --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
 }
@@ -20,7 +20,7 @@
   :root{
     --bg:#0F1513; --surface:#17201D; --ink:#E4EBE8; --muted:#93A29D;
     --accent:#3FB193; --line:#2B3632; --grid:#232D2A; --neutral:#5F6E69;
-    --hover:#1D2925; --accent-soft:#18332B; --dot:#6C7B76; --shadow:0 6px 24px rgba(0,0,0,.5);
+    --hover:#1D2925; --accent-soft:#18332B; --dot:#6C7B76; --s1:#3FB193; --s2:#C4952F; --shadow:0 6px 24px rgba(0,0,0,.5);
   }
 }
 *{box-sizing:border-box}
@@ -52,9 +52,12 @@ section{display:grid;gap:14px}
 .chart text.dl{fill:var(--ink);font-size:13px}
 .chart text.dl.now{font-weight:600}
 .chart text.val{fill:var(--ink);font-size:13px}
-.chart path.bar{fill:var(--accent)}
-.chart path.bar.no{fill:var(--dot)}
-.chart text.val.no{fill:var(--muted)}
+.chart path.bar{fill:var(--s1)}
+.chart path.bar.b2{fill:var(--s2)}
+.seg{display:inline-flex;flex-wrap:wrap;gap:6px}
+.seg button{font:inherit;font-size:13.5px;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:5px 10px;cursor:pointer}
+.seg button[aria-pressed=true]{border-color:var(--ink);font-weight:600}
+.stack{display:grid;gap:10px}
 .prop td:first-child{white-space:normal;min-width:240px}
 .prop tr.pick td{background:var(--accent-soft);font-weight:500}
 .prose{display:grid;gap:10px;max-width:75ch}
@@ -82,7 +85,6 @@ thead th button{all:unset;cursor:pointer;color:inherit}
 thead th button:hover{color:var(--ink)}
 thead th[aria-sort] button{color:var(--ink);font-weight:600}
 tbody tr:hover{background:var(--hover)}
-tr.now td{background:var(--accent-soft);font-weight:500}
 td .each{color:var(--muted);font-size:12.5px;margin-left:6px}
 .tag{display:inline-block;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--accent);border:1px solid var(--accent);border-radius:4px;padding:0 5px;margin-left:8px;font-weight:500}
 .controls{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px;align-items:center}
@@ -101,31 +103,32 @@ footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);paddin
   </header>
 
   <section aria-labelledby="h-chart">
-    <h2 id="h-chart">Chance that the strongest team becomes champion</h2>
-    <p class="sub">Share of simulated seasons in which the team with the highest rating wins the title. A format is written as individual matches per team match × match length: in 8 × 7p each of the four players plays two matches to 7 against the same opponent.</p>
-    <div class="card">
-      <div class="legend" style="margin-bottom:8px"><span><i style="background:var(--accent)"></i>With final four (as today)</span><span><i style="background:var(--dot)"></i>Without final four: the regular-season winner is champion</span></div>
+    <h2 id="h-chart">Who becomes champion, by format</h2>
+    <p class="sub">Share of simulated seasons. A format is written as individual matches per team match × match length: in 8 × 7p each of the four players plays two matches to 7 against the same opponent. Formats are listed from fewest to most points per player. In a single final four the top four meet each other once, as today; in a double final four they meet twice.</p>
+    <div class="card stack">
+      <div class="seg" id="metric" role="group" aria-label="Number shown in the chart"></div>
+      <div class="legend"><span><i style="background:var(--s1)"></i>Single final four</span><span><i style="background:var(--s2)"></i>Double final four</span></div>
       <div class="chart" id="chart"></div>
     </div>
     <ul class="points" id="points"></ul>
   </section>
 
-  <section aria-labelledby="h-table">
-    <h2 id="h-table">The formats in detail</h2>
-    <p class="sub">Click a column heading to sort.</p>
-    <div class="card scroll"><table id="tbl"><thead></thead><tbody></tbody></table></div>
+  <section aria-labelledby="h-var">
+    <h2 id="h-var">Every format with a single or a double final four</h2>
+    <p class="sub">“Strength rank of the champion” is 1 when the strongest team wins and 12 when the weakest does; the average over all seasons is shown. Click a column heading to sort.</p>
+    <div class="card scroll"><table id="var"><thead></thead><tbody></tbody></table></div>
   </section>
 
-  <section aria-labelledby="h-prop">
-    <h2 id="h-prop">A proposal: play 8 × 11p and double the final four</h2>
-    <div class="prose" id="prop-text"></div>
-    <div class="card scroll"><table id="prop" class="prop"><thead></thead><tbody></tbody></table></div>
-    <p class="sub" id="prop-note"></p>
+  <section aria-labelledby="h-table">
+    <h2 id="h-table">Team matches and the regular season</h2>
+    <p class="sub">These numbers do not depend on how the final four is played. Click a column heading to sort.</p>
+    <div class="card scroll"><table id="tbl"><thead></thead><tbody></tbody></table></div>
   </section>
 
   <section aria-labelledby="h-teams">
     <h2 id="h-teams">Title chance for every team</h2>
-    <p class="sub">Teams are listed by strength and not named. With the final four, as today. Formats are ordered from fewest to most points per player.</p>
+    <p class="sub">Teams are listed by strength and not named.</p>
+    <div class="seg" id="tsel" role="group" aria-label="Final four"></div>
     <div class="card scroll"><table id="teams"><thead></thead><tbody></tbody></table></div>
   </section>
 
@@ -143,180 +146,169 @@ footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);paddin
 <script>
 const D = /*__DATA__*/null;
 (function () {
-  const ALL = D.formats, F = ALL.filter(f => !f.extra);
-  const fmt = (k, n) => ALL.find(f => f.k === k && f.n === n);
   const pct = (v, d = 1) => (100 * v).toFixed(d) + "%";
   const name = f => f.games + " × " + f.n + "p";
   const el = (tag, attrs, text) => { const e = document.createElement(tag); for (const a in attrs || {}) e.setAttribute(a, attrs[a]); if (text != null) e.textContent = text; return e; };
   const list = a => a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1];
+  const sum = a => a.reduce((x, y) => x + y, 0);
+  // Fixed order everywhere: fewest to most points per player, then by match length.
+  const F = D.formats.slice().sort((a, b) => a.points - b.points || a.n - b.n);
   const today = F.find(f => f.k === 1 && f.n === 17);
-  const byTitle = F.slice().sort((a, b) => b.title[0] - a.title[0]);
-  const best = byTitle[0], worst = byTitle[byTitle.length - 1];
-  const better = byTitle.filter(f => f.title[0] > today.title[0]);
-  const worse = byTitle.filter(f => f.title[0] < today.title[0]).reverse();
-  const pp = (a, b) => (100 * Math.abs(a - b)).toFixed(1) + " percentage points";
+  const label = f => name(f) + (f === today ? " (today)" : "");
+  const T = F[0].title.length;
+  const V = [["final4", "Single final four"], ["final4_double", "Double final four"]];
+  const metrics = [
+    ["Strongest team champion", t => t[0], pct],
+    ["One of the 3 strongest champion", t => sum(t.slice(0, 3)), pct],
+    ["Champion from the weaker half", t => sum(t.slice(T / 2)), pct],
+    ["Strength rank of the champion", t => sum(t.map((p, i) => p * (i + 1))), v => v.toFixed(2)],
+  ];
+  const M = (f, v, i) => metrics[i][1](f.playoffs[v]);
+  const range = (i, v) => { const a = F.map(f => M(f, v, i)); return [Math.min(...a), Math.max(...a)]; };
 
+  const r0 = range(0, "final4"), r0d = range(0, "final4_double");
   document.getElementById("lede").textContent =
-    "A little, if the new format has more points in it. Of the six alternatives, " + list(better.map(name)) + " beat today's " + name(today) +
-    ", while " + list(worse.map(name)) + " do slightly worse. The differences are small: the strongest team wins the title in " +
-    pct(worst.title[0], 0) + " to " + pct(best.title[0], 0) + " of seasons, whichever format is used.";
+    "Seven match formats and two ways of playing the final four, each simulated over " + D.n_sims.toLocaleString("en") + " seasons with the teams' real strengths. " +
+    "The strongest team wins the title in " + pct(r0[0], 0) + " to " + pct(r0d[1], 0) + " of seasons, depending on the format. Formats with more points per player, and a double final four, favour the stronger teams a little more.";
 
-  // ---- Bar chart -----------------------------------------------------------
+  // ---- Bar chart with metric selector --------------------------------------
   const chart = document.getElementById("chart");
   const tip = el("div", { class: "tip", hidden: "" });
-  function render() {
-  const W = Math.max(280, Math.min(720, chart.clientWidth)), rowH = 50, m = { l: W < 480 ? 104 : 150, r: 52, t: 6, b: 30 };
-  const H = m.t + m.b + rowH * F.length, xMax = 0.30;
-  const X = v => m.l + v / xMax * (W - m.l - m.r);
   const NS = "http://www.w3.org/2000/svg";
   const s = (tag, attrs, text) => { const e = document.createElementNS(NS, tag); for (const a in attrs) e.setAttribute(a, attrs[a]); if (text != null) e.textContent = text; return e; };
-  const svg = s("svg", { viewBox: "0 0 " + W + " " + H, role: "img", "aria-label": "Bar chart of the strongest team's title chance in each format, with and without the final four. The same numbers are in the table below." });
-  for (let v = 0; v <= xMax + 1e-9; v += W < 480 ? 0.10 : 0.05) {
-    svg.append(s("line", { class: v ? "gl" : "ax", x1: X(v), x2: X(v), y1: m.t, y2: H - m.b }));
-    svg.append(s("text", { x: X(v), y: H - m.b + 18, "text-anchor": "middle" }, Math.round(v * 100) + "%"));
-  }
   const row = (a, b) => { const d = el("div"); d.append(el("span", null, a), document.createTextNode(b)); return d; };
-  byTitle.forEach((f, i) => {
-    const y = m.t + i * rowH, g = s("g", { class: "row" });
-    const r = 4, bh = 14, no = f.playoffs.none[0];
-    const bar = (v, by, cls) => { const x1 = X(v); return s("path", { class: "bar" + cls, d: "M" + X(0) + " " + by + "H" + (x1 - r) + "a" + r + " " + r + " 0 0 1 " + r + " " + r + "v" + (bh - 2 * r) + "a" + r + " " + r + " 0 0 1 " + (-r) + " " + r + "H" + X(0) + "Z" }); };
-    const x1 = X(f.title[0]), by = y + (rowH - 2 * bh - 2) / 2;
-    g.append(s("rect", { class: "hit", x: 0, y: y, width: W, height: rowH }));
-    g.append(s("text", { class: "dl" + (f === today ? " now" : ""), x: m.l - 10, y: y + rowH / 2 + 4.5, "text-anchor": "end" }, name(f) + (f === today ? " (today)" : "")));
-    g.append(bar(f.title[0], by, ""), bar(no, by + bh + 2, " no"));
-    g.append(s("text", { class: "val", x: x1 + 8, y: by + bh - 2.5 }, pct(f.title[0])));
-    g.append(s("text", { class: "val no", x: X(no) + 8, y: by + 2 * bh - 0.5 }, pct(no)));
-    g.addEventListener("pointerenter", () => {
-      tip.replaceChildren(el("b", null, name(f) + (f === today ? " (today)" : "")),
-        row("Each player", f.k + " × " + f.n + "p (" + f.points + " points)"),
-        row("Champion, with final four", pct(f.title[0])), row("Champion, without final four", pct(f.playoffs.none[0])),
-        row("Strongest team in final four", pct(f.final4[0])),
-        row("Stronger team wins a team match", pct(f.match_avg[0])), row("Team match drawn", pct(f.match_avg[1])));
-      tip.hidden = false;
-      const sc = svg.getBoundingClientRect().width / W;
-      tip.style.left = Math.max(0, Math.min(x1 * sc + 60, chart.clientWidth - tip.offsetWidth)) + "px";
-      tip.style.top = (y + rowH) * sc + "px";
+  let mi = 0;
+  const chartMetrics = [0, 1, 2];
+  function render() {
+    const W = Math.max(280, Math.min(720, chart.clientWidth)), rowH = 50, m = { l: W < 480 ? 104 : 150, r: 52, t: 6, b: 30 };
+    const H = m.t + m.b + rowH * F.length;
+    const top = Math.max(...F.map(f => Math.max(M(f, "final4", mi), M(f, "final4_double", mi))));
+    const step = top > 0.4 ? 0.2 : top > 0.2 ? 0.1 : 0.05, xMax = Math.ceil(top / step + 0.15) * step;
+    const X = v => m.l + v / xMax * (W - m.l - m.r);
+    const svg = s("svg", { viewBox: "0 0 " + W + " " + H, role: "img", "aria-label": "Bar chart: " + metrics[mi][0] + ", for each format with a single and a double final four. The same numbers are in the table below." });
+    for (let v = 0; v <= xMax + 1e-9; v += (W < 480 && step < 0.1 ? 2 : 1) * step) {
+      svg.append(s("line", { class: v ? "gl" : "ax", x1: X(v), x2: X(v), y1: m.t, y2: H - m.b }));
+      svg.append(s("text", { x: X(v), y: H - m.b + 18, "text-anchor": "middle" }, Math.round(v * 100) + "%"));
+    }
+    F.forEach((f, i) => {
+      const y = m.t + i * rowH, g = s("g", { class: "row" }), r = 4, bh = 14, by = y + (rowH - 2 * bh - 2) / 2;
+      const a = M(f, "final4", mi), b = M(f, "final4_double", mi);
+      const bar = (v, yy, cls) => { const x1 = X(v); return s("path", { class: "bar" + cls, d: "M" + X(0) + " " + yy + "H" + (x1 - r) + "a" + r + " " + r + " 0 0 1 " + r + " " + r + "v" + (bh - 2 * r) + "a" + r + " " + r + " 0 0 1 " + (-r) + " " + r + "H" + X(0) + "Z" }); };
+      g.append(s("rect", { class: "hit", x: 0, y: y, width: W, height: rowH }));
+      g.append(s("text", { class: "dl", x: m.l - 10, y: y + rowH / 2 + 4.5, "text-anchor": "end" }, label(f)));
+      g.append(bar(a, by, ""), bar(b, by + bh + 2, " b2"));
+      g.append(s("text", { class: "val", x: X(a) + 8, y: by + bh - 2.5 }, pct(a)));
+      g.append(s("text", { class: "val", x: X(b) + 8, y: by + 2 * bh - 0.5 }, pct(b)));
+      g.addEventListener("pointerenter", () => {
+        tip.replaceChildren(el("b", null, label(f)), row("Each player", f.k + " × " + f.n + "p (" + f.points + " points)"),
+          row("Single final four", pct(a)), row("Double final four", pct(b)), row("No final four", pct(metrics[mi][1](f.playoffs.none))));
+        tip.hidden = false;
+        const sc = svg.getBoundingClientRect().width / W;
+        tip.style.left = Math.max(0, Math.min(X(a) * sc + 60, chart.clientWidth - tip.offsetWidth)) + "px";
+        tip.style.top = (y + rowH) * sc + "px";
+      });
+      g.addEventListener("pointerleave", () => { tip.hidden = true; });
+      svg.append(g);
     });
-    g.addEventListener("pointerleave", () => { tip.hidden = true; });
-    svg.append(g);
-  });
-  chart.replaceChildren(svg, tip);
+    chart.replaceChildren(svg, tip);
   }
+  function seg(host, labels, current, onPick) {
+    labels.forEach((t, i) => {
+      const b = el("button", { type: "button", "aria-pressed": String(i === current) }, t);
+      b.addEventListener("click", () => { [...host.children].forEach((c, j) => c.setAttribute("aria-pressed", String(i === j))); onPick(i); });
+      host.append(b);
+    });
+  }
+  seg(document.getElementById("metric"), chartMetrics.map(i => metrics[i][0]), 0, i => { mi = chartMetrics[i]; render(); });
   render();
   let lastW = chart.clientWidth;
   addEventListener("resize", () => { if (chart.clientWidth !== lastW) { lastW = chart.clientWidth; render(); } });
 
+  // ---- Observations --------------------------------------------------------
   const points = document.getElementById("points");
   const li = html => { const e = el("li"); e.innerHTML = html; points.append(e); };
-  const byPts = F.slice().sort((a, b) => a.points - b.points || a.title[0] - b.title[0]);
-  li("<strong>Total points decide.</strong> Ordered by points per player (" + byPts.map(f => name(f) + ": " + f.points).join(", ") +
-     ") the formats come out in almost the same order as in the chart. More, shorter matches do not help on their own: each short match is closer to a coin flip, which cancels the gain from playing more of them.");
-  li("<strong>Best and worst.</strong> " + name(best) + " gives the strongest team " + pct(best.title[0]) + ", " + pp(best.title[0], today.title[0]) + " more than today's " + pct(today.title[0]) +
-     ". " + name(worst) + " gives " + pct(worst.title[0]) + ", " + pp(worst.title[0], today.title[0]) + " less.");
-  const gains = F.map(f => f.title[0] - f.playoffs.none[0]);
-  li("<strong>The final four helps the strongest team.</strong> Without it, the regular-season winner would be champion and the strongest team's chance would be " +
-     (100 * Math.min(...gains)).toFixed(1) + " to " + (100 * Math.max(...gains)).toFixed(1) + " percentage points lower in every format (today: " + pct(today.playoffs.none[0]) + " instead of " + pct(today.title[0]) +
-     "). The final four is three more team matches between exactly the teams that are fighting for the title, with points carried over.");
-  const dmin = F.reduce((a, b) => b.match_avg[1] < a.match_avg[1] ? b : a);
-  li("<strong>Fewer drawn team matches.</strong> With " + today.games + " individual matches, " + pct(today.match_avg[1], 0) + " of team matches end level. With " + dmin.games + " it is " + pct(dmin.match_avg[1], 0) +
-     ", and the stronger team wins " + pct(dmin.match_avg[0], 0) + " of team matches instead of " + pct(today.match_avg[0], 0) + ".");
-  li("<strong>The league stays open either way.</strong> The twelve teams are close in rating (" + Math.min(...D.strengths) + " to " + Math.max(...D.strengths) +
-     "), so in every format the strongest team fails to win the title in about three seasons out of four.");
+  const span = (a, d = 1) => (100 * a[0]).toFixed(d) + " to " + (100 * a[1]).toFixed(d);
+  const dbl = F.map(f => M(f, "final4_double", 0) - M(f, "final4", 0)), non = F.map(f => M(f, "final4", 0) - M(f, "none", 0));
+  const r1 = range(1, "final4"), r2 = range(2, "final4");
+  li("<strong>Points per player set the order.</strong> " + F.map(f => name(f) + " has " + f.points).join(", ") +
+     ". The strongest team's title chance follows that order closely. More, shorter matches do not help on their own: each short match is closer to a coin flip, which cancels the gain from playing more of them.");
+  li("<strong>The final four.</strong> A double final four gives the strongest team " + span([Math.min(...dbl), Math.max(...dbl)]) + " percentage points more than a single one in every format. With no final four at all, where the regular-season winner is champion, it would have " +
+     span([Math.min(...non), Math.max(...non)]) + " percentage points less than with a single one.");
+  li("<strong>The three strongest teams.</strong> One of them becomes champion in " + pct(r1[0], 0) + " to " + pct(r1[1], 0) + " of seasons with a single final four. A team from the weaker half wins in " + pct(r2[0], 0) + " to " + pct(r2[1], 0) + ".");
+  const dr = F.map(f => f.match_avg[1]), fmin = F[dr.indexOf(Math.min(...dr))];
+  li("<strong>Drawn team matches.</strong> With 4 individual matches, " + pct(today.match_avg[1], 0) + " of team matches end level. With 8 it is about " + pct(F.find(f => f.games === 8).match_avg[1], 0) + " and with " + fmin.games + " it is " + pct(fmin.match_avg[1], 0) + ".");
+  li("<strong>The differences are small.</strong> The twelve teams are close in rating (" + Math.min(...D.strengths) + " to " + Math.max(...D.strengths) + "). The two strongest are " + (D.strengths[0] - D.strengths[1]).toFixed(1) +
+     " points apart, which is a " + pct(1 - 1 / (Math.pow(10, (D.strengths[0] - D.strengths[1]) * Math.sqrt(17) / 2000) + 1)) + " chance of winning a match to 17.");
 
-  // ---- Format table --------------------------------------------------------
-  const cols = [
-    ["Format", f => f.points, null],
+  // ---- Sortable tables -----------------------------------------------------
+  function table(id, cols, rows, first) {
+    const thead = document.querySelector(id + " thead"), tbody = document.querySelector(id + " tbody");
+    let sc = -1, sd = -1;
+    (function draw() {
+      const htr = el("tr");
+      cols.forEach((c, i) => {
+        const th = el("th", { scope: "col" }), b = el("button", { type: "button" }, c[0]);
+        if (i === sc) th.setAttribute("aria-sort", sd < 0 ? "descending" : "ascending");
+        b.addEventListener("click", () => { if (sc === i) sd = -sd; else { sc = i; sd = -1; } draw(); });
+        th.append(b); htr.append(th);
+      });
+      thead.replaceChildren(htr);
+      const rs = sc < 0 ? rows : rows.slice().sort((a, b) => sd * (cols[sc][1](a) - cols[sc][1](b)));
+      tbody.replaceChildren(...rs.map(r => {
+        const tr = el("tr");
+        tr.append(first(r));
+        for (const c of cols.slice(1)) tr.append(el("td", null, c[2](r)));
+        return tr;
+      }));
+    })();
+  }
+  const fcell = f => { const td = el("td", null, name(f)); td.append(el("span", { class: "each" }, f.k + " × " + f.n + "p each")); if (f === today) td.append(el("span", { class: "tag" }, "today")); return td; };
+
+  const vrows = []; F.forEach((f, i) => V.forEach(([v, vl], j) => vrows.push({ f, v, vl, o: 2 * i + j })));
+  table("#var", [["Format", r => r.o, null], ["Final four", r => (r.v === "final4" ? 0 : 1) * 100 + r.o, r => r.v === "final4" ? "Single" : "Double"]]
+    .concat(metrics.map((mt, i) => [mt[0], r => M(r.f, r.v, i), r => mt[2](M(r.f, r.v, i))])), vrows, r => fcell(r.f));
+  // The "Final four" column is text: left-align it.
+  const fix = () => document.querySelectorAll("#var tr > :nth-child(2)").forEach(c => { c.style.textAlign = "left"; });
+  fix(); new MutationObserver(fix).observe(document.querySelector("#var"), { childList: true, subtree: true });
+
+  table("#tbl", [
+    ["Format", f => F.indexOf(f), null],
     ["Points per player", f => f.points, f => f.points],
-    ["Strongest team champion", f => f.title[0], f => pct(f.title[0])],
-    ["… without final four", f => f.playoffs.none[0], f => pct(f.playoffs.none[0])],
-    ["Strongest team in final four", f => f.final4[0], f => pct(f.final4[0])],
     ["Stronger team wins a team match", f => f.match_avg[0], f => pct(f.match_avg[0])],
     ["Team match drawn", f => f.match_avg[1], f => pct(f.match_avg[1])],
+    ["Strongest team wins the regular season", f => f.playoffs.none[0], f => pct(f.playoffs.none[0])],
+    ["Strongest team in final four", f => f.final4[0], f => pct(f.final4[0])],
     ["Of the 4 strongest, in final four", f => f.top4_correct, f => f.top4_correct.toFixed(2)],
+    ["Weaker-half teams in final four", f => sum(f.final4.slice(T / 2)), f => sum(f.final4.slice(T / 2)).toFixed(2)],
     ["Of the 3 weakest, relegated", f => f.bottom3_correct, f => f.bottom3_correct.toFixed(2)],
     ["Table vs strength (rank correlation)", f => f.spearman, f => f.spearman.toFixed(2)],
-  ];
-  let sortCol = 2, sortDir = -1;
-  const thead = document.querySelector("#tbl thead"), tbody = document.querySelector("#tbl tbody");
-  function draw() {
-    const htr = el("tr");
-    cols.forEach((c, i) => {
-      const th = el("th", { scope: "col" }), b = el("button", { type: "button" }, c[0]);
-      if (i === sortCol) th.setAttribute("aria-sort", sortDir < 0 ? "descending" : "ascending");
-      b.addEventListener("click", () => { if (sortCol === i) sortDir = -sortDir; else { sortCol = i; sortDir = -1; } draw(); });
-      th.append(b); htr.append(th);
-    });
-    thead.replaceChildren(htr);
-    const rows = F.slice().sort((a, b) => sortDir * (cols[sortCol][1](a) - cols[sortCol][1](b)) || b.title[0] - a.title[0]);
-    tbody.replaceChildren(...rows.map(f => {
-      const tr = el("tr", f === today ? { class: "now" } : {});
-      const td = el("td", null, name(f));
-      td.append(el("span", { class: "each" }, f.k + " × " + f.n + "p each"));
-      if (f === today) td.append(el("span", { class: "tag" }, "today"));
-      tr.append(td);
-      for (const c of cols.slice(1)) tr.append(el("td", null, c[2](f)));
+  ], F, fcell);
+
+  // ---- Per-team table ------------------------------------------------------
+  function teams(v) {
+    const h = el("tr");
+    h.append(el("th", { scope: "col" }, "Team"), el("th", { scope: "col" }, "Strength"));
+    for (const f of F) h.append(el("th", { scope: "col" }, label(f)));
+    document.querySelector("#teams thead").replaceChildren(h);
+    document.querySelector("#teams tbody").replaceChildren(...D.strengths.map((st, i) => {
+      const tr = el("tr");
+      tr.append(el("td", null, "Team " + String.fromCharCode(65 + i)), el("td", null, st.toFixed(1)));
+      for (const f of F) tr.append(el("td", null, pct(f.playoffs[v][i])));
       return tr;
     }));
   }
-  draw();
-
-  // ---- Proposal -----------------------------------------------------------
-  const f11 = fmt(2, 11), f9 = fmt(2, 9), f21 = fmt(1, 21);
-  const base = today.title[0];
-  const opts = [
-    [name(today) + ", no final four", today.playoffs.none[0], "3 fewer team matches for the top four", false],
-    [name(today) + " and final four (today)", base, "—", false],
-    [name(today) + " and a championship round for the top six (meet once)", today.playoffs.top6[0], "5 team matches for six teams instead of 3 for four", false],
-    [name(today) + " and a double final four (the top four meet twice)", today.playoffs.final4_double[0], "3 more team matches for the top four", false],
-    [name(f9) + " and final four", f9.title[0], "1 more point per player in every team match", false],
-    [name(f21) + " and final four", f21.title[0], "4 more points per player in every team match", false],
-    [name(f11) + " and final four", f11.title[0], "5 more points per player in every team match", false],
-    [name(f11) + " and a double final four", f11.playoffs.final4_double[0], "both of the above", true],
-  ];
-  const hp = el("tr");
-  for (const h of ["Season format", "Strongest team champion", "Change from today", "Extra play"]) hp.append(el("th", { scope: "col" }, h));
-  document.querySelector("#prop thead").append(hp);
-  for (const [label, v, cost, pick] of opts) {
-    const tr = el("tr", pick ? { class: "pick" } : v === base ? { class: "now" } : {});
-    const d = 100 * (v - base);
-    tr.append(el("td", null, label), el("td", null, pct(v)), el("td", null, v === base ? "—" : (d > 0 ? "+" : "−") + Math.abs(d).toFixed(1)), el("td", { style: "white-space:normal;text-align:left" }, cost));
-    document.querySelector("#prop tbody").append(tr);
-  }
-  const P = document.getElementById("prop-text");
-  const para = html => { const e = el("p"); e.innerHTML = html; P.append(e); };
-  const perLeague = (f9.title[0] - base) * 100, perF4 = (today.playoffs.final4_double[0] - base) * 100;
-  para("In this model only one thing moves the strongest team's chance: how many points are played between the teams that matter. Two changes follow from that, and they add up.");
-  para("<strong>1. Play " + name(f11) + " in every team match.</strong> Each player plays two matches to 11 against their opponent. Of the formats compared above it has the most points per player (" + f11.points + " against " + today.points +
-       "), so it separates the teams best: " + pct(f11.title[0]) + " for the strongest team. It also cuts drawn team matches from " + pct(today.match_avg[1], 0) + " to " + pct(f11.match_avg[1], 0) + ".");
-  para("<strong>2. Let the final four meet twice.</strong> Extra play is worth most where the title is decided. One more round of the final four is 6 team matches in all and adds " + perF4.toFixed(1) +
-       " percentage points. Going from " + name(today) + " to " + name(f9) + " adds a point per player to all 132 regular-season team matches and gives " + perLeague.toFixed(1) + ".");
-  para("Together: <strong>" + pct(f11.playoffs.final4_double[0]) + "</strong> against " + pct(base) + " today. If " + f11.points + " points per player is too long for a league evening, keep " + name(today) +
-       " and double the final four: " + pct(today.playoffs.final4_double[0]) + ".");
-  document.getElementById("prop-note").textContent =
-    "No format gets far beyond this. The two strongest teams are " + (D.strengths[0] - D.strengths[1]).toFixed(1) + " rating points apart, which is a " +
-    pct(1 - 1 / (Math.pow(10, (D.strengths[0] - D.strengths[1]) * Math.sqrt(17) / 2000) + 1)) + " chance of winning a match to 17. All variants in the table are run on the same simulated regular seasons, so they can be compared directly. " +
-    "A double final four needs a second day, and three 8 × 11p team matches in one day is a long day; neither is costed here.";
-
-  // ---- Per-team table ------------------------------------------------------
-  const th2 = el("tr");
-  th2.append(el("th", { scope: "col" }, "Team"), el("th", { scope: "col" }, "Strength"));
-  for (const f of byPts) th2.append(el("th", { scope: "col" }, name(f) + (f === today ? " (today)" : "")));
-  document.querySelector("#teams thead").append(th2);
-  D.strengths.forEach((st, i) => {
-    const tr = el("tr");
-    tr.append(el("td", null, "Team " + String.fromCharCode(65 + i)), el("td", null, st.toFixed(1)));
-    for (const f of byPts) tr.append(el("td", null, pct(f.title[i])));
-    document.querySelector("#teams tbody").append(tr);
-  });
+  seg(document.getElementById("tsel"), V.map(v => v[1]), 0, i => teams(V[i][0]));
+  teams("final4");
 
   // ---- Method --------------------------------------------------------------
-  const M = document.getElementById("method");
-  const ml = html => { const e = el("li"); e.innerHTML = html; M.append(e); };
-  ml("<strong>Formats.</strong> Four players per team. Each player meets one opponent and plays one, two or three matches against them: " + list(byPts.map(name)) + ". How long each format takes to play is not estimated here.");
+  const Me = document.getElementById("method");
+  const ml = html => { const e = el("li"); e.innerHTML = html; Me.append(e); };
+  ml("<strong>Formats.</strong> Four players per team. Each player meets one opponent and plays one, two or three matches against them: " + list(F.map(name)) + ". How long each format takes to play is not estimated here.");
   ml("<strong>Win chance.</strong> The DBgF rating formula, P(underdog wins) = 1 / (10^(D·√N / 2000) + 1), with D the rating difference and N the match length. All four players are given their team's strength.");
   ml("<strong>Team strengths.</strong> The twelve strengths used by the main simulation on " + D.snapshot_date + ", from " + Math.max(...D.strengths) + " down to " + Math.min(...D.strengths) + ". Teams are not named here.");
   ml("<strong>Scoring.</strong> Every individual match gives 1 EKV. A team match gives 2 MP to the team with more EKV, 1 MP each when level. The table is ranked by EKV, then MP, then head-to-head, then a random draw.");
-  ml("<strong>Season.</strong> A full season from scratch: double round robin (22 team matches per team), then a final four in which the top four meet each other once with points carried over. Places 10–12 after the regular season are relegated. The title is also computed without a final four, with a double final four (the four meet twice) and with a championship round in which the top six meet once. " + D.n_sims.toLocaleString("en") + " simulated seasons per format; the title chances are accurate to about ±0.2 percentage points.");
+  ml("<strong>Season.</strong> A full season from scratch: double round robin (22 team matches per team), then a final four in which the top four meet each other once (single) or twice (double), with points carried over from the regular season. Places 10–12 after the regular season are relegated. " +
+     D.n_sims.toLocaleString("en") + " simulated seasons per format; the single and double final four are played on the same simulated regular seasons. Title chances are accurate to about ±0.2 percentage points.");
   ml("<strong>Why total points decide.</strong> In the rating formula the favourite's edge grows with √N. Playing k matches adds evidence in proportion to √k. Together the evidence grows with √(k·N), the square root of the total points played, whatever the split. This is a property of the formula; real play could differ, for example if skill counts for more or less than the formula says in short matches.");
   ml("<strong>Not modelled.</strong> Line-up choices, fatigue, differences between players within a team, and any change in how people play when the format changes.");
 })();

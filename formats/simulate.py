@@ -18,7 +18,7 @@ Model (same assumptions as the main simulation, apart from the format):
   Top 4 play a final four (each meets the other three once, points added);
   the leader is champion. Places 10-12 after the regular season go down.
 * The title is also computed for other endings of the season (PLAYOFFS):
-  no play-off, a double final four, and a championship round for the top 6.
+  no play-off, and a double final four (the top four meet twice).
 """
 
 from __future__ import annotations
@@ -34,12 +34,10 @@ HERE = Path(__file__).resolve().parent
 PLAYERS = 4
 # (k, N): matches per player, match length. Team-match notation: 4k x Np.
 FORMATS = ((1, 17), (1, 15), (1, 19), (3, 5), (2, 7), (2, 9), (2, 11))
-# Extra formats used only for the proposal section of the page.
-EXTRA_FORMATS = ((1, 21), (2, 13))
 FINAL_FOUR = 4
 # Play-off variants: name -> (teams, times they meet each other). Points are
 # carried over from the regular season. "final4" is today's structure.
-PLAYOFFS = {"none": (0, 0), "final4": (4, 1), "final4_double": (4, 2), "top6": (6, 1)}
+PLAYOFFS = {"none": (0, 0), "final4": (4, 1), "final4_double": (4, 2)}
 RELEGATED = 3
 N_SIMS = 200_000
 SEED = 20261207
@@ -150,10 +148,10 @@ def main() -> None:
     pairs = [(a, b) for a in range(t) for b in range(a + 1, t)]
     rng = np.random.default_rng(SEED)
     formats = []
-    for k, n in FORMATS + EXTRA_FORMATS:
+    for k, n in FORMATS:
         tm = [team_match(strengths[a] - strengths[b], k, n) for a, b in pairs]
         f = dict(
-            k=k, n=n, games=PLAYERS * k, points=k * n, extra=(k, n) in EXTRA_FORMATS,
+            k=k, n=n, games=PLAYERS * k, points=k * n,
             p_game_avg=round(sum(win_prob(strengths[a] - strengths[b], n) for a, b in pairs) / len(pairs), 4),
             match_avg=[round(sum(x[i] for x in tm) / len(tm), 4) for i in range(3)],
             match_top2=[round(v, 4) for v in team_match(strengths[0] - strengths[1], k, n)],
