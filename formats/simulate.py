@@ -17,6 +17,8 @@ Model (same assumptions as the main simulation, apart from the format):
   EKV, MP, head-to-head (EKV, then MP between the tied teams), random draw.
   Top 4 play a final four (each meets the other three once, points added);
   the leader is champion. Places 10-12 after the regular season go down.
+* The title is also computed for other endings of the season (PLAYOFFS):
+  no play-off, a double final four, and a championship round for the top 6.
 """
 
 from __future__ import annotations
@@ -32,7 +34,12 @@ HERE = Path(__file__).resolve().parent
 PLAYERS = 4
 # (k, N): matches per player, match length. Team-match notation: 4k x Np.
 FORMATS = ((1, 17), (1, 15), (1, 19), (3, 5), (2, 7), (2, 9), (2, 11))
+# Extra formats used only for the proposal section of the page.
+EXTRA_FORMATS = ((1, 21), (2, 13))
 FINAL_FOUR = 4
+# Play-off variants: name -> (teams, times they meet each other). Points are
+# carried over from the regular season. "final4" is today's structure.
+PLAYOFFS = {"none": (0, 0), "final4": (4, 1), "final4_double": (4, 2), "top6": (6, 1)}
 RELEGATED = 3
 N_SIMS = 200_000
 SEED = 20261207
@@ -87,30 +94,37 @@ def simulate(strengths: list[float], k: int, n: int, sims: int, rng) -> dict:
     order = rank(ekv, pts, he, hm, rng)
     pos = np.argsort(order, axis=1)                         # pos[s, team] = place (0 = first)
 
-    # Final four between the top four of each simulation.
-    f4 = order[:, :FINAL_FOUR]
     s_arr = np.asarray(strengths)
     rows = np.arange(sims)
-    fe = np.take_along_axis(ekv, f4, 1).copy()
-    fp = np.take_along_axis(pts, f4, 1).copy()
-    fhe = he[rows[:, None, None], f4[:, :, None], f4[:, None, :]].copy()
-    fhm = hm[rows[:, None, None], f4[:, :, None], f4[:, None, :]].copy()
-    for i in range(FINAL_FOUR):
-        for j in range(i + 1, FINAL_FOUR):
-            d = s_arr[f4[:, i]] - s_arr[f4[:, j]]
-            p = 1.0 - 1.0 / (10 ** (np.abs(d) * math.sqrt(n) / 2000) + 1.0)
-            p = np.where(d >= 0, p, 1.0 - p)
-            x = rng.binomial(g, p).astype(np.int32)
-            y = g - x
-            mi = np.where(x > y, 2, np.where(x == y, 1, 0)).astype(np.int32)
-            fe[:, i] += x; fe[:, j] += y
-            fp[:, i] += mi; fp[:, j] += 2 - mi
-            fhe[:, i, j] += x; fhe[:, j, i] += y
-            fhm[:, i, j] += mi; fhm[:, j, i] += 2 - mi
-    forder = rank(fe, fp, fhe, fhm, rng)
-    champion = np.take_along_axis(f4, forder[:, :1], 1)[:, 0]
 
-    title = np.bincount(champion, minlength=t) / sims
+    def playoff(size: int, rounds: int):
+        """Champion per sim after the top `size` meet each other `rounds` times, points carried over."""
+        if not size:
+            return order[:, 0]
+        top = order[:, :size]
+        fe = np.take_along_axis(ekv, top, 1).copy()
+        fp = np.take_along_axis(pts, top, 1).copy()
+        fhe = he[rows[:, None, None], top[:, :, None], top[:, None, :]].copy()
+        fhm = hm[rows[:, None, None], top[:, :, None], top[:, None, :]].copy()
+        for i in range(size):
+            for j in range(i + 1, size):
+                d = s_arr[top[:, i]] - s_arr[top[:, j]]
+                p = 1.0 - 1.0 / (10 ** (np.abs(d) * math.sqrt(n) / 2000) + 1.0)
+                p = np.where(d >= 0, p, 1.0 - p)
+                for _ in range(rounds):
+                    x = rng.binomial(g, p).astype(np.int32)
+                    y = g - x
+                    mi = np.where(x > y, 2, np.where(x == y, 1, 0)).astype(np.int32)
+                    fe[:, i] += x; fe[:, j] += y
+                    fp[:, i] += mi; fp[:, j] += 2 - mi
+                    fhe[:, i, j] += x; fhe[:, j, i] += y
+                    fhm[:, i, j] += mi; fhm[:, j, i] += 2 - mi
+        forder = rank(fe, fp, fhe, fhm, rng)
+        return np.take_along_axis(top, forder[:, :1], 1)[:, 0]
+
+    # All play-off variants are run on the same simulated regular seasons.
+    variants = {key: [round(float(v), 4) for v in np.bincount(playoff(size, rounds), minlength=t) / sims]
+                for key, (size, rounds) in PLAYOFFS.items()}
     final4 = (pos < FINAL_FOUR).mean(axis=0)
     releg = (pos >= t - RELEGATED).mean(axis=0)
     # Spearman correlation between true strength order (team index) and final place.
@@ -118,7 +132,7 @@ def simulate(strengths: list[float], k: int, n: int, sims: int, rng) -> dict:
     d2 = ((pos - idx) ** 2).sum(axis=1)
     spearman = float((1 - 6 * d2 / (t * (t * t - 1))).mean())
     return dict(
-        title=[round(float(v), 4) for v in title],
+        title=variants["final4"], playoffs=variants,
         final4=[round(float(v), 4) for v in final4],
         relegated=[round(float(v), 4) for v in releg],
         best_first_regular=round(float((pos[:, 0] == 0).mean()), 4),
@@ -136,10 +150,10 @@ def main() -> None:
     pairs = [(a, b) for a in range(t) for b in range(a + 1, t)]
     rng = np.random.default_rng(SEED)
     formats = []
-    for k, n in FORMATS:
+    for k, n in FORMATS + EXTRA_FORMATS:
         tm = [team_match(strengths[a] - strengths[b], k, n) for a, b in pairs]
         f = dict(
-            k=k, n=n, games=PLAYERS * k, points=k * n,
+            k=k, n=n, games=PLAYERS * k, points=k * n, extra=(k, n) in EXTRA_FORMATS,
             p_game_avg=round(sum(win_prob(strengths[a] - strengths[b], n) for a, b in pairs) / len(pairs), 4),
             match_avg=[round(sum(x[i] for x in tm) / len(tm), 4) for i in range(3)],
             match_top2=[round(v, 4) for v in team_match(strengths[0] - strengths[1], k, n)],
@@ -147,7 +161,7 @@ def main() -> None:
         )
         f.update(simulate(strengths, k, n, N_SIMS, rng))
         formats.append(f)
-        print(f"{PLAYERS * k:>2} x {n:>2}p  title best {f['title'][0]:.3f}  rho {f['spearman']:.3f}", flush=True)
+        print(f"{PLAYERS * k:>2} x {n:>2}p  " + "  ".join(f"{key} {v[0]:.3f}" for key, v in f["playoffs"].items()), flush=True)
     out = dict(
         snapshot_date=snap["snapshot_date"], strengths=strengths, n_sims=N_SIMS,
         players=PLAYERS, final_four=FINAL_FOUR, relegated=RELEGATED,
