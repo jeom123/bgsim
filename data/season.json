@@ -12,8 +12,19 @@
   "3948": 1258.7,
   "1985": 1054.9,
   "14964": 1125.17,
+  "11251": 1278.36,
+  "8578": 1273.67,
+  "9934": 1156.43,
+  "20773": 1157.72,
+  "6872": 1231.39,
+  "4444": 1272.81,
+  "14148": 1160.61,
+  "10881": 1209.42,
+  "2791": 1310.38,
   "127": 1116.56,
+  "7": 1235.17,
   "4880": 1232.92,
+  "6791": 1196.06,
   "8649": 1071.14,
   "9414": 1222.22,
   "4413": 1277.49,
@@ -23,7 +34,7 @@
   "5650": 1098.23,
   "5782": 1120.36
  },
- "scraped_at": "2026-12-07T22:41:25+00:00",
+ "scraped_at": "2026-12-08T22:41:21+00:00",
  "season_id": 37,
  "division_id": 118,
  "source": "https://www.backgammon.dk/KT%2bSenesteS%C3%A6son?season=37&division=118",
@@ -1223,7 +1234,7 @@
      "dbgfnr": 9934,
      "initials": "JP",
      "title": null,
-     "rating": 1156.4,
+     "rating": 1156.43,
      "K": 7,
      "V": 5,
      "T": 2
@@ -1295,7 +1306,7 @@
       "dbgfnr": 9934,
       "initials": "JP",
       "title": null,
-      "rating": 1156.4,
+      "rating": 1156.43,
       "K": 14,
       "V": 9,
       "T": 5
@@ -1694,7 +1705,7 @@
      "dbgfnr": 3999,
      "initials": "JB",
      "title": null,
-     "rating": 1186.27,
+     "rating": 1186.23,
      "K": 4,
      "V": 2,
      "T": 2
@@ -1775,7 +1786,7 @@
       "dbgfnr": 3999,
       "initials": "JB",
       "title": null,
-      "rating": 1186.27,
+      "rating": 1186.23,
       "K": 8,
       "V": 5,
       "T": 3
@@ -5199,7 +5210,33 @@
    "home": 647,
    "away": 629,
    "played": false,
-   "venue": null
+   "venue": null,
+   "lineup": [
+    {
+     "home_player": "LN",
+     "home_dbgfnr": 11251,
+     "away_player": "BF",
+     "away_dbgfnr": 8578
+    },
+    {
+     "home_player": "JP",
+     "home_dbgfnr": 9934,
+     "away_player": "HKM",
+     "away_dbgfnr": 20773
+    },
+    {
+     "home_player": "TB",
+     "home_dbgfnr": 6872,
+     "away_player": "MJ",
+     "away_dbgfnr": 4444
+    },
+    {
+     "home_player": "SS",
+     "home_dbgfnr": 14148,
+     "away_player": "RJ",
+     "away_dbgfnr": 10881
+    }
+   ]
   },
   {
    "date": "2026-12-10T19:00",
@@ -5209,20 +5246,20 @@
    "venue": null,
    "lineup": [
     {
-     "home_player": null,
-     "home_dbgfnr": null,
+     "home_player": "TWH",
+     "home_dbgfnr": 2791,
      "away_player": "KP",
      "away_dbgfnr": 127
     },
     {
-     "home_player": null,
-     "home_dbgfnr": null,
+     "home_player": "SPM",
+     "home_dbgfnr": 7,
      "away_player": "JM",
      "away_dbgfnr": 4880
     },
     {
-     "home_player": null,
-     "home_dbgfnr": null,
+     "home_player": "BL",
+     "home_dbgfnr": 6791,
      "away_player": "MP",
      "away_dbgfnr": 8649
     },
