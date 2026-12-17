@@ -1,21 +1,14 @@
 {
  "player_ratings": {
-  "3644": 1168.84,
-  "10": 1238.6,
-  "4059": 1300.43,
-  "4880": 1241.47,
-  "5650": 1098.23,
-  "8649": 1065.09,
-  "5782": 1120.36,
-  "4413": 1267.88,
   "18879": 1281.42,
   "866": 1247.08,
   "9": 1259.5,
   "2150": 1241.4,
-  "2869": 1187.02,
-  "2382": 1223.72
+  "2869": 1196.9,
+  "2382": 1223.72,
+  "10223": 1210.61
  },
- "scraped_at": "2026-12-15T22:36:53+00:00",
+ "scraped_at": "2026-12-17T22:36:32+00:00",
  "season_id": 37,
  "division_id": 118,
  "source": "https://www.backgammon.dk/KT%2bSenesteS%C3%A6son?season=37&division=118",
@@ -57,18 +50,6 @@
    "pm": 3
   },
   {
-   "id": 639,
-   "name": "Roskilde I (O)",
-   "K": 11,
-   "V": 4,
-   "U": 4,
-   "T": 3,
-   "EKV": 24,
-   "EKT": 20,
-   "P": 12,
-   "pm": 2
-  },
-  {
    "id": 647,
    "name": "Ringsted I (O)",
    "K": 12,
@@ -78,6 +59,18 @@
    "EKV": 25,
    "EKT": 23,
    "P": 13,
+   "pm": 1
+  },
+  {
+   "id": 639,
+   "name": "Roskilde I (O)",
+   "K": 12,
+   "V": 4,
+   "U": 4,
+   "T": 4,
+   "EKV": 25,
+   "EKT": 23,
+   "P": 12,
    "pm": 1
   },
   {
@@ -155,14 +148,14 @@
   {
    "id": 637,
    "name": "Malmö",
-   "K": 14,
-   "V": 3,
+   "K": 15,
+   "V": 4,
    "U": 4,
    "T": 7,
-   "EKV": 23,
-   "EKT": 33,
-   "P": 10,
-   "pm": -5
+   "EKV": 26,
+   "EKT": 34,
+   "P": 12,
+   "pm": -4
   }
  ],
  "teams": [
@@ -442,7 +435,7 @@
      "dbgfnr": 2869,
      "initials": "DS",
      "title": "GM",
-     "rating": 1187.02,
+     "rating": 1196.9,
      "K": 4,
      "V": 2,
      "T": 2
@@ -478,7 +471,7 @@
      "dbgfnr": 2530,
      "initials": "FM",
      "title": "IM",
-     "rating": 1127.54,
+     "rating": 1124.31,
      "K": 2,
      "V": 0,
      "T": 2
@@ -559,7 +552,7 @@
       "dbgfnr": 2530,
       "initials": "FM",
       "title": "IM",
-      "rating": 1127.54,
+      "rating": 1124.31,
       "K": 4,
       "V": 1,
       "T": 3
@@ -577,7 +570,7 @@
       "dbgfnr": 2869,
       "initials": "DS",
       "title": "GM",
-      "rating": 1187.02,
+      "rating": 1196.9,
       "K": 16,
       "V": 5,
       "T": 11
@@ -755,175 +748,6 @@
    }
   },
   {
-   "id": 639,
-   "name": "Roskilde I (O)",
-   "players": [
-    {
-     "dbgfnr": 4413,
-     "initials": "PLF",
-     "title": "IM",
-     "rating": 1267.88,
-     "K": 9,
-     "V": 7,
-     "T": 2
-    },
-    {
-     "dbgfnr": 4880,
-     "initials": "JM",
-     "title": null,
-     "rating": 1241.47,
-     "K": 5,
-     "V": 4,
-     "T": 1
-    },
-    {
-     "dbgfnr": 38,
-     "initials": "AM",
-     "title": null,
-     "rating": 1200.69,
-     "K": 4,
-     "V": 3,
-     "T": 1
-    },
-    {
-     "dbgfnr": 4840,
-     "initials": "PS",
-     "title": null,
-     "rating": 1110.98,
-     "K": 5,
-     "V": 3,
-     "T": 2
-    },
-    {
-     "dbgfnr": 8649,
-     "initials": "MP",
-     "title": null,
-     "rating": 1065.09,
-     "K": 6,
-     "V": 3,
-     "T": 3
-    },
-    {
-     "dbgfnr": 127,
-     "initials": "KP",
-     "title": null,
-     "rating": 1111.72,
-     "K": 4,
-     "V": 1,
-     "T": 3
-    },
-    {
-     "dbgfnr": 1599,
-     "initials": "PC",
-     "title": null,
-     "rating": 1147.7,
-     "K": 4,
-     "V": 1,
-     "T": 3
-    },
-    {
-     "dbgfnr": 10,
-     "initials": "ES",
-     "title": "GM",
-     "rating": 1238.6,
-     "K": 7,
-     "V": 2,
-     "T": 5
-    }
-   ],
-   "url": "https://www.backgammon.dk/KT%2bSenesteS%C3%A6son?view=HoldVisning&season=37&division=118&hold=639",
-   "previous": {
-    "id": 559,
-    "name": "Roskilde (N)",
-    "division": "1. division",
-    "url": "https://www.backgammon.dk/KT%2bSenesteS%C3%A6son?view=HoldVisning&season=36&division=112&hold=559",
-    "season_label": "2025/2026",
-    "players": [
-     {
-      "dbgfnr": 10,
-      "initials": "ES",
-      "title": "GM",
-      "rating": 1238.6,
-      "K": 16,
-      "V": 12,
-      "T": 4
-     },
-     {
-      "dbgfnr": 4880,
-      "initials": "JM",
-      "title": null,
-      "rating": 1241.47,
-      "K": 18,
-      "V": 12,
-      "T": 6
-     },
-     {
-      "dbgfnr": 4840,
-      "initials": "PS",
-      "title": null,
-      "rating": 1110.98,
-      "K": 8,
-      "V": 5,
-      "T": 3
-     },
-     {
-      "dbgfnr": 1599,
-      "initials": "PC",
-      "title": null,
-      "rating": 1147.7,
-      "K": 8,
-      "V": 5,
-      "T": 3
-     },
-     {
-      "dbgfnr": 8649,
-      "initials": "MP",
-      "title": null,
-      "rating": 1065.09,
-      "K": 10,
-      "V": 5,
-      "T": 5
-     },
-     {
-      "dbgfnr": 14275,
-      "initials": "MA",
-      "title": null,
-      "rating": 1173.23,
-      "K": 2,
-      "V": 1,
-      "T": 1
-     },
-     {
-      "dbgfnr": 14,
-      "initials": "TK",
-      "title": null,
-      "rating": 1161.35,
-      "K": 0,
-      "V": 0,
-      "T": 0
-     },
-     {
-      "dbgfnr": 127,
-      "initials": "KP",
-      "title": null,
-      "rating": 1111.72,
-      "K": 7,
-      "V": 3,
-      "T": 4
-     },
-     {
-      "dbgfnr": 4413,
-      "initials": "PLF",
-      "title": "IM",
-      "rating": 1267.88,
-      "K": 19,
-      "V": 8,
-      "T": 11
-     }
-    ]
-   }
-  },
-  {
    "id": 647,
    "name": "Ringsted I (O)",
    "players": [
@@ -940,7 +764,7 @@
      "dbgfnr": 6872,
      "initials": "TB",
      "title": null,
-     "rating": 1238.52,
+     "rating": 1241.01,
      "K": 8,
      "V": 6,
      "T": 2
@@ -976,7 +800,7 @@
      "dbgfnr": 1045,
      "initials": "CN",
      "title": null,
-     "rating": 1091.16,
+     "rating": 1098.13,
      "K": 7,
      "V": 0,
      "T": 7
@@ -1012,7 +836,7 @@
       "dbgfnr": 1045,
       "initials": "CN",
       "title": null,
-      "rating": 1091.16,
+      "rating": 1098.13,
       "K": 13,
       "V": 8,
       "T": 5
@@ -1021,7 +845,7 @@
       "dbgfnr": 5393,
       "initials": "BP",
       "title": null,
-      "rating": 1196.28,
+      "rating": 1190.32,
       "K": 2,
       "V": 2,
       "T": 0
@@ -1052,6 +876,175 @@
       "K": 13,
       "V": 6,
       "T": 7
+     }
+    ]
+   }
+  },
+  {
+   "id": 639,
+   "name": "Roskilde I (O)",
+   "players": [
+    {
+     "dbgfnr": 4413,
+     "initials": "PLF",
+     "title": "IM",
+     "rating": 1256.52,
+     "K": 10,
+     "V": 7,
+     "T": 3
+    },
+    {
+     "dbgfnr": 4880,
+     "initials": "JM",
+     "title": null,
+     "rating": 1234.15,
+     "K": 6,
+     "V": 4,
+     "T": 2
+    },
+    {
+     "dbgfnr": 38,
+     "initials": "AM",
+     "title": null,
+     "rating": 1200.69,
+     "K": 4,
+     "V": 3,
+     "T": 1
+    },
+    {
+     "dbgfnr": 4840,
+     "initials": "PS",
+     "title": null,
+     "rating": 1110.98,
+     "K": 5,
+     "V": 3,
+     "T": 2
+    },
+    {
+     "dbgfnr": 8649,
+     "initials": "MP",
+     "title": null,
+     "rating": 1057.26,
+     "K": 7,
+     "V": 3,
+     "T": 4
+    },
+    {
+     "dbgfnr": 10,
+     "initials": "ES",
+     "title": "GM",
+     "rating": 1245.71,
+     "K": 8,
+     "V": 3,
+     "T": 5
+    },
+    {
+     "dbgfnr": 127,
+     "initials": "KP",
+     "title": null,
+     "rating": 1111.72,
+     "K": 4,
+     "V": 1,
+     "T": 3
+    },
+    {
+     "dbgfnr": 1599,
+     "initials": "PC",
+     "title": null,
+     "rating": 1147.7,
+     "K": 4,
+     "V": 1,
+     "T": 3
+    }
+   ],
+   "url": "https://www.backgammon.dk/KT%2bSenesteS%C3%A6son?view=HoldVisning&season=37&division=118&hold=639",
+   "previous": {
+    "id": 559,
+    "name": "Roskilde (N)",
+    "division": "1. division",
+    "url": "https://www.backgammon.dk/KT%2bSenesteS%C3%A6son?view=HoldVisning&season=36&division=112&hold=559",
+    "season_label": "2025/2026",
+    "players": [
+     {
+      "dbgfnr": 10,
+      "initials": "ES",
+      "title": "GM",
+      "rating": 1245.71,
+      "K": 16,
+      "V": 12,
+      "T": 4
+     },
+     {
+      "dbgfnr": 4880,
+      "initials": "JM",
+      "title": null,
+      "rating": 1234.15,
+      "K": 18,
+      "V": 12,
+      "T": 6
+     },
+     {
+      "dbgfnr": 4840,
+      "initials": "PS",
+      "title": null,
+      "rating": 1110.98,
+      "K": 8,
+      "V": 5,
+      "T": 3
+     },
+     {
+      "dbgfnr": 1599,
+      "initials": "PC",
+      "title": null,
+      "rating": 1147.7,
+      "K": 8,
+      "V": 5,
+      "T": 3
+     },
+     {
+      "dbgfnr": 8649,
+      "initials": "MP",
+      "title": null,
+      "rating": 1057.26,
+      "K": 10,
+      "V": 5,
+      "T": 5
+     },
+     {
+      "dbgfnr": 14275,
+      "initials": "MA",
+      "title": null,
+      "rating": 1173.23,
+      "K": 2,
+      "V": 1,
+      "T": 1
+     },
+     {
+      "dbgfnr": 14,
+      "initials": "TK",
+      "title": null,
+      "rating": 1161.35,
+      "K": 0,
+      "V": 0,
+      "T": 0
+     },
+     {
+      "dbgfnr": 127,
+      "initials": "KP",
+      "title": null,
+      "rating": 1111.72,
+      "K": 7,
+      "V": 3,
+      "T": 4
+     },
+     {
+      "dbgfnr": 4413,
+      "initials": "PLF",
+      "title": "IM",
+      "rating": 1256.52,
+      "K": 19,
+      "V": 8,
+      "T": 11
      }
     ]
    }
@@ -1136,7 +1129,7 @@
       "dbgfnr": 5782,
       "initials": "GH",
       "title": null,
-      "rating": 1120.36,
+      "rating": 1131.72,
       "K": 12,
       "V": 10,
       "T": 2
@@ -1163,7 +1156,7 @@
       "dbgfnr": 11,
       "initials": "CS",
       "title": null,
-      "rating": 1132.89,
+      "rating": 1141.5,
       "K": 1,
       "V": 0,
       "T": 1
@@ -2024,7 +2017,16 @@
      "dbgfnr": 5782,
      "initials": "GH",
      "title": null,
-     "rating": 1120.36,
+     "rating": 1131.72,
+     "K": 10,
+     "V": 6,
+     "T": 4
+    },
+    {
+     "dbgfnr": 5650,
+     "initials": "TS",
+     "title": null,
+     "rating": 1106.06,
      "K": 9,
      "V": 5,
      "T": 4
@@ -2048,13 +2050,13 @@
      "T": 6
     },
     {
-     "dbgfnr": 5650,
-     "initials": "TS",
-     "title": null,
-     "rating": 1098.23,
-     "K": 8,
-     "V": 4,
-     "T": 4
+     "dbgfnr": 4059,
+     "initials": "TT",
+     "title": "SGM",
+     "rating": 1307.75,
+     "K": 4,
+     "V": 2,
+     "T": 2
     },
     {
      "dbgfnr": 1985,
@@ -2087,19 +2089,10 @@
      "dbgfnr": 3644,
      "initials": "JL",
      "title": null,
-     "rating": 1168.84,
-     "K": 3,
+     "rating": 1161.73,
+     "K": 4,
      "V": 1,
-     "T": 2
-    },
-    {
-     "dbgfnr": 4059,
-     "initials": "TT",
-     "title": "SGM",
-     "rating": 1300.43,
-     "K": 3,
-     "V": 1,
-     "T": 2
+     "T": 3
     },
     {
      "dbgfnr": 14964,
@@ -2132,7 +2125,7 @@
       "dbgfnr": 5650,
       "initials": "TS",
       "title": null,
-      "rating": 1098.23,
+      "rating": 1106.06,
       "K": 9,
       "V": 7,
       "T": 2
@@ -2186,7 +2179,7 @@
       "dbgfnr": 4059,
       "initials": "TT",
       "title": "SGM",
-      "rating": 1300.43,
+      "rating": 1307.75,
       "K": 1,
       "V": 0,
       "T": 1
@@ -2195,7 +2188,7 @@
       "dbgfnr": 3644,
       "initials": "JL",
       "title": null,
-      "rating": 1168.84,
+      "rating": 1161.73,
       "K": 12,
       "V": 5,
       "T": 7
@@ -5332,32 +5325,42 @@
    "date": "2026-12-17T19:00",
    "home": 637,
    "away": 639,
-   "played": false,
+   "played": true,
    "venue": null,
-   "lineup": [
+   "home_ekv": 3,
+   "away_ekv": 1,
+   "games": [
     {
      "home_player": "JL",
      "home_dbgfnr": 3644,
      "away_player": "ES",
-     "away_dbgfnr": 10
+     "away_dbgfnr": 10,
+     "home_score": 5,
+     "away_score": 17
     },
     {
      "home_player": "TT",
      "home_dbgfnr": 4059,
      "away_player": "JM",
-     "away_dbgfnr": 4880
+     "away_dbgfnr": 4880,
+     "home_score": 17,
+     "away_score": 10
     },
     {
      "home_player": "TS",
      "home_dbgfnr": 5650,
      "away_player": "MP",
-     "away_dbgfnr": 8649
+     "away_dbgfnr": 8649,
+     "home_score": 17,
+     "away_score": 13
     },
     {
      "home_player": "GH",
      "home_dbgfnr": 5782,
      "away_player": "PLF",
-     "away_dbgfnr": 4413
+     "away_dbgfnr": 4413,
+     "home_score": 17,
+     "away_score": 14
     }
    ]
   },
@@ -5399,7 +5402,33 @@
    "home": 630,
    "away": 633,
    "played": false,
-   "venue": "Vejle, 2. kamp"
+   "venue": "Vejle, 2. kamp",
+   "lineup": [
+    {
+     "home_player": null,
+     "home_dbgfnr": null,
+     "away_player": "CMC",
+     "away_dbgfnr": 9
+    },
+    {
+     "home_player": null,
+     "home_dbgfnr": null,
+     "away_player": "DS",
+     "away_dbgfnr": 2869
+    },
+    {
+     "home_player": null,
+     "home_dbgfnr": null,
+     "away_player": "HV",
+     "away_dbgfnr": 10223
+    },
+    {
+     "home_player": null,
+     "home_dbgfnr": null,
+     "away_player": "LT",
+     "away_dbgfnr": 18879
+    }
+   ]
   },
   {
    "date": "2027-01-07T19:00",
