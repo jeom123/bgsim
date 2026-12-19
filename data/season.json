@@ -1,14 +1,6 @@
 {
- "player_ratings": {
-  "18879": 1281.42,
-  "866": 1247.08,
-  "9": 1259.5,
-  "2150": 1241.4,
-  "2869": 1196.9,
-  "2382": 1223.72,
-  "10223": 1210.61
- },
- "scraped_at": "2026-12-17T22:36:32+00:00",
+ "player_ratings": {},
+ "scraped_at": "2026-12-19T22:36:29+00:00",
  "season_id": 37,
  "division_id": 118,
  "source": "https://www.backgammon.dk/KT%2bSenesteS%C3%A6son?season=37&division=118",
@@ -16,25 +8,25 @@
   {
    "id": 630,
    "name": "Nemo I",
-   "K": 11,
+   "K": 13,
    "V": 6,
-   "U": 3,
+   "U": 5,
    "T": 2,
-   "EKV": 27,
-   "EKT": 17,
-   "P": 15,
+   "EKV": 31,
+   "EKT": 21,
+   "P": 17,
    "pm": 5
   },
   {
    "id": 633,
    "name": "Team Casino Munkebjerg",
-   "K": 12,
+   "K": 14,
    "V": 5,
-   "U": 4,
+   "U": 6,
    "T": 3,
-   "EKV": 28,
-   "EKT": 20,
-   "P": 14,
+   "EKV": 32,
+   "EKT": 24,
+   "P": 16,
    "pm": 4
   },
   {
@@ -164,13 +156,13 @@
    "name": "Nemo I",
    "players": [
     {
-     "dbgfnr": 5343,
-     "initials": "TR",
-     "title": null,
-     "rating": 1262.56,
-     "K": 7,
+     "dbgfnr": 866,
+     "initials": "PJT",
+     "title": "SGM",
+     "rating": 1247.08,
+     "K": 6,
      "V": 5,
-     "T": 2
+     "T": 1
     },
     {
      "dbgfnr": 3032,
@@ -186,18 +178,18 @@
      "initials": "MA",
      "title": "GM",
      "rating": 1241.4,
+     "K": 10,
+     "V": 6,
+     "T": 4
+    },
+    {
+     "dbgfnr": 5343,
+     "initials": "TR",
+     "title": null,
+     "rating": 1262.56,
      "K": 8,
      "V": 5,
      "T": 3
-    },
-    {
-     "dbgfnr": 866,
-     "initials": "PJT",
-     "title": "SGM",
-     "rating": 1247.08,
-     "K": 4,
-     "V": 3,
-     "T": 1
     },
     {
      "dbgfnr": 9601,
@@ -213,17 +205,8 @@
      "initials": "ML",
      "title": "GM",
      "rating": 1223.72,
-     "K": 3,
-     "V": 2,
-     "T": 1
-    },
-    {
-     "dbgfnr": 6887,
-     "initials": "OMT",
-     "title": null,
-     "rating": 1173.8,
-     "K": 4,
-     "V": 2,
+     "K": 5,
+     "V": 3,
      "T": 2
     },
     {
@@ -249,6 +232,15 @@
      "initials": "JL",
      "title": null,
      "rating": 1085.3,
+     "K": 5,
+     "V": 2,
+     "T": 3
+    },
+    {
+     "dbgfnr": 6887,
+     "initials": "OMT",
+     "title": null,
+     "rating": 1173.8,
      "K": 5,
      "V": 2,
      "T": 3
@@ -382,9 +374,27 @@
      "initials": "CMC",
      "title": "SGM",
      "rating": 1259.5,
-     "K": 12,
-     "V": 7,
+     "K": 14,
+     "V": 9,
      "T": 5
+    },
+    {
+     "dbgfnr": 15822,
+     "initials": "GEJ",
+     "title": null,
+     "rating": 1174.97,
+     "K": 5,
+     "V": 4,
+     "T": 1
+    },
+    {
+     "dbgfnr": 18879,
+     "initials": "LT",
+     "title": "SGM",
+     "rating": 1281.42,
+     "K": 8,
+     "V": 5,
+     "T": 3
     },
     {
      "dbgfnr": 10945,
@@ -396,33 +406,6 @@
      "T": 2
     },
     {
-     "dbgfnr": 18879,
-     "initials": "LT",
-     "title": "SGM",
-     "rating": 1281.42,
-     "K": 6,
-     "V": 4,
-     "T": 2
-    },
-    {
-     "dbgfnr": 15822,
-     "initials": "GEJ",
-     "title": null,
-     "rating": 1174.97,
-     "K": 4,
-     "V": 3,
-     "T": 1
-    },
-    {
-     "dbgfnr": 10223,
-     "initials": "HV",
-     "title": null,
-     "rating": 1210.61,
-     "K": 4,
-     "V": 3,
-     "T": 1
-    },
-    {
      "dbgfnr": 11468,
      "initials": "MJE",
      "title": null,
@@ -432,12 +415,12 @@
      "T": 1
     },
     {
-     "dbgfnr": 2869,
-     "initials": "DS",
-     "title": "GM",
-     "rating": 1196.9,
-     "K": 4,
-     "V": 2,
+     "dbgfnr": 10223,
+     "initials": "HV",
+     "title": null,
+     "rating": 1210.61,
+     "K": 5,
+     "V": 3,
      "T": 2
     },
     {
@@ -466,6 +449,15 @@
      "K": 1,
      "V": 0,
      "T": 1
+    },
+    {
+     "dbgfnr": 2869,
+     "initials": "DS",
+     "title": "GM",
+     "rating": 1196.9,
+     "K": 6,
+     "V": 2,
+     "T": 4
     },
     {
      "dbgfnr": 2530,
@@ -5368,32 +5360,42 @@
    "date": "2026-12-19T11:00",
    "home": 633,
    "away": 630,
-   "played": false,
+   "played": true,
    "venue": "Vejle, 1. kamp",
-   "lineup": [
+   "home_ekv": 2,
+   "away_ekv": 2,
+   "games": [
     {
      "home_player": "LT",
      "home_dbgfnr": 18879,
      "away_player": "PJT",
-     "away_dbgfnr": 866
+     "away_dbgfnr": 866,
+     "home_score": 16,
+     "away_score": 17
     },
     {
      "home_player": "CMC",
      "home_dbgfnr": 9,
      "away_player": "MA",
-     "away_dbgfnr": 2150
+     "away_dbgfnr": 2150,
+     "home_score": 17,
+     "away_score": 7
     },
     {
      "home_player": "DS",
      "home_dbgfnr": 2869,
      "away_player": "ML",
-     "away_dbgfnr": 2382
+     "away_dbgfnr": 2382,
+     "home_score": 15,
+     "away_score": 17
     },
     {
-     "home_player": null,
-     "home_dbgfnr": null,
-     "away_player": null,
-     "away_dbgfnr": null
+     "home_player": "GEJ",
+     "home_dbgfnr": 15822,
+     "away_player": "TR",
+     "away_dbgfnr": 5343,
+     "home_score": 17,
+     "away_score": 10
     }
    ]
   },
@@ -5401,32 +5403,42 @@
    "date": "2026-12-19T11:00",
    "home": 630,
    "away": 633,
-   "played": false,
+   "played": true,
    "venue": "Vejle, 2. kamp",
-   "lineup": [
+   "home_ekv": 2,
+   "away_ekv": 2,
+   "games": [
     {
-     "home_player": null,
-     "home_dbgfnr": null,
+     "home_player": "ML",
+     "home_dbgfnr": 2382,
      "away_player": "CMC",
-     "away_dbgfnr": 9
+     "away_dbgfnr": 9,
+     "home_score": 13,
+     "away_score": 17
     },
     {
-     "home_player": null,
-     "home_dbgfnr": null,
+     "home_player": "PJT",
+     "home_dbgfnr": 866,
      "away_player": "DS",
-     "away_dbgfnr": 2869
+     "away_dbgfnr": 2869,
+     "home_score": 17,
+     "away_score": 5
     },
     {
-     "home_player": null,
-     "home_dbgfnr": null,
+     "home_player": "MA",
+     "home_dbgfnr": 2150,
      "away_player": "HV",
-     "away_dbgfnr": 10223
+     "away_dbgfnr": 10223,
+     "home_score": 17,
+     "away_score": 3
     },
     {
-     "home_player": null,
-     "home_dbgfnr": null,
+     "home_player": "OMT",
+     "home_dbgfnr": 6887,
      "away_player": "LT",
-     "away_dbgfnr": 18879
+     "away_dbgfnr": 18879,
+     "home_score": 13,
+     "away_score": 17
     }
    ]
   },
