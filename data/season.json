@@ -1,6 +1,14 @@
 {
- "player_ratings": {},
- "scraped_at": "2026-12-19T22:36:29+00:00",
+ "player_ratings": {
+  "9": 1267.64,
+  "666": 1239.2,
+  "8860": 1200.12,
+  "5555": 1176.64,
+  "15699": 1127.33,
+  "18879": 1272.23,
+  "2709": 1190.78
+ },
+ "scraped_at": "2026-12-20T22:36:23+00:00",
  "season_id": 37,
  "division_id": 118,
  "source": "https://www.backgammon.dk/KT%2bSenesteS%C3%A6son?season=37&division=118",
@@ -159,7 +167,7 @@
      "dbgfnr": 866,
      "initials": "PJT",
      "title": "SGM",
-     "rating": 1247.08,
+     "rating": 1256.27,
      "K": 6,
      "V": 5,
      "T": 1
@@ -177,7 +185,7 @@
      "dbgfnr": 2150,
      "initials": "MA",
      "title": "GM",
-     "rating": 1241.4,
+     "rating": 1233.26,
      "K": 10,
      "V": 6,
      "T": 4
@@ -186,7 +194,7 @@
      "dbgfnr": 5343,
      "initials": "TR",
      "title": null,
-     "rating": 1262.56,
+     "rating": 1252.32,
      "K": 8,
      "V": 5,
      "T": 3
@@ -204,7 +212,7 @@
      "dbgfnr": 2382,
      "initials": "ML",
      "title": "GM",
-     "rating": 1223.72,
+     "rating": 1231.68,
      "K": 5,
      "V": 3,
      "T": 2
@@ -276,7 +284,7 @@
       "dbgfnr": 5343,
       "initials": "TR",
       "title": null,
-      "rating": 1262.56,
+      "rating": 1252.32,
       "K": 11,
       "V": 7,
       "T": 4
@@ -285,7 +293,7 @@
       "dbgfnr": 2150,
       "initials": "MA",
       "title": "GM",
-      "rating": 1241.4,
+      "rating": 1233.26,
       "K": 20,
       "V": 11,
       "T": 9
@@ -330,7 +338,7 @@
       "dbgfnr": 866,
       "initials": "PJT",
       "title": "SGM",
-      "rating": 1247.08,
+      "rating": 1256.27,
       "K": 11,
       "V": 5,
       "T": 6
@@ -339,7 +347,7 @@
       "dbgfnr": 2382,
       "initials": "ML",
       "title": "GM",
-      "rating": 1223.72,
+      "rating": 1231.68,
       "K": 7,
       "V": 3,
       "T": 4
@@ -373,7 +381,7 @@
      "dbgfnr": 9,
      "initials": "CMC",
      "title": "SGM",
-     "rating": 1259.5,
+     "rating": 1267.64,
      "K": 14,
      "V": 9,
      "T": 5
@@ -382,7 +390,7 @@
      "dbgfnr": 15822,
      "initials": "GEJ",
      "title": null,
-     "rating": 1174.97,
+     "rating": 1185.21,
      "K": 5,
      "V": 4,
      "T": 1
@@ -391,7 +399,7 @@
      "dbgfnr": 18879,
      "initials": "LT",
      "title": "SGM",
-     "rating": 1281.42,
+     "rating": 1272.23,
      "K": 8,
      "V": 5,
      "T": 3
@@ -454,7 +462,7 @@
      "dbgfnr": 2869,
      "initials": "DS",
      "title": "GM",
-     "rating": 1196.9,
+     "rating": 1188.94,
      "K": 6,
      "V": 2,
      "T": 4
@@ -481,7 +489,7 @@
       "dbgfnr": 9,
       "initials": "CMC",
       "title": "SGM",
-      "rating": 1259.5,
+      "rating": 1267.64,
       "K": 20,
       "V": 14,
       "T": 6
@@ -490,7 +498,7 @@
       "dbgfnr": 18879,
       "initials": "LT",
       "title": "SGM",
-      "rating": 1281.42,
+      "rating": 1272.23,
       "K": 17,
       "V": 9,
       "T": 8
@@ -499,7 +507,7 @@
       "dbgfnr": 15822,
       "initials": "GEJ",
       "title": null,
-      "rating": 1174.97,
+      "rating": 1185.21,
       "K": 7,
       "V": 4,
       "T": 3
@@ -562,7 +570,7 @@
       "dbgfnr": 2869,
       "initials": "DS",
       "title": "GM",
-      "rating": 1196.9,
+      "rating": 1188.94,
       "K": 16,
       "V": 5,
       "T": 11
@@ -5482,14 +5490,66 @@
    "home": 633,
    "away": 638,
    "played": false,
-   "venue": "Vejle, 1. kamp"
+   "venue": "Vejle, 1. kamp",
+   "lineup": [
+    {
+     "home_player": "CMC",
+     "home_dbgfnr": 9,
+     "away_player": "FB",
+     "away_dbgfnr": 666
+    },
+    {
+     "home_player": "TH",
+     "home_dbgfnr": 8860,
+     "away_player": "TK",
+     "away_dbgfnr": 5555
+    },
+    {
+     "home_player": null,
+     "home_dbgfnr": null,
+     "away_player": "MH",
+     "away_dbgfnr": 15699
+    },
+    {
+     "home_player": "LT",
+     "home_dbgfnr": 18879,
+     "away_player": "PH",
+     "away_dbgfnr": 2709
+    }
+   ]
   },
   {
    "date": "2027-01-10T11:00",
    "home": 638,
    "away": 633,
    "played": false,
-   "venue": "Vejle, 2. kamp"
+   "venue": "Vejle, 2. kamp",
+   "lineup": [
+    {
+     "home_player": null,
+     "home_dbgfnr": null,
+     "away_player": "CMC",
+     "away_dbgfnr": 9
+    },
+    {
+     "home_player": null,
+     "home_dbgfnr": null,
+     "away_player": null,
+     "away_dbgfnr": null
+    },
+    {
+     "home_player": null,
+     "home_dbgfnr": null,
+     "away_player": null,
+     "away_dbgfnr": null
+    },
+    {
+     "home_player": null,
+     "home_dbgfnr": null,
+     "away_player": "LT",
+     "away_dbgfnr": 18879
+    }
+   ]
   },
   {
    "date": "2027-01-14T19:00",
